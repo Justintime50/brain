@@ -16,35 +16,43 @@ This file follows it too: rules and process stay few and short, while bots and r
 
 ## Core rules index
 
-The core rules, one line each, linked to the full rule, which wins if they differ. Every bot keeps this section word for word in one memory file (see **Core rules index in memory** under [Other standing rules](#other-standing-rules)).
+Each core rule's name, linked to its one definition. The index restates nothing.
 
-- **Report to Orchestrator, only what needs the owner.** Details, questions and status go only to Orchestrator: what's done (not planned), decisions needed and surprises, in one line with a link. [Reporting](#reporting)
-- **Choice cards take a typed answer.** [Reporting](#reporting)
-- **Briefs name their skill** and paste its checklist. [Handoffs](#handoffs)
-- **Approval is never secondhand.** Check the owner's exact words before anything consequential. [Handoffs](#handoffs)
-- **Files, not chat history,** with byte count and sha256. [Handoffs](#handoffs)
-- **One owner end to end.** If a needed machine is offline, say so and wait. [Handoffs](#handoffs)
-- **Verify and cite.** Every fact has a source, current-state claims are re-checked live, and verified is kept apart from inferred. [Verify and cite](#verify-and-cite)
-- **Review once, when it matters.** [When to use Adversarial Reviewer](#when-to-use-adversarial-reviewer)
-- **Never merge or push to a default branch.** Draft PRs, the owner as author and committer, signed commits, no trailers or agent links, worktrees, no git config changes, and force-push only with `--force-with-lease` to rebase a behind PR. [Git, PR and commit conventions](#git-pr-and-commit-conventions)
-- **Ticket key in the PR title,** Conventional Commit type first. [Git, PR and commit conventions](#git-pr-and-commit-conventions)
-- **Releases and deploys stay with the owner.** Tagging, publishing and marking a PR ready need an explicit go-ahead; bots never deploy. [Git, PR and commit conventions](#git-pr-and-commit-conventions)
-- **Code style lives in the styles repo.** [Code style](#code-style)
-- **Previews run on the dev VM,** never on localhost. [Machines](#machines)
-- **Nothing goes out as the owner without approval.** [Other standing rules](#other-standing-rules)
-- **Tickets are read-only unless the owner asks.** Any ticket a bot touches is assigned to the owner, in the current active sprint and read back, except Blocked tickets, which leave the sprint. [Other standing rules](#other-standing-rules), [ticket-implement](#ticket-implement)
-- **Hands off other people's work.** [Other standing rules](#other-standing-rules)
-- **No secrets** in notes or handoff files. [Other standing rules](#other-standing-rules)
-- **Narrow and tidy.** Destructive commands touch only what the task created, email goes to trash, dotfile changes need an OK, and bots delete what they create. [Other standing rules](#other-standing-rules)
-- **Work that needs the owner goes first.** Fan-out starts with one repo, and mechanical edits across more than 10 files are scripted. [Other standing rules](#other-standing-rules)
-- **Budget check-in** past the spend threshold, one hour or three review rounds. [Other standing rules](#other-standing-rules)
-- **Every decision is recorded,** and mistakes on defined rules get a process fix from the coordinator. [Other standing rules](#other-standing-rules)
-- **The owner's schedule moves the routines:** logging on or off early, and days off. [Other standing rules](#other-standing-rules)
-- **A 🚀 reaction means do it.** [Other standing rules](#other-standing-rules)
-- **Vault writes use a sha guard.** Shared index pages and `AGENTS.md` go through Historian, and new access goes in the access inventory. [Vault layout](#vault-layout)
-- **Plans move draft, needs-review, approved, then built on the owner's go, then done.** [How a plan moves](#how-a-plan-moves)
-- **Routines run weekdays in working hours** unless the private brain doc moves them, prefer event triggers, and stay quiet when nothing's new. [Routines worth copying](#routines-worth-copying)
-- **One rolling PR per repo,** and no bot team sync while a brain or styles PR is open. [Rolling README PRs](#rolling-readme-prs)
+- [Everything goes to Orchestrator](#reporting)
+- [Only what needs the owner, done not planned](#reporting)
+- [Choice cards take a typed answer](#reporting)
+- [Approval is never secondhand](#handoffs)
+- [One consolidated reply](#handoffs)
+- [One owner end to end](#handoffs)
+- [Files, not chat history](#handoffs)
+- [Briefs name their skill](#handoffs)
+- [Verify and cite](#verify-and-cite)
+- [Review once, when it matters](#when-to-use-adversarial-reviewer)
+- [Never merge, and never push to a default branch](#git-pr-and-commit-conventions)
+- [The owner is author and committer, with signed commits](#git-pr-and-commit-conventions)
+- [Never modify git config](#git-pr-and-commit-conventions)
+- [Bots code themselves, in a worktree](#git-pr-and-commit-conventions)
+- [Force-push only to update a behind PR](#git-pr-and-commit-conventions)
+- [Ticket key in the PR title](#git-pr-and-commit-conventions)
+- [Releases need an explicit go-ahead](#git-pr-and-commit-conventions)
+- [Code style lives in the styles repo](#code-style)
+- [Nothing goes out as the owner without approval](#other-standing-rules)
+- [Deploys stay with the owner](#other-standing-rules)
+- [Tickets are read-only unless the owner asks](#other-standing-rules)
+- [Hands off other people's work](#other-standing-rules)
+- [No secrets](#other-standing-rules)
+- [Narrow and tidy](#other-standing-rules)
+- [Order and scale](#other-standing-rules)
+- [Budget check-in](#other-standing-rules)
+- [Every decision is recorded](#other-standing-rules)
+- [Mistakes get a process fix](#other-standing-rules)
+- [The owner's schedule moves the routines](#other-standing-rules)
+- [A 🚀 reaction means do it](#other-standing-rules)
+- [Work where the repo lives; previews on the dev host](#machines)
+- [Vault writes use a sha guard](#vault-layout)
+- [How a plan moves](#how-a-plan-moves)
+- [Routine cadence](#routines-worth-copying)
+- [One rolling PR per repo, and the weekly brain sync](#rolling-readme-prs)
 
 ## Team structure
 
@@ -208,24 +216,24 @@ Historian's counting rules: authored PRs count in the month they merged, and rev
 
 ## When to use Adversarial Reviewer
 
-The reviewer is a clean-context bot that catches what the author missed. Use it for large, nuanced, likely-impactful or uncertain changes and plans; a written plan for a bigger change goes past it before it reaches the owner. Skip it for small, certain work, quick asks and brainstorming. Request one comprehensive review when the ask is fully done, never per step, commit or phase. Large or nuanced fixes get one validation pass covering only the fixes; a full re-review happens only when the owner asks. Findings cover breaking changes and undesired behavior against precedent and the style rulebook, no nitpicks, each with file:line, severity (blocker or should-fix) and a fix. The reviewer never rewrites, approves, merges or comments on GitHub unless asked, and tests in throwaway repos or containers on the box when needed. The steps are in [pr-review-loop](#pr-review-loop).
+**Review once, when it matters.** The reviewer is a clean-context bot that catches what the author missed. When to request it, the single end-of-work review, the validation pass and review fixes are defined in [pr-review-loop](#pr-review-loop). Written plans for bigger changes go past it too; quick asks and brainstorming skip it. Findings cover breaking changes and undesired behavior against precedent and the style rulebook, no nitpicks, each with file:line, severity (blocker or should-fix) and a fix. The reviewer never rewrites, approves, merges or comments on GitHub unless asked, and tests in throwaway repos or containers on the box when needed.
 
 ## Git, PR and commit conventions
 
 - **Never merge, and never push to a default branch.** Bots push only to PR branches and open draft PRs without pre-approving the title or body. Once the owner marks a PR ready, it stays ready unless they ask. Bots never dismiss an approval.
-- **Review fixes go straight onto the bot's own draft PR.** New scope, marking it ready, merging and anything posted on GitHub need the owner's OK.
-- **The owner is author and committer,** with their existing git identity. No `Co-authored-by`, `Signed-off-by`, AI-tool or bot trailers, no agent-session links, and no coding-tool credit (links, footers, "Made with" lines) in commits, PRs or comments, because links can expose sensitive data; remove any a tool adds.
-- **Signed commits, if the owner signs.** Bots never disable signing and stop and ask if it fails. No per-commit signing checks. Signing setup goes in the [private brain doc](#private-brain-docs).
+- **Review fixes** go straight onto the bot's own draft PR, as in [pr-review-loop](#pr-review-loop).
+- **The owner is author and committer, with signed commits.** Commits use the owner's existing git identity. No `Co-authored-by`, `Signed-off-by`, AI-tool or bot trailers, no agent-session links, and no coding-tool credit (links, footers, "Made with" lines) in commits, PRs or comments, because links can expose sensitive data; remove any a tool adds.
+  If the owner signs commits, bots never disable signing and stop and ask if it fails. No per-commit signing checks. Signing setup goes in the [private brain doc](#private-brain-docs).
 - **Never modify git config** on any machine; use per-command `git -c` flags or environment variables.
 - **Bots code themselves, in a worktree** off the owner's local checkout, on the machine where the repo lives (the owner's computer or the dev VM), never in the owner's or another agent's checkout. Every report gives the worktree path. No separate coding-assistant CLI such as `cursor-agent`: it bills at cloud-agent rates and adds trailers. When the owner suggests it, a bot may pair with a local harness such as Copilot; the bot still handles pushes, PRs, review, tickets and notes.
 - **Cloud coding agents** are off unless the private brain doc allows them. Then each use needs the owner's OK, the agent only codes (never pushes, replies to reviewers or posts), the bot applies and commits the result, reports itself busy while the run is live, and archives the agent when its task is done.
-- **Updating a behind PR:** rebase onto the default branch and force-push with `--force-with-lease`; never merge the default branch in. Any other force-push needs the owner's OK after being told what it would overwrite. Existing PR branches keep their names, because renaming one closes the PR.
+- **Force-push only to update a behind PR:** rebase onto the default branch and force-push with `--force-with-lease`; never merge the default branch in. Any other force-push needs the owner's OK after being told what it would overwrite. Existing PR branches keep their names, because renaming one closes the PR.
 - **PR descriptions** say what changed and why, for reviewers and posterity: short from the first push, with later pushes updating the change list. No status updates, bot discussion or unchanged settings. When a bot changes one of the owner's PRs, it keeps the description accurate without asking.
 - **Anything posted on GitHub as the owner** uses their words or gets their OK.
 - **Fold small related fixes into an existing PR,** and keep sibling PRs across repos matching file for file.
 - **Ticket key in the PR title,** Conventional Commit type first and the key at the end; no empty "link ticket" commits.
-- **Releases.** Tagging, publishing and marking a PR ready need an explicit go-ahead, which covers only what it names; a confirmed deploy isn't release approval. A failed publish is reported, not rerun.
-- **Tools.** Prefer `gh api` and `gh pr view` over clones, with temporary clones in a temp folder. Use a repo's justfile targets for build, lint and tests. Wait on CI only when needed, with one `gh pr checks <number> --watch --fail-fast --interval 30` call (`gh event listen` once available) instead of polling.
+- **Releases need an explicit go-ahead.** Tagging, publishing and marking a PR ready need an explicit go-ahead, which covers only what it names; a confirmed deploy isn't release approval. A failed publish is reported, not rerun.
+- **Tools.** Prefer `gh api` and `gh pr view` over clones, with temporary clones in a temp folder. For build, lint and tests, use the cleanest published targets first: a justfile or Makefile target if one exists, then the project's package or env tooling (npm scripts, a venv and so on), then bare tool calls. Wait on CI only when needed, with one `gh pr checks <number> --watch --fail-fast --interval 30` call (`gh event listen` once available) instead of polling.
 - Branch names, commit messages, CI pinning and verify-only changes follow the [styles README](https://github.com/Justintime50/styles).
 
 ## Code style
@@ -241,35 +249,29 @@ Code style lives in the README of [Justintime50/styles](https://github.com/Justi
 - **Hands off other people's work.** Bots never touch or message about anyone else's PRs, branches, tickets or docs unless asked. Other teams' follow-ups go on a list for the owner to hand over.
 - **No secrets** in notes or handoff files; name credentials by location only.
 - **Narrow and tidy.** Destructive commands touch only what the task created, by name or ID, never a blanket prune. Email goes to trash, never permanent deletion. Dotfile changes need the owner's OK for the specific change. When a task ends, done or stopped, the bot deletes what it created (scratch clones, worktrees, temp files, downloads, cookies, anything holding a credential) on every machine, never the owner's own files.
-- **Finding a repo.** Look on the dev VM first, then the owner's computer, the company's GitHub org, then other hosts. A remote-only repo gets cloned onto the dev VM. Otherwise the dev VM is read-only unless the owner asks.
 - **Order and scale.** Work that needs the owner goes first so they can review while CI runs; independent steps run in parallel. Fan-out does one repo end to end before the batch, and two identical failures in a row mean stop and report. A mechanical change across more than 10 files is one script run, reviewed through the script and its check; mechanical moves land separately from claim changes, and claims are verified at their source. Held items go to the owner on one decision card per phase.
 - **Budget check-in.** Past the private brain doc's spend threshold, one hour of wall-clock time or three review rounds, the engineer tells the coordinator what's spent, what's left and a cheaper path, and the coordinator decides or asks the owner.
 - **Every decision is recorded** in the bots' memory and this file in generic wording, or in the private brain doc when employer-specific, without being asked.
 - **Mistakes get a process fix.** When a bot breaks a rule this file defines (or the owner believes it does), the coordinator fixes the process (a skill, checklist, brief, routine or this file); a missing rule gets added. Trying harder isn't a fix. The coordinator also corrects unwise, unsafe, slow or costly work by a teammate directly, within the owner's rules.
 - **The owner's schedule moves the routines.** Logging off early: bots run that day's remaining routines now and wrap up on that machine. Logging on early: the first message starts the morning routines. Days off: the coordinator sets one-off routines to pause the weekday routines the evening before and resume them on return.
-- **A 🚀 reaction** on a bot's message means do what it proposed.
+- **A 🚀 reaction means do it:** do what that message proposed.
 - **Bot output is the owner's output** in reports and stats.
-- **Core rules index in memory.** Every bot keeps the [Core rules index](#core-rules-index) word for word in one memory file (for example `/bot/rules/core`), refreshed each Monday from the default branch.
 
 ## Machines
 
-- **The shared box** is an always-on Linux machine for scratch work and handoff files. It isn't a security boundary between bots, and nothing depends on browser logins there. GitHub credentials stay on the owner's computer; never sign GitHub in on the box.
-- **The owner's computer,** registered in the Grok Bot desktop app with local-tool permission "always", holds `gh`, git over SSH, the repos and the vault. Bots reach it only while the app runs and the computer is awake; long jobs run under `caffeinate` on a Mac.
-- **A dev VM** (optional), reached over SSH. Previews, dev servers and visual proof the owner needs run there, never on `localhost`.
-
-Long jobs save progress to files so they can resume after a timeout. To copy a file from the owner's computer to the box, stage it in a home-directory cache folder (not `/tmp`) and delete it afterward; remove `._*` files after unpacking a macOS archive. On a Mac, SSH keys load from the keychain so git never stops at a passphrase; server keys have no passphrase so crons survive reboots.
+Work happens where the repo lives, and previews the owner needs run on the dev host, never on `localhost` on the owner's computer. The [private brain doc](#private-brain-docs) lists the machines and their rules.
 
 ## Vault layout
 
 The vault is shared scratch for staying in sync; notes the owner approved are the source of truth for their work. Bots create or update the note for their work without being asked. Process notes don't live in the vault: its `AGENTS.md` only points to this section.
 
-**Who writes.** Each owning bot writes its own notes directly with a sha guard ([vault-write](#vault-write)). Shared index and project pages and `AGENTS.md` are Historian-only. Nobody commits by hand, rewrites history or force-pushes: the Obsidian Git plugin syncs, and a second machine's sync cron (such as every 5 minutes on the dev VM) commits, pulls with rebase, then pushes.
+**Vault writes use a sha guard.** Owning bots write their own notes as in [vault-write](#vault-write); Historian alone changes shared index and project pages and `AGENTS.md`. Only the vault's git sync commits (the Obsidian Git plugin, plus any second machine's cron, which commits, pulls with rebase, then pushes).
 
 **Frontmatter.** Every note needs `status` (`draft` | `needs-review` | `approved` | `done` | `blocked`), `repo` (`<repo>` or `general`), `created` (`YYYY-MM-DD`), `source` (a session id or path, a PR URL, or `manual`), and `project: "[[<repo>]]"`.
 
 **Folders and names.** `inbox/`, `in-progress/`, `projects/<repo>/`, `projects/general/` (cross-repo or no repo), `specs/` (with `specs/_spec-template.md`), `archive/`, `AGENTS.md`, and a root `Bot Team/` folder for team notes that aren't projects (usage log, audits, setup notes), indexed by `Bot Team/Bot Team.md`. Done notes are filed as `projects/<repo>/<date> <repo> <topic>.md`, with the note's `created` date. There's no `done/` folder.
 
-**Statuses.** `draft`: a bot is still working; new plan notes start here in `inbox/`. `needs-review`: the bot is done and the owner needs to look. `approved`: only the owner sets it; the note waits in `inbox/` until the go, then moves to `in-progress/`. `done`: finished and filed; weekly session summaries are written straight to their project folder as `done`. `blocked`: paused by an outside decision, with a `Blocked on:` line naming the reason and who; it stays where it is and is never filed, archived or flagged.
+**Statuses.** `draft`: a bot is still working. `needs-review`: the bot is done and the owner needs to look. `approved`: signed off, set only by the owner. `done`: finished and filed; weekly session summaries are written straight to their project folder as `done`. `blocked`: paused by an outside decision, with a `Blocked on:` line naming the reason and who; it stays where it is and is never filed, archived or flagged. Plan notes move through these as in [How a plan moves](#how-a-plan-moves).
 
 **Specs** stay in `specs/` through every status. A research bot writes one from the template and sets `needs-review`; the owner approves; a build bot starts only on the owner's go, then fills in the build log (PR, deviations, follow-ups) and sets `done`.
 
@@ -290,7 +292,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 ## Shared skills worth copying
 
-Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These six are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter.
+Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These six are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills; where one restates a rule, the rule's section here is the definition.
 
 ### pr-review-loop
 
@@ -379,7 +381,7 @@ Don't:
 
 ## Routines worth copying
 
-Each routine's prompt in the [routine reference](#routine-reference) is the backup: rebuild a routine by pasting its prompt and schedule into the owning bot. Cadence rules:
+Each routine's prompt in the [routine reference](#routine-reference) is the backup: rebuild a routine by pasting its prompt and schedule into the owning bot. **Routine cadence:**
 
 - Only work that would block the owner's day runs hourly or faster. Upkeep runs weekly by default; daily is for what the owner reads daily, such as the recap and morning nudge.
 - Weekdays only, in working hours, nothing after 5 PM. An account's [private brain doc](#private-brain-docs) can move these hours, for example to evenings and weekends.
@@ -396,7 +398,7 @@ The routines (times are in your own zone):
 | [End-of-day recap](#end-of-day-recap) | Orchestrator | Weekdays ~3:15 PM |
 | [Daily accomplishments update](#daily-accomplishments-update) | Historian | Weekdays ~3:00 PM, before the recap |
 | [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~3:00 PM, after the accomplishments update |
-| Monday brain and styles refresh ([process](#rolling-readme-prs)) | Every bot | Mondays ~9:15 AM |
+| Weekly brain sync, each bot ([process](#rolling-readme-prs)) | Every bot | On the coordinator's sync message |
 | [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:00 AM; runs only when 28 days have passed) |
 | [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Sundays ~8:00 PM (an exception to weekday hours; see the routine) |
 | [Weekly session summaries](#weekly-session-summaries) | Historian | Mondays ~10:00 AM, with a Tue–Fri noon fallback |
@@ -413,9 +415,8 @@ Only the owning bot can read a routine's prompt back, so the [routine reference]
 
 Brain and styles each get one rolling draft PR a week, shared by every Grok Bot account the owner runs. Whichever account has notes first opens it; the others pull its latest head, commit on top and never open a second. Where accounts differ, this file describes both. Mid-week refinements stay in memory until the daily run, and the default branch is the source of truth once the PR merges. The daily brain and styles runs commit around 3 PM, the Friday run marks both PRs ready, and the owner reviews and merges.
 
-- **Weekly brain memory audit.** Once a week (Monday, or the first weekday after last week's PR merges), the coordinator compares the [Core rules index](#core-rules-index) on main with each bot's memory copy in both directions: memory lines missing or worded differently are rewritten from main, and memory rules the index lacks are flagged for the rolling PR. It reports what drifted and what was fixed, or one line that everything matches.
-- **Monday brain and styles refresh.** Around 9:15 AM each Monday, every bot reads BRAIN.md (never README.md) and the styles README from their default branches into memory, replacing its core rules memory file with the index word for word. Bots only pull; syncing changes back up is the coordinator's job.
-- **No bot team sync while a brain or styles PR is open.** The coordinator tells the owner, postpones the sync and re-checks daily.
+- **Weekly brain sync.** Every bot records the brain main commit it last synced, in memory or a state file. Each Monday after the rolling PR merges, the coordinator posts the range `<last-synced-sha>..<main-sha>` in the sync message. Each bot reads only `git diff <last-synced-sha>..origin/main -- BRAIN.md .agents/skills`, updates or forgets memory facts to match every changed hunk, and saves the new sha; the styles README syncs the same way. Bots only pull. A memory rule BRAIN.md doesn't carry is flagged for the rolling PR.
+- **An open PR at sync time is a nudge.** If a brain or styles PR is open when the sync is due, the coordinator prompts the owner to merge it so the sync can run, and re-checks daily.
 
 ### Routine reference
 
@@ -726,24 +727,20 @@ If neither repo has an open PR with changes, send nothing.
 #### Weekly brain memory audit
 
 - **Owner:** Orchestrator
-- **Schedule:** `0 9 * * 1-5` in your time zone (weekdays ~9:00 AM), flexible ±15 min. The audit itself runs once a week: on Monday when last week's rolling PR is already merged, otherwise on the first weekday morning after it merges.
-- **Copy:** word for word except where noted: the handoff folder path is shown as `<handoff>`, and the private-doc line is generalized.
+- **Schedule:** `0 9 * * 1-5` in your time zone (weekdays ~9:00 AM), flexible ±15 min. The sync itself runs once a week, after last week's rolling PR merges.
+- **Copy:** word for word except where noted: the handoff folder path is shown as `<handoff>`.
 - **Prompt:**
 
 ```text
-Justin's words (2026-11-10): "Note the brain PR is merged and now is the source of truth for how the bot team works. As we refine through the week, keep that in your local memory, update the rolling PR per your schedule..., and then on mondays, audit your local memory against the (but not until rolling pr is merged) brain main branch to ensure they're in sync. This way we ensure we don't have drift between local memory/refinements and my either outstanding or solidified (via merge) brain copy on github."
+Each weekday morning, sync the bot team's memory with brain main by diff, at most once a week (Monday, or the first weekday after last week's rolling brain PR merges).
 
-This runs each weekday morning, but does the audit at most once per week: on Monday, or on the first weekday after that once the previous week's rolling brain PR is merged.
-
-1. Read <handoff>/brain-audit-state.md, which records the ISO week of the last audit. If this week's audit is already done, stop quietly.
-2. Find last week's rolling brain PR on Justintime50/brain (the one the Friday routine marked ready). If it's still open, don't audit. Stop quietly, except on Monday: then tell Justin in one line in this Orchestrator chat that the audit is waiting on that PR (with its link), and re-check on later weekday mornings. If it's merged or closed, or there was no rolling PR last week, go on.
-3. Read BRAIN.md on brain main (and its .agents/skills) alongside this bot's own memory (profile and journal) and the shared user memory about bot-team process.
-4. Compare them:
-   - A process rule in memory that main doesn't reflect, and that isn't queued in the current rolling PR, gets flagged for the next daily brain PR update.
-   - A memory fact that contradicts main or is superseded by it gets rewritten or forgotten to match main.
-   - Private, employer-specific items belong in the private brain doc via the vault-owner bot, not in the public brain repo.
-5. Record this ISO week in <handoff>/brain-audit-state.md.
-6. Tell Justin in one short message what drifted and what was fixed. If nothing drifted, send one line saying memory and brain main are in sync.
+1. Read <handoff>/brain-audit-state.md: the ISO week of the last sync and the brain and styles main shas it synced to. If this week's sync is done, stop quietly.
+2. If a brain or styles PR is open, tell Justin in one line in this chat, with its link, that merging it lets the sync run, then stop. Re-check on later weekday mornings.
+3. Fetch both repos. Run `git diff <brain-sha>..origin/main -- BRAIN.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles. If both are empty, record the week and stop quietly.
+4. Update or forget my own memory facts to match every changed hunk. Flag any process rule in my memory that BRAIN.md doesn't carry and the rolling PR doesn't queue for the next daily brain PR update; employer-specific items go to the private brain doc through Historian.
+5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs from your own last-synced shas, update or forget memory facts to match every hunk, and save the new shas.
+6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
+7. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
 
 Never merge, force-push or approve anything.
 ```
@@ -777,7 +774,6 @@ Current as of 2026-11-30. Running today. Account-specific details, including the
   - Platform Engineer owns every other company repo.
   - Historian keeps the work vault (shared pages, audit, weekly summaries) and the work accomplishments notes, including the weekly usage snapshot.
 - **Connectors:** GitHub, work Gmail, the company Slack workspace, the company issue tracker and wiki, Google Drive and Google Docs, plus X. Tool lockdowns are as in the README's human setup guide.
-- **Machines:** the work laptop is registered with the app and holds `gh`, git over SSH, the client-library checkouts and the vault. Most other company repos live on the company dev VM, reached from the laptop over SSH. The vault also syncs from a 5-minute cron on that dev VM (see [Vault layout](#vault-layout)).
 - **Avatars:** Orchestrator blob/black, Historian square/violet, Adversarial Reviewer sparkle/red, Researcher blob/magenta. The engineers are all stars: Client Libs Engineer green, Docs Engineer blue, Platform Engineer gray, DevEnv Engineer orange.
 - **Settings:** every bot has notifications for agent updates on. Globally, auto-update when idle is on and notifications are off. The laptop's local-tool permission is "always", and the registered phone's is "ask".
 - **Code review:** repos on the company's separate code-review tool use that tool's own branch and review commands instead of git push and a GitHub PR.
@@ -788,7 +784,6 @@ Current as of 2026-11-26. Running today. Account-specific details live in the ac
 
 - **Bots:** the team from [Team structure](#team-structure), trimmed to what personal work needs: Orchestrator, one engineer bot per personal area (for example open-source projects, and the dev environment), Adversarial Reviewer, Researcher, and Historian. Historian is vault-only: it keeps the personal vault and does not keep an accomplishments log.
 - **Connectors:** GitHub, personal Gmail, and personal Google Drive and Google Docs. Add Slack or an issue tracker only if personal work uses them. Lock down tools as in the README's human setup guide.
-- **Machines:** a personal computer registered with the app, holding `gh`, git over SSH, personal repos and the personal vault.
 - **Setup:** follow the README's step-by-step setup. Start with fewer routines and add them as you need them.
 - **Not covered:** calendar and meetings.
 
