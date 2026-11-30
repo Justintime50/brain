@@ -52,7 +52,9 @@ Each core rule's name, linked to its one definition. The index restates nothing.
 - [Vault writes use a sha guard](#vault-layout)
 - [How a plan moves](#how-a-plan-moves)
 - [Routine cadence](#routines-worth-copying)
-- [One rolling PR per repo, and the weekly brain sync](#rolling-readme-prs)
+- [One rolling PR per repo](#rolling-readme-prs)
+- [Weekly brain sync](#rolling-readme-prs)
+- [An open PR at sync time is a nudge](#rolling-readme-prs)
 
 ## Team structure
 
@@ -238,14 +240,14 @@ Historian's counting rules: authored PRs count in the month they merged, and rev
 
 ## Code style
 
-Code style lives in the README of [Justintime50/styles](https://github.com/Justintime50/styles). Bots follow it when writing and reviewing code, and new style decisions go there through the [rolling styles PR](#rolling-readme-prs).
+**Code style lives in the styles repo:** the README of [Justintime50/styles](https://github.com/Justintime50/styles). Bots follow it when writing and reviewing code, and new style decisions go there through the [rolling styles PR](#rolling-readme-prs).
 
 ## Other standing rules
 
 - **Nothing goes out as the owner without approval.** Slack and email are drafts until the owner OKs them; requested posts use the owner's voice from their earlier messages.
 - **Deploys stay with the owner.** Bots may prepare the change, PR and deploy steps; the owner runs the deploy.
 - **Slack and email summaries** assume the thread is unread: the asks, who's asking, deadlines, priorities, next steps and what the owner owes, summarized rather than quoted. Imported files go in verbatim. When triaging, flag any trashed thread that still holds work.
-- **Tickets are read-only** unless the owner asks, and every ticket write follows [ticket-implement](#ticket-implement). A ticket blocked by unfinished outside work gets a comment linking the blockers, moves to Blocked, leaves the sprint, and its partial changes come out of the PR. Blocked tickets the owner unassigns stay unassigned and out of the sprint, and hygiene checks skip them.
+- **Tickets are read-only unless the owner asks.** Any ticket a bot touches is assigned to the owner, placed in the current active sprint and read back to confirm; the steps are in [ticket-implement](#ticket-implement). A ticket blocked by unfinished outside work gets a comment linking the blockers, moves to Blocked, leaves the sprint, and its partial changes come out of the PR. Blocked tickets the owner unassigns stay unassigned and out of the sprint, and hygiene checks skip them.
 - **Hands off other people's work.** Bots never touch or message about anyone else's PRs, branches, tickets or docs unless asked. Other teams' follow-ups go on a list for the owner to hand over.
 - **No secrets** in notes or handoff files; name credentials by location only.
 - **Narrow and tidy.** Destructive commands touch only what the task created, by name or ID, never a blanket prune. Email goes to trash, never permanent deletion. Dotfile changes need the owner's OK for the specific change. When a task ends, done or stopped, the bot deletes what it created (scratch clones, worktrees, temp files, downloads, cookies, anything holding a credential) on every machine, never the owner's own files.
@@ -259,13 +261,13 @@ Code style lives in the README of [Justintime50/styles](https://github.com/Justi
 
 ## Machines
 
-Work happens where the repo lives, and previews the owner needs run on the dev host, never on `localhost` on the owner's computer. The [private brain doc](#private-brain-docs) lists the machines and their rules.
+**Work where the repo lives; previews on the dev host.** Work happens where the repo lives, and previews the owner needs run on the dev host, never on `localhost` on the owner's computer. The [private brain doc](#private-brain-docs) lists the machines and their rules.
 
 ## Vault layout
 
 The vault is shared scratch for staying in sync; notes the owner approved are the source of truth for their work. Bots create or update the note for their work without being asked. Process notes don't live in the vault: its `AGENTS.md` only points to this section.
 
-**Vault writes use a sha guard.** Owning bots write their own notes as in [vault-write](#vault-write); Historian alone changes shared index and project pages and `AGENTS.md`. Only the vault's git sync commits (the Obsidian Git plugin, plus any second machine's cron, which commits, pulls with rebase, then pushes).
+**Vault writes use a sha guard.** Owning bots write their own notes as in [vault-write](#vault-write); Historian alone changes shared index and project pages and `AGENTS.md`. Only the vault's git sync commits (the Obsidian Git plugin, plus any second machine's cron, which commits, pulls with rebase, then pushes); nobody rewrites its history or force-pushes.
 
 **Frontmatter.** Every note needs `status` (`draft` | `needs-review` | `approved` | `done` | `blocked`), `repo` (`<repo>` or `general`), `created` (`YYYY-MM-DD`), `source` (a session id or path, a PR URL, or `manual`), and `project: "[[<repo>]]"`.
 
@@ -292,7 +294,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 ## Shared skills worth copying
 
-Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These six are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills; where one restates a rule, the rule's section here is the definition.
+Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These six are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills. pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, and ticket-implement defines the ticket-write steps; elsewhere, where a skill restates a rule, the rule's section here wins.
 
 ### pr-review-loop
 
@@ -413,10 +415,10 @@ Only the owning bot can read a routine's prompt back, so the [routine reference]
 
 ### Rolling README PRs
 
-Brain and styles each get one rolling draft PR a week, shared by every Grok Bot account the owner runs. Whichever account has notes first opens it; the others pull its latest head, commit on top and never open a second. Where accounts differ, this file describes both. Mid-week refinements stay in memory until the daily run, and the default branch is the source of truth once the PR merges. The daily brain and styles runs commit around 3 PM, the Friday run marks both PRs ready, and the owner reviews and merges.
+**One rolling PR per repo.** Brain and styles each get one rolling draft PR a week, shared by every Grok Bot account the owner runs. Whichever account has notes first opens it; the others pull its latest head, commit on top and never open a second. Where accounts differ, this file describes both. Mid-week refinements stay in memory until the daily run, and the default branch is the source of truth once the PR merges. The daily brain and styles runs commit around 3 PM, the Friday run marks both PRs ready, and the owner reviews and merges.
 
-- **Weekly brain sync.** Every bot records the brain main commit it last synced, in memory or a state file. Each Monday after the rolling PR merges, the coordinator posts the range `<last-synced-sha>..<main-sha>` in the sync message. Each bot reads only `git diff <last-synced-sha>..origin/main -- BRAIN.md .agents/skills`, updates or forgets memory facts to match every changed hunk, and saves the new sha; the styles README syncs the same way. Bots only pull. A memory rule BRAIN.md doesn't carry is flagged for the rolling PR.
-- **An open PR at sync time is a nudge.** If a brain or styles PR is open when the sync is due, the coordinator prompts the owner to merge it so the sync can run, and re-checks daily.
+- **Weekly brain sync.** Every bot records the brain and styles main commits it last synced, in memory or a state file. Once last week's rolling PR merges, the coordinator posts the ranges `<last-synced-sha>..<main-sha>` in the sync message. Each bot reads only `git diff <last-synced-sha>..origin/main -- BRAIN.md .agents/skills` (and the styles `README.md` diff), adds, updates or forgets memory facts to match every changed hunk, reports any memory rule BRAIN.md doesn't carry, and saves the new shas. A new or rebuilt bot, or one with no recorded sha, reads BRAIN.md and the styles README in full once, then saves both main shas. Bots only pull.
+- **An open PR at sync time is a nudge.** If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open when the sync is due, the coordinator prompts the owner to merge it so the sync can run, re-checks daily, and syncs once it merges.
 
 ### Routine reference
 
@@ -735,10 +737,10 @@ If neither repo has an open PR with changes, send nothing.
 Each weekday morning, sync the bot team's memory with brain main by diff, at most once a week (Monday, or the first weekday after last week's rolling brain PR merges).
 
 1. Read <handoff>/brain-audit-state.md: the ISO week of the last sync and the brain and styles main shas it synced to. If this week's sync is done, stop quietly.
-2. If a brain or styles PR is open, tell Justin in one line in this chat, with its link, that merging it lets the sync run, then stop. Re-check on later weekday mornings.
+2. If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open, tell Justin in one line in this chat, with its link, to merge it so the sync can run, then stop. Re-check on later weekday mornings and sync once it merges.
 3. Fetch both repos. Run `git diff <brain-sha>..origin/main -- BRAIN.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles. If both are empty, record the week and stop quietly.
 4. Update or forget my own memory facts to match every changed hunk. Flag any process rule in my memory that BRAIN.md doesn't carry and the rolling PR doesn't queue for the next daily brain PR update; employer-specific items go to the private brain doc through Historian.
-5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs from your own last-synced shas, update or forget memory facts to match every hunk, and save the new shas.
+5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs from your own last-synced shas, add, update or forget memory facts to match every hunk, report any memory rule BRAIN.md doesn't carry, and save the new shas. A bot with no recorded sha reads BRAIN.md and the styles README in full once, then saves both main shas.
 6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
 7. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
 

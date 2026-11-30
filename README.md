@@ -11,7 +11,7 @@ The team is one coordinator bot I talk to, a few engineer bots that each own an 
 This repo does three jobs at once:
 
 - **The story** of what the team changed, how it evolved and what I learned: [Results](#results), [How velocity tripled](#how-velocity-tripled) and [How the team evolved](#how-the-team-evolved).
-- **Technical instructions** anyone can follow to build their own: [Step-by-step setup](#step-by-step-setup), [Connectors to set up](#connectors-to-set-up) and [Machines](BRAIN.md#machines).
+- **Technical instructions** anyone can follow to build their own: [Step-by-step setup](#step-by-step-setup), [Connectors to set up](#connectors-to-set-up) and [Machines](#machines).
 - **A backup and the current state of my team,** enough to recreate it, in [BRAIN.md](BRAIN.md): the manifesto, every bot's ready-to-paste description, the rules, the shared skills, the routines with their full prompts and the per-account details.
 
 [BRAIN.md](BRAIN.md) is the single source of truth for the team's process and setup, and its backup and rebuild record. Bots read only that file, so routine reads and team syncs skip this README. Nothing outside its [Account-specific setup](BRAIN.md#account-specific-setup) is tied to one employer; wherever my setup points at a company system, it uses a placeholder such as "your company's docs repo". Code style lives in my [styles repo](https://github.com/Justintime50/styles). To change either file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
@@ -26,7 +26,7 @@ This repo does three jobs at once:
 - **Build your own**
   - [Step-by-step setup](#step-by-step-setup)
   - [Connectors to set up](#connectors-to-set-up)
-  - [Machines](BRAIN.md#machines)
+  - [Machines](#machines)
 
 ## Results
 
@@ -144,3 +144,11 @@ Connector details a rebuild needs:
 - Slack: optionally `slack_send_message` and `slack_schedule_message`, if you'd rather bots never post
 
 **The vault isn't a connector.** It's a git-backed Obsidian vault in a private repo on your computer, synced by the Obsidian Git plugin (step 4 of [Step-by-step setup](#step-by-step-setup)). Who writes to it is in [Vault layout](BRAIN.md#vault-layout) and the [vault-write](BRAIN.md#vault-write) skill.
+
+## Machines
+
+- **The shared box** is an always-on Linux machine shared by all your bots, for scratch work and handoff files. It isn't a security boundary between bots, and nothing depends on browser logins there. Keep GitHub credentials on your own computer, and never sign GitHub in on the shared box.
+- **Your computer,** registered in the Grok Bot desktop app with local-tool permission "always", holds `gh`, git over SSH, your repos and the vault. Bots reach it only while the app runs and the computer is awake, so long jobs run under `caffeinate` on a Mac.
+- **A dev VM** (optional), reached over SSH. Previews, dev servers and visual proof you need to see run there, never on `localhost` on your computer.
+
+Long jobs save progress to files so they can resume after a timeout. To copy a file from your computer to the box, stage it in a cache folder in your home directory (not `/tmp`) and delete it afterward; remove `._*` files after unpacking a macOS archive. On a Mac, load your SSH key into the keychain so git never stops at a passphrase; keys on servers have no passphrase, so crons survive reboots.
