@@ -8,17 +8,17 @@ Setting up a team of AI bots in Grok Bot roughly tripled my velocity and deliver
 
 The team is one coordinator bot I talk to, a few engineer bots that each own an area, and a handful of cross-cutting helpers: a reviewer, a researcher, and a historian that keeps the notes vault and, on accounts that use it, the accomplishments log.
 
-This README does three jobs at once:
+This repo does three jobs at once:
 
 - **The story** of what the team changed, how it evolved and what I learned: [Results](#results), [How velocity tripled](#how-velocity-tripled) and [How the team evolved](#how-the-team-evolved).
-- **Technical instructions** anyone can follow to build their own: [Step-by-step setup](#step-by-step-setup), [Connectors to set up](#connectors-to-set-up) and [Machines](#machines).
-- **A backup and the current state of my team,** enough to recreate it: every bot's ready-to-paste description, the rules, the shared skills and the routines with their full prompts, from [Team structure](#team-structure) through [Routines worth copying](#routines-worth-copying), plus the per-account details in [Account-specific setup](#account-specific-setup).
+- **Technical instructions** anyone can follow to build their own: [Step-by-step setup](#step-by-step-setup), [Connectors to set up](#connectors-to-set-up) and [Machines](BRAIN.md#machines).
+- **A backup and the current state of my team,** enough to recreate it, in [BRAIN.md](BRAIN.md): the manifesto, every bot's ready-to-paste description, the rules, the shared skills, the routines with their full prompts and the per-account details.
 
-This README is the single source of truth for the team's process and setup, and its backup and rebuild record. Nothing outside [Account-specific setup](#account-specific-setup) is tied to one employer. Wherever my setup points at a company system, this README uses a placeholder such as "your company's docs repo" or "your dev VM". Code style isn't covered here; it lives in my [styles repo](https://github.com/Justintime50/styles) (see [Code style](#code-style)). To add to this file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
+[BRAIN.md](BRAIN.md) is the single source of truth for the team's process and setup, and its backup and rebuild record. Bots read only that file, so routine reads and team syncs skip this README. Nothing outside its [Account-specific setup](BRAIN.md#account-specific-setup) is tied to one employer; wherever my setup points at a company system, it uses a placeholder such as "your company's docs repo". Code style lives in my [styles repo](https://github.com/Justintime50/styles). To change either file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
 
 ## Contents
 
-- [Core rules index](#core-rules-index)
+- **[BRAIN.md](BRAIN.md): how the team works.** Bots read only that file: the core rules, team structure, bot profiles, rules, shared skills, routines and per-account setup.
 - **The story**
   - [Results](#results)
   - [How velocity tripled](#how-velocity-tripled)
@@ -26,24 +26,7 @@ This README is the single source of truth for the team's process and setup, and 
 - **Build your own**
   - [Step-by-step setup](#step-by-step-setup)
   - [Connectors to set up](#connectors-to-set-up)
-  - [Machines](#machines)
-- **The current team (reference and backup)**
-  - [Team structure](#team-structure)
-  - [Bot profiles](#bot-profiles)
-  - [Handoff and reporting rules](#handoff-and-reporting-rules)
-  - [Verify and cite](#verify-and-cite)
-  - [When to use Adversarial Reviewer](#when-to-use-adversarial-reviewer)
-  - [Git, PR and commit conventions](#git-pr-and-commit-conventions)
-  - [Code style](#code-style)
-  - [Other standing rules](#other-standing-rules)
-  - [How a plan moves](#how-a-plan-moves)
-  - [Shared skills worth copying](#shared-skills-worth-copying)
-  - [Routines worth copying](#routines-worth-copying)
-- **Per account**
-  - [Account-specific setup](#account-specific-setup)
-  - [Private brain docs](#private-brain-docs)
-
-The bot team's process, rules, bots, skills, routines and per-account setup are in [BRAIN.md](BRAIN.md).
+  - [Machines](BRAIN.md#machines)
 
 ## Results
 
@@ -95,7 +78,7 @@ Lessons from that path:
 - Measure a team change. Compare usage and hop counts about two weeks after a reorg, and split a lane only if one area is clearly a bottleneck.
 - Keep one human approval gate. Nothing ships or posts without the human's OK; only fixes for review findings on a bot's own draft PR go straight on.
 - A clean-context reviewer bot is worth having. Ask it what would break, not for polish.
-- Give the notes vault a keeper for shared pages and a daily audit; owning bots write their own notes directly with a sha guard (see [Vault layout](#vault-layout)).
+- Give the notes vault a keeper for shared pages and a daily audit; owning bots write their own notes directly with a sha guard (see [Vault layout](BRAIN.md#vault-layout)).
 - Give the human one inbox and one voice: every bot's questions and reports go through the coordinator.
 - Run routines only as often as someone will act on them.
 - Write rules down right after whatever prompted them, in a place every bot reads.
@@ -103,8 +86,6 @@ Lessons from that path:
 - A shared read-only researcher keeps owners shipping, as long as quick checks stay with the owner.
 - Let a merge trigger finish the ticket side; status that waits on a human to remember drifts.
 - Gate review by risk, not habit; review once when the work is done, not every push, and ask for sources on every claim.
-
-**Retiring a bot.** Deleting a bot erases its memory, including team facts it saved. Hide it first. Have it write its rules to a handoff file, and seed the new owner with that file (a description section plus a facts section it saves to memory). Delete it only after that.
 
 ### Further reading
 
@@ -119,18 +100,18 @@ The design leaned on these public sources:
 
 ## Step-by-step setup
 
-These steps build the team described in [The current team](#team-structure) on a fresh Grok Bot account. Swap in your own repos, systems and names as you go.
+These steps build the team described in [The current team](BRAIN.md#team-structure) on a fresh Grok Bot account. Swap in your own repos, systems and names as you go.
 
 1. **Account and computer.** Create the Grok Bot account. Install the desktop app on your computer, register it, set local-tool permission to "always", and keep the app running.
 2. **Connectors.** Connect GitHub, Gmail, Slack, Atlassian, Google Drive and Google Docs (see [Connectors to set up](#connectors-to-set-up) for the Gmail scope and GitHub repo grants a rebuild needs).
 3. **Lock down tools.** In global settings, turn off the connector tools listed in [Connectors to set up](#connectors-to-set-up), set your time zone so every bot reports times in your zone, and turn on auto-update when idle. If you register a phone, give it "ask", not "always".
 4. **Vault.** Create a private git repo for your Obsidian vault and clone it on your computer. Install the Obsidian Git plugin, and set it to auto commit, push and pull every 5 minutes, plus pull on open.
 5. **Check your computer.** Confirm `gh auth status` shows your account, your SSH key works, your repos are where you expect, and the vault from step 4 syncs with Obsidian Git.
-6. **Orchestrator.** Rename your primary bot to Orchestrator, send its [description](#ready-to-paste-descriptions) as a message and ask it to remember it, then send it the standing rules from this guide to save to memory.
-7. **Specialists.** Create the other bots in this order: Historian → the engineer bots → Researcher → Adversarial Reviewer. Historian comes early because it keeps the vault (shared index pages, the rules file, git sync and a daily audit); other bots write their own notes directly (see [Vault layout](#vault-layout)). The reviewer depends on the others. For each bot, create it with its name and picture, send its description as the bot's first message and ask it to remember it, leave the label empty, turn on notifications for agent updates, then send it its rules and tell it to save them to memory.
-8. **Team-wide rules.** Send every bot the shared rules: [reporting and handoffs](#handoff-and-reporting-rules), [verify and cite](#verify-and-cite), [when to use the reviewer](#when-to-use-adversarial-reviewer), [git conventions](#git-pr-and-commit-conventions), the [code style](#code-style) link, the [other standing rules](#other-standing-rules), and the routine cadence rules. Bot descriptions and memory use the [canonical sentences](#shared-rules-in-every-description) for shared rules.
-9. **Shared skills.** Ask Orchestrator to save each of the six [shared skills](#shared-skills-worth-copying) as a shared skill, replacing the examples with your own repos and tracker.
-10. **Routines.** Ask the owning bot to create each of the [routines](#routines-worth-copying) with the schedule or trigger in the table, starting with the morning nudge, end-of-day recap and the daily brain README PR.
+6. **Orchestrator.** Rename your primary bot to Orchestrator, send its [description](BRAIN.md#ready-to-paste-descriptions) as a message and ask it to remember it, then send it the standing rules from this guide to save to memory.
+7. **Specialists.** Create the other bots in this order: Historian → the engineer bots → Researcher → Adversarial Reviewer. Historian comes early because it keeps the vault (shared index pages, the rules file, git sync and a daily audit); other bots write their own notes directly (see [Vault layout](BRAIN.md#vault-layout)). The reviewer depends on the others. For each bot, create it with its name and picture, send its description as the bot's first message and ask it to remember it, leave the label empty, turn on notifications for agent updates, then send it its rules and tell it to save them to memory.
+8. **Team-wide rules.** Send every bot the shared rules: [reporting and handoffs](BRAIN.md#handoff-and-reporting-rules), [verify and cite](BRAIN.md#verify-and-cite), [when to use the reviewer](BRAIN.md#when-to-use-adversarial-reviewer), [git conventions](BRAIN.md#git-pr-and-commit-conventions), the [code style](BRAIN.md#code-style) link, the [other standing rules](BRAIN.md#other-standing-rules), and the routine cadence rules. Bot descriptions and memory use the [canonical sentences](BRAIN.md#shared-rules-in-every-description) for shared rules.
+9. **Shared skills.** Ask Orchestrator to save each of the six [shared skills](BRAIN.md#shared-skills-worth-copying) as a shared skill, replacing the examples with your own repos and tracker.
+10. **Routines.** Ask the owning bot to create each of the [routines](BRAIN.md#routines-worth-copying) with the schedule or trigger in the table, starting with the morning nudge, end-of-day recap and the daily brain README PR.
 11. **Smoke test.** Give each bot one harmless, read-only task. For example: Historian lists the vault, an engineer runs `gh pr list` or `git status` in its repo, Orchestrator summarizes your inbox and one Slack thread, and Researcher answers one sourced question.
 12. **Grow the rules from real decisions.** When a bot slips, write the rule down right away where every bot sees it. If it's about code style, put it in your style-guide README.
 
@@ -162,4 +143,4 @@ Connector details a rebuild needs:
 - Google Docs: `delete_content`, `replace_text`
 - Slack: optionally `slack_send_message` and `slack_schedule_message`, if you'd rather bots never post
 
-**The vault isn't a connector.** It's a git-backed Obsidian vault in a private repo on your computer, synced by the Obsidian Git plugin (step 4 of [Step-by-step setup](#step-by-step-setup)). Who writes to it is in [Vault layout](#vault-layout) and the [vault-write](#vault-write) skill.
+**The vault isn't a connector.** It's a git-backed Obsidian vault in a private repo on your computer, synced by the Obsidian Git plugin (step 4 of [Step-by-step setup](#step-by-step-setup)). Who writes to it is in [Vault layout](BRAIN.md#vault-layout) and the [vault-write](BRAIN.md#vault-write) skill.
