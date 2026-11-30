@@ -84,7 +84,7 @@ Rename the engineer lanes to match your own work. The pattern matters more than 
 
 Replace `{owner}` with your name and the bracketed placeholders with your own repos and systems. Send each one as that bot's first message and ask it to remember it, or paste it into a shared bot's description field.
 
-These are the live descriptions, generalized: names, hosts, repos and dollar thresholds are placeholders. Each shared rule uses the same sentence in every description, defined in its own section ([Handoff and reporting rules](#handoff-and-reporting-rules), [Git, PR and commit conventions](#git-pr-and-commit-conventions), [Other standing rules](#other-standing-rules)); where a live description still carries a superseded line, the copy states the current rule.
+These are the live descriptions, generalized: names, hosts, repos and dollar thresholds are placeholders. Each follows the README's [Profile pattern](README.md#profile-pattern). Each shared rule uses the same sentence in every description, defined in its own section (see the [Core rules index](#core-rules-index)); where a live description still carries a superseded line, the copy states the current rule.
 
 #### Orchestrator
 
@@ -222,7 +222,7 @@ Historian's counting rules: authored PRs count in the month they merged, and rev
 
 ## Machines
 
-**Work where the repo lives.** Each account's [private brain doc](#private-brain-docs) lists its machines, where previews run and whether `localhost` is allowed.
+**Work where the repo lives.** Bots work on the machine where the repo lives; each account's [private brain doc](#private-brain-docs) lists its machines, where previews run and whether `localhost` is allowed.
 
 - **The shared box** is for scratch work and handoff files. It isn't a security boundary between bots, and nothing depends on browser logins there. GitHub credentials (`gh`, git over SSH) stay on the owner's computer; never sign GitHub in on the box.
 - **The owner's computer** is reachable only while the Grok Bot app runs and the computer is awake. Long jobs run under `caffeinate` on a Mac and save progress to files so they can resume after a timeout.
@@ -383,7 +383,7 @@ Only the owning bot can read a routine's prompt back, so the [routine reference]
 
 **One rolling PR per repo.** Brain and styles each get one rolling draft PR a week, shared by every Grok Bot account the owner runs. Whichever account has notes first opens it; the others pull its latest head, commit on top and never open a second. Where accounts differ, this file describes both. Mid-week refinements stay in memory until the daily run, and the default branch is the source of truth once the PR merges.
 
-- **Weekly brain sync.** After last week's rolling PR merges, each bot syncs memory from the diff since the brain and styles shas it last saved (adding, updating or forgetting facts to match every hunk), never a full re-read; a bot with no saved sha reads both in full once. The steps are in the [Weekly brain memory audit](#weekly-brain-memory-audit) routine.
+- **Weekly brain sync.** After last week's rolling PR merges, each bot syncs memory from the diff since the brain and styles shas it last saved (adding, updating or forgetting facts to match every hunk), never a full re-read; a bot with no saved sha reads both in full once. The steps are in the [Weekly brain memory audit](#weekly-brain-memory-audit) routine. Bots only pull; brain changes go through the daily brain PR update.
 - **An open PR at sync time is a nudge.** If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open when the sync is due, the coordinator prompts the owner to merge it so the sync can run, re-checks daily, and syncs once it merges.
 
 ### Routine reference
