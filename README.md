@@ -108,7 +108,7 @@ These steps build the team described in [The current team](BRAIN.md#team-structu
 4. **Vault.** Create a private git repo for your Obsidian vault and clone it on your computer. Install the Obsidian Git plugin, and set it to auto commit, push and pull every 5 minutes, plus pull on open.
 5. **Check your computer.** Confirm `gh auth status` shows your account, your SSH key works, your repos are where you expect, and the vault from step 4 syncs with Obsidian Git.
 6. **Orchestrator.** Rename your primary bot to Orchestrator, send its [description](BRAIN.md#ready-to-paste-descriptions) as a message and ask it to remember it, then send it the standing rules from this guide to save to memory.
-7. **Specialists.** Create the other bots in this order: Historian → the engineer bots → Researcher → Adversarial Reviewer. Historian comes early because it keeps the vault (shared index pages, the rules file, git sync and a daily audit); other bots write their own notes directly (see [Vault layout](BRAIN.md#vault-layout)). The reviewer depends on the others. For each bot, create it with its name and picture, send its description as the bot's first message and ask it to remember it, leave the label empty, turn on notifications for agent updates, then send it its rules and tell it to save them to memory.
+7. **Specialists.** Create the other bots in this order: Historian → the engineer bots → Researcher → Adversarial Reviewer. Historian comes early because it keeps the vault (shared index pages, the rules file, git sync and a daily audit); other bots write their own notes directly (see [Vault layout](BRAIN.md#vault-layout)). The reviewer depends on the others. For each bot, create it with its name and picture (see [Profile pattern](#profile-pattern)), send its description as the bot's first message and ask it to remember it, leave the label empty, turn on notifications for agent updates, then send it its rules and tell it to save them to memory.
 8. **Team-wide rules.** Send every bot the shared rules: [reporting and handoffs](BRAIN.md#handoff-and-reporting-rules), [verify and cite](BRAIN.md#verify-and-cite), [when to use the reviewer](BRAIN.md#when-to-use-adversarial-reviewer), [git conventions](BRAIN.md#git-pr-and-commit-conventions), the [code style](BRAIN.md#code-style) link, the [other standing rules](BRAIN.md#other-standing-rules), and the routine cadence rules. Each shared rule uses the same sentence in every bot description, defined in the sections linked above; copy it from an existing [description](BRAIN.md#ready-to-paste-descriptions).
 9. **Shared skills.** Ask Orchestrator to save each of the six [shared skills](BRAIN.md#shared-skills-worth-copying) as a shared skill, replacing the examples with your own repos and tracker.
 10. **Routines.** Ask the owning bot to create each of the [routines](BRAIN.md#routines-worth-copying) with the schedule or trigger in the table, starting with the morning nudge, end-of-day recap and the daily brain README PR.
@@ -116,6 +116,21 @@ These steps build the team described in [The current team](BRAIN.md#team-structu
 12. **Grow the rules from real decisions.** When a bot slips, write the rule down right away where every bot sees it. If it's about code style, put it in your style-guide README.
 
 Usage limits depend on your plan. On a plan with tighter caps, start with fewer routines and add them as you need them.
+
+### Profile pattern
+
+Each bot has a name, a picture, an optional label (leave it empty) and a description. Personal bots have no description field, so send the description as the bot's first message and ask it to remember it. A shared bot still has a description field; paste it there. Either way, the description does most of the work, so write it in the first person and cover:
+
+1. **What it owns.** Name the repos, systems or folders.
+2. **How work reaches it, and where results go.** Usually "from Orchestrator, back to Orchestrator".
+3. **Guardrails.** The few rules it must never break.
+4. **Lane boundaries.** Who owns the neighboring areas, so it can flag crossover instead of doing it.
+
+A shape that works for engineer avatars is the same icon in a different color per engineer, with a distinct icon for each cross-cutting bot. That makes the bot list easy to scan.
+
+If your bots start without descriptions, have the coordinator draft each one from that bot's chat history. Comparing the drafts shows overlapping duties; give each duty a single owner.
+
+Keep longer standing rules in the bot's memory as separate rules rather than in its description. After creating a bot, send it its rules and tell it to save them to memory.
 
 ## Connectors to set up
 
@@ -147,9 +162,4 @@ Connector details a rebuild needs:
 
 ## Machines
 
-Bots work where each repo already lives. Your account's private brain doc lists your machines, where previews run and whether `localhost` is allowed.
-
-- **The shared box** is an always-on Linux machine shared by all your bots, for scratch work and handoff files. It isn't a security boundary between bots, and nothing depends on browser logins there. Keep GitHub credentials on your own computer, and never sign GitHub in on the shared box.
-- **Your computer,** registered in the Grok Bot desktop app with local-tool permission "always", holds `gh`, git over SSH and the vault. Bots reach it only while the app runs and the computer is awake, so long jobs run under `caffeinate` on a Mac.
-
-Long jobs save progress to files so they can resume after a timeout. To copy a file from your computer to the box, stage it in a cache folder in your home directory (not `/tmp`) and delete it afterward; remove `._*` files after unpacking a macOS archive. On a Mac, load your SSH key into the keychain so git never stops at a passphrase; keys on servers have no passphrase, so crons survive reboots.
+Register your computer in the Grok Bot desktop app with local-tool permission "always" and keep the app running; on a Mac, long jobs run under `caffeinate`. Load your SSH key into the keychain once so git never stops at a passphrase. Your account's private brain doc lists your machines, where previews run and whether `localhost` is allowed. The rules bots follow on every machine, including never signing GitHub in on the shared box, are in [BRAIN.md](BRAIN.md#machines).

@@ -80,21 +80,6 @@ Rename the engineer lanes to match your own work. The pattern matters more than 
 
 ## Bot profiles
 
-### Profile pattern
-
-Each bot has a name, a picture, an optional label (leave it empty) and a description. Personal bots have no description field, so send the description as the bot's first message and ask it to remember it. A shared bot still has a description field; paste it there. Either way, the description does most of the work, so write it in the first person and cover:
-
-1. **What it owns.** Name the repos, systems or folders.
-2. **How work reaches it, and where results go.** Usually "from Orchestrator, back to Orchestrator".
-3. **Guardrails.** The few rules it must never break.
-4. **Lane boundaries.** Who owns the neighboring areas, so it can flag crossover instead of doing it.
-
-A shape that works for engineer avatars is the same icon in a different color per engineer, with a distinct icon for each cross-cutting bot. That makes the bot list easy to scan.
-
-If your bots start without descriptions, have the coordinator draft each one from that bot's chat history. Comparing the drafts shows overlapping duties; give each duty a single owner.
-
-Keep longer standing rules in the bot's memory as separate rules rather than in its description. After creating a bot, send it its rules and tell it to save them to memory.
-
 ### Ready-to-paste descriptions
 
 Replace `{owner}` with your name and the bracketed placeholders with your own repos and systems. Send each one as that bot's first message and ask it to remember it, or paste it into a shared bot's description field.
@@ -194,7 +179,7 @@ Historian's counting rules: authored PRs count in the month they merged, and rev
 
 ## When to use Adversarial Reviewer
 
-**Review once, when it matters.** The reviewer is a clean-context bot that catches what the author missed. When to request it, the single end-of-work review, the validation pass and review fixes are defined in [pr-review-loop](#pr-review-loop). Written plans for bigger changes go past it too; quick asks and brainstorming skip it. Findings cover breaking changes and undesired behavior against precedent and the style rulebook, no nitpicks, each with file:line, severity (blocker or should-fix) and a fix. The reviewer never rewrites, approves, merges or comments on GitHub unless asked, and tests in throwaway repos or containers on the box when needed.
+**Review once, when it matters.** The reviewer is a clean-context bot that catches what the author missed. When to request it, the single end-of-work review, the validation pass and review fixes are defined in [pr-review-loop](#pr-review-loop); what it checks and how it reports are in its [description](#adversarial-reviewer). Written plans for bigger changes go past it too, and quick asks and brainstorming skip it. It tests in throwaway repos or containers on the box when needed.
 
 ## Git, PR and commit conventions
 
@@ -210,7 +195,7 @@ Historian's counting rules: authored PRs count in the month they merged, and rev
 - **Anything posted on GitHub as the owner** uses their words or gets their OK.
 - **Fold small related fixes into an existing PR,** and keep sibling PRs across repos matching file for file.
 - **Ticket key in the PR title,** Conventional Commit type first and the key at the end; no empty "link ticket" commits.
-- **Releases need an explicit go-ahead.** Tagging, publishing and marking a PR ready need an explicit go-ahead, which covers only what it names; a confirmed deploy isn't release approval. A failed publish is reported, not rerun.
+- **Releases need an explicit go-ahead.** Tagging, publishing and marking a PR ready each need one, covering only what it names; a confirmed deploy isn't release approval. A failed publish is reported, not rerun.
 - **Tools.** Prefer `gh api` and `gh pr view` over clones, with temporary clones in a temp folder. For build, lint and tests, use the cleanest published targets first: a justfile or Makefile target if one exists, then the project's package or env tooling (npm scripts, a venv and so on), then bare tool calls. Wait on CI only when needed, with one `gh pr checks <number> --watch --fail-fast --interval 30` call (`gh event listen` once available) instead of polling.
 - Branch names, commit messages, CI pinning and verify-only changes follow the [styles README](https://github.com/Justintime50/styles).
 
@@ -237,7 +222,7 @@ Historian's counting rules: authored PRs count in the month they merged, and rev
 
 ## Machines
 
-**Work where the repo lives.** Bots work in a worktree on the machine where the repo already lives. Each account's [private brain doc](#private-brain-docs) lists its machines, where previews run and whether `localhost` is allowed.
+**Work where the repo lives.** Each account's [private brain doc](#private-brain-docs) lists its machines, where previews run and whether `localhost` is allowed.
 
 - **The shared box** is for scratch work and handoff files. It isn't a security boundary between bots, and nothing depends on browser logins there. GitHub credentials (`gh`, git over SSH) stay on the owner's computer; never sign GitHub in on the box.
 - **The owner's computer** is reachable only while the Grok Bot app runs and the computer is awake. Long jobs run under `caffeinate` on a Mac and save progress to files so they can resume after a timeout.
@@ -396,9 +381,9 @@ Only the owning bot can read a routine's prompt back, so the [routine reference]
 
 ### Rolling README PRs
 
-**One rolling PR per repo.** Brain and styles each get one rolling draft PR a week, shared by every Grok Bot account the owner runs. Whichever account has notes first opens it; the others pull its latest head, commit on top and never open a second. Where accounts differ, this file describes both. Mid-week refinements stay in memory until the daily run, and the default branch is the source of truth once the PR merges. The daily brain and styles runs commit around 3 PM, the Friday run marks both PRs ready, and the owner reviews and merges.
+**One rolling PR per repo.** Brain and styles each get one rolling draft PR a week, shared by every Grok Bot account the owner runs. Whichever account has notes first opens it; the others pull its latest head, commit on top and never open a second. Where accounts differ, this file describes both. Mid-week refinements stay in memory until the daily run, and the default branch is the source of truth once the PR merges.
 
-- **Weekly brain sync.** Every bot records the brain and styles main commits it last synced, in memory or a state file. Once last week's rolling PR merges, the coordinator posts the ranges `<last-synced-sha>..<main-sha>` in the sync message. Each bot reads only `git diff <last-synced-sha>..origin/main -- BRAIN.md .agents/skills` (and the styles `README.md` diff), adds, updates or forgets memory facts to match every changed hunk, reports any memory rule BRAIN.md doesn't carry, and saves the new shas. A new or rebuilt bot, or one with no recorded sha, reads BRAIN.md and the styles README in full once, then saves both main shas. Bots only pull.
+- **Weekly brain sync.** After last week's rolling PR merges, each bot syncs memory from the diff since the brain and styles shas it last saved (adding, updating or forgetting facts to match every hunk), never a full re-read; a bot with no saved sha reads both in full once. The steps are in the [Weekly brain memory audit](#weekly-brain-memory-audit) routine.
 - **An open PR at sync time is a nudge.** If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open when the sync is due, the coordinator prompts the owner to merge it so the sync can run, re-checks daily, and syncs once it merges.
 
 ### Routine reference
@@ -459,7 +444,7 @@ Historian also appends a velocity report every four weeks when Orchestrator's [v
 
 - **Owner:** Historian
 - **Schedule:** `0 15 * * 1-5` in your time zone (weekdays ~3:00 PM), flexible: up to 10 min late, never early
-- **Copy:** updated from the live prompt: the former Rollup name and the vault-bot write step are now Historian writing the notes directly; employer hostnames stay generalized.
+- **Copy:** generalized: employer hostnames.
 - **Prompt:**
 
 ```text
@@ -485,7 +470,7 @@ Also post a brief result in this chat: the day's deliverables and numbers, what 
 
 - **Owner:** Historian
 - **Schedule:** weekdays ~3:00 PM in your time zone, after the daily accomplishments update, flexible: never early, up to 5 min late
-- **Copy:** drafted from the routine's described behavior (the live prompt could not be re-read from disk); updated 2026-11-18 for the root `Bot Team/` folder.
+- **Copy:** drafted from the routine's described behavior.
 - **Prompt:**
 
 ```text
@@ -502,7 +487,7 @@ Each weekday, after the daily accomplishments update (~3:00 PM), audit that day'
 
 - **Owner:** Orchestrator, with Historian computing and appending the note
 - **Schedule:** `0 9 * * 1` in your time zone (Mondays ~9:00 AM), flexible ±15 min. The report itself runs only when at least 28 days have passed since the last period ended; otherwise the run stops silently. The first run after the baseline is Monday Dec 7, 2026, covering Nov 10–Dec 6.
-- **Copy:** updated from the live 2026-11-16 prompt: Rollup/Obsidian renamed to Historian; the schedule and dates are unchanged. Employer-specific note paths stay as the Velocity note.
+- **Copy:** generalized: employer note paths (the Velocity note).
 - **Prompt:**
 
 ```text
@@ -517,7 +502,7 @@ When it's due, ask Historian in Grok Bot to compute the latest 4-week period wit
 
 - **Owner:** Historian
 - **Schedule:** `0 20 * * 0` in your time zone (Sundays ~8:00 PM), flexible ±15 min. This is a deliberate exception to the weekday-hours cadence: it's a cheap weekly snapshot and shouldn't wait until Monday.
-- **Copy:** drafted from the routine's described behavior (the live prompt could not be re-read from disk). No dollar amounts; the public copy also omits plan-limit fields the current plan doesn't have. The note moved to the root `Bot Team/` folder on 2026-11-18.
+- **Copy:** drafted from the routine's described behavior, with no dollar amounts or plan-limit fields.
 - **Prompt:**
 
 ```text
@@ -533,7 +518,7 @@ Once a week, append one row to the usage note in the vault's `Bot Team/` folder 
 
 - **Owner:** Orchestrator
 - **Schedule:** `30 10 * * 1` in your time zone (Mondays ~10:30 AM), flexible: never early, up to 15 min late
-- **Copy:** drafted from the live routine's described behavior (the live prompt could not be re-read from disk). The shared-box path is generalized as the week-summary folder.
+- **Copy:** drafted from the routine's described behavior; generalized: the week-summary folder path.
 - **Prompt:**
 
 ```text
@@ -549,7 +534,7 @@ Every Monday, have the engineer and cross-cutting bots write their own weekly su
 
 - **Owner:** Orchestrator
 - **Schedule:** `0 12 * * 1` in your time zone (Mondays ~12:00 PM), flexible: never early, up to 10 min late
-- **Copy:** drafted from the live routine's described behavior (the live prompt could not be re-read from disk).
+- **Copy:** drafted from the routine's described behavior.
 - **Prompt:**
 
 ```text
@@ -564,7 +549,7 @@ Every Monday around noon, ping Historian that the week's bot summaries are ready
 
 - **Owner:** Historian
 - **Schedule:** a group of two flexible cron listeners in your time zone: `0 10 * * 1` (Mondays ~10 AM) and `0 12 * * 2-5` (Tuesday–Friday ~noon fallback). The Monday run is the main one; the weekday noon run is a fallback only.
-- **Copy:** generalized from the 2026-11-16 saved prompt. Paths, hostnames and employer-specific repo names were removed; the writer role was updated to Historian, the current owner; advisory identifiers were omitted. The Grok Bot input is now the bots' self-written week files plus Orchestrator's noon ready ping, not transcript reading.
+- **Copy:** generalized: paths, hostnames, employer repo names and advisory identifiers.
 - **Prompt:**
 
 ```text
@@ -629,7 +614,7 @@ If nothing is new, send one line saying so. A fallback with nothing owed sends n
 
 - **Owner:** Orchestrator, with DevEnv Engineer committing
 - **Schedule:** weekdays ~3:00 PM in your time zone (your end of day), flexible
-- **Copy:** word for word except where noted: the retired vault folder's name, the private brain doc's file name and vault, the box folders for bot profiles and skills, the pending styles list's path, and the time zone are generalized.
+- **Copy:** generalized: the retired vault folder, the private brain doc's name and vault, box folder paths, the pending styles list's path and the time zone.
 - **Prompt:**
 
 ```text
@@ -666,7 +651,7 @@ Who hears about it: DevEnv Engineer and Historian, plus Adversarial Reviewer whe
 
 - **Owner:** Orchestrator
 - **Schedule:** weekdays ~3:00 PM in your time zone (your end of day), flexible
-- **Copy:** word for word except where noted: the Mac's machine name, the handoff folder paths, and the time zone are generalized.
+- **Copy:** generalized: the Mac's name, handoff folder paths and the time zone.
 - **Prompt:**
 
 ```text
@@ -693,7 +678,7 @@ Who hears about it: no one on daily runs, unless something is blocked or needs J
 
 - **Owner:** Orchestrator
 - **Schedule:** Fridays ~3:15 PM in your time zone, after the daily runs, up to 15 min late
-- **Copy:** word for word except where noted: the time zone is dropped.
+- **Copy:** generalized: the time zone is dropped.
 - **Prompt:**
 
 ```text
@@ -711,7 +696,7 @@ If neither repo has an open PR with changes, send nothing.
 
 - **Owner:** Orchestrator
 - **Schedule:** `0 9 * * 1-5` in your time zone (weekdays ~9:00 AM), flexible ±15 min. The sync itself runs once a week, after last week's rolling PR merges.
-- **Copy:** word for word except where noted: the handoff folder path is shown as `<handoff>`.
+- **Copy:** generalized: the handoff folder path, shown as `<handoff>`.
 - **Prompt:**
 
 ```text
