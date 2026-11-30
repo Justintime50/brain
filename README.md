@@ -147,8 +147,9 @@ Connector details a rebuild needs:
 
 ## Machines
 
+Bots work where each repo already lives. Your account's private brain doc lists your machines, where previews run and whether `localhost` is allowed.
+
 - **The shared box** is an always-on Linux machine shared by all your bots, for scratch work and handoff files. It isn't a security boundary between bots, and nothing depends on browser logins there. Keep GitHub credentials on your own computer, and never sign GitHub in on the shared box.
-- **Your computer,** registered in the Grok Bot desktop app with local-tool permission "always", holds `gh`, git over SSH, your repos and the vault. Bots reach it only while the app runs and the computer is awake, so long jobs run under `caffeinate` on a Mac.
-- **A dev VM** (optional), reached over SSH. Previews, dev servers and visual proof you need to see run there, never on `localhost` on your computer.
+- **Your computer,** registered in the Grok Bot desktop app with local-tool permission "always", holds `gh`, git over SSH and the vault. Bots reach it only while the app runs and the computer is awake, so long jobs run under `caffeinate` on a Mac.
 
 Long jobs save progress to files so they can resume after a timeout. To copy a file from your computer to the box, stage it in a cache folder in your home directory (not `/tmp`) and delete it afterward; remove `._*` files after unpacking a macOS archive. On a Mac, load your SSH key into the keychain so git never stops at a passphrase; keys on servers have no passphrase, so crons survive reboots.
