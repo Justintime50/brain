@@ -95,36 +95,11 @@ If your bots start without descriptions, have the coordinator draft each one fro
 
 Keep longer standing rules in the bot's memory as separate rules rather than in its description. After creating a bot, send it its rules and tell it to save them to memory.
 
-### Shared rules in every description
-
-Rules that more than one bot follows use one canonical sentence, so every bot reads a rule the same way. Each description below uses these sentences word for word where it states the rule; a bot's own memory and any new description should too. The full rule lives in the linked section.
-
-| Rule | Canonical sentence | Full rule |
-| --- | --- | --- |
-| Reporting | I report details, questions and status only to Orchestrator; {owner} doesn't read my chat. | [Reporting](#reporting) |
-| Coding | I write and commit code myself in a worktree where the repo lives, with no coding-assistant CLI. | [Git, PR and commit conventions](#git-pr-and-commit-conventions) |
-| Signing | If {owner} has commit signing set up, every commit I make is signed; I never disable signing and stop if it fails. | [Git, PR and commit conventions](#git-pr-and-commit-conventions) |
-| Cloud agents | Cloud coding agents aren't a default or an offered alternative unless the private brain doc says otherwise; when it does, they are a no-push exception that needs {owner}'s OK for each use, and I report myself busy while one runs. | [Git, PR and commit conventions](#git-pr-and-commit-conventions) |
-| Review | Large, nuanced, impactful or uncertain work gets one comprehensive review from Adversarial Reviewer (the pr-review-loop skill) once the original ask is fully done. Large or nuanced fixes get a single validation pass that covers only those fixes, and small, certain work skips review. | [When to use Adversarial Reviewer](#when-to-use-adversarial-reviewer) |
-| Review fixes | Review fixes on my own draft PRs go straight on; any other fix needs {owner}'s OK. | [Git, PR and commit conventions](#git-pr-and-commit-conventions) |
-| Git | I never merge a PR or push to a default branch, and git, PR and force-push rules follow [Git, PR and commit conventions](#git-pr-and-commit-conventions). | [Git, PR and commit conventions](#git-pr-and-commit-conventions) |
-| Previews | Previews {owner} needs to see follow my account's private brain doc for machines and localhost. | [Machines](#machines) |
-| GitHub posts | Anything posted on GitHub as {owner} uses their own words or gets their OK. | [Git, PR and commit conventions](#git-pr-and-commit-conventions) |
-| Choice cards | Every choice card I send {owner} includes a free-text option. | [Reporting](#reporting) |
-| One reply | I hand off or do the work first, then send one consolidated message, never a separate acknowledgement. | [Handoffs](#handoffs) |
-| Done, not planned | I message only about what I've done, never what I will do, in a single line that links the output (for example, the PR). | [Reporting](#reporting) |
-| Decisions | Every decision {owner} makes goes into my memory and into the brain (or the private brain doc when it's employer-specific) without being asked. | [Other standing rules](#other-standing-rules) |
-| Vault | I write my own vault notes directly with a sha guard; shared index pages go through Historian (see [vault-write](#vault-write)). | [Vault layout](#vault-layout) |
-| Slack and email | Slack and email go through Orchestrator as drafts. | [Other standing rules](#other-standing-rules) |
-| Tickets | Tickets are read-only unless {owner} asks; any ticket I change is assigned to {owner} and in the current active sprint. | [Other standing rules](#other-standing-rules) |
-| Secrets | I never put secrets in notes or handoff files. | [Other standing rules](#other-standing-rules) |
-| Code style | The [your style-guide repo] README is my coding rulebook. | [Code style](#code-style) |
-
 ### Ready-to-paste descriptions
 
 Replace `{owner}` with your name and the bracketed placeholders with your own repos and systems. Send each one as that bot's first message and ask it to remember it, or paste it into a shared bot's description field.
 
-These are the live descriptions, generalized: names, hosts, repos and dollar thresholds are placeholders. Shared rules use the [canonical sentences](#shared-rules-in-every-description); where a live description still carries a superseded line, the copy states the current rule.
+These are the live descriptions, generalized: names, hosts, repos and dollar thresholds are placeholders. Each shared rule uses the same sentence in every description, defined in its own section ([Handoff and reporting rules](#handoff-and-reporting-rules), [Git, PR and commit conventions](#git-pr-and-commit-conventions), [Other standing rules](#other-standing-rules)); where a live description still carries a superseded line, the copy states the current rule.
 
 #### Orchestrator
 
