@@ -32,7 +32,7 @@ The core rules, one line each, linked to the full rule, which wins if they diffe
 - **Code style lives in the styles repo.** [Code style](#code-style)
 - **Previews run on the dev VM,** never on localhost. [Machines](#machines)
 - **Nothing goes out as the owner without approval.** [Other standing rules](#other-standing-rules)
-- **Tickets are read-only unless the owner asks;** every ticket write follows [ticket-implement](#ticket-implement). [Other standing rules](#other-standing-rules)
+- **Tickets are read-only unless the owner asks.** Any ticket a bot touches is assigned to the owner, in the current active sprint and read back, except Blocked tickets, which leave the sprint. [Other standing rules](#other-standing-rules), [ticket-implement](#ticket-implement)
 - **Hands off other people's work.** [Other standing rules](#other-standing-rules)
 - **No secrets** in notes or handoff files. [Other standing rules](#other-standing-rules)
 - **Narrow and tidy.** Destructive commands touch only what the task created, email goes to trash, dotfile changes need an OK, and bots delete what they create. [Other standing rules](#other-standing-rules)
@@ -186,7 +186,7 @@ Historian's counting rules: authored PRs count in the month they merged, and rev
 
 - **Everything goes to Orchestrator.** Every bot sends details, questions and status for handed-off work only to Orchestrator, which writes the owner's version. FYI copies need no reply. A bot the owner messages directly answers normally.
 - **Engineer audit log.** Engineer bots post one short line with a link in their own chat, only for the first concrete deliverable of a piece of work, such as a PR opened. Other bots stay silent in their own chats.
-- **Only what needs the owner, done not planned.** One line linking the output, about what's done, never what will be done. Leave out happy-path details (CI or tests passing, draft state, a clean PR body) and required checks bots handle themselves; report decisions needed and anything that didn't go as expected.
+- **Only what needs the owner, done not planned.** One line linking the output, about what's done, never what will be done. Leave out happy-path details (CI or tests passing, draft state, a clean PR body) and required checks or approvals the owner handles, such as code-owner approval; report decisions needed and anything that didn't go as expected.
 - **Choice cards take a typed answer.** Every question card includes a free-text option.
 
 ### Handoffs
@@ -208,7 +208,7 @@ Historian's counting rules: authored PRs count in the month they merged, and rev
 
 ## When to use Adversarial Reviewer
 
-The reviewer is a clean-context bot that catches what the author missed. Use it for large, nuanced, likely-impactful or uncertain changes and plans; a written plan for a bigger change goes past it before it reaches the owner. Skip it for small, certain work, quick asks and brainstorming. Request one comprehensive review when the ask is fully done, never per step, commit or phase. Large or nuanced fixes get one validation pass covering only the fixes; a full re-review happens only when the owner asks. Findings cover breaking changes and undesired behavior against precedent and the style rulebook, no nitpicks, each with file:line, severity (blocker or should-fix) and a fix. The reviewer never rewrites, approves, merges or comments on GitHub unless asked. The steps are in [pr-review-loop](#pr-review-loop).
+The reviewer is a clean-context bot that catches what the author missed. Use it for large, nuanced, likely-impactful or uncertain changes and plans; a written plan for a bigger change goes past it before it reaches the owner. Skip it for small, certain work, quick asks and brainstorming. Request one comprehensive review when the ask is fully done, never per step, commit or phase. Large or nuanced fixes get one validation pass covering only the fixes; a full re-review happens only when the owner asks. Findings cover breaking changes and undesired behavior against precedent and the style rulebook, no nitpicks, each with file:line, severity (blocker or should-fix) and a fix. The reviewer never rewrites, approves, merges or comments on GitHub unless asked, and tests in throwaway repos or containers on the box when needed. The steps are in [pr-review-loop](#pr-review-loop).
 
 ## Git, PR and commit conventions
 
@@ -253,7 +253,7 @@ Code style lives in the README of [Justintime50/styles](https://github.com/Justi
 
 ## Machines
 
-- **The shared box** is an always-on Linux machine for scratch work and handoff files. It isn't a security boundary between bots, and nothing depends on browser logins or a GitHub login there.
+- **The shared box** is an always-on Linux machine for scratch work and handoff files. It isn't a security boundary between bots, and nothing depends on browser logins there. GitHub credentials stay on the owner's computer; never sign GitHub in on the box.
 - **The owner's computer,** registered in the Grok Bot desktop app with local-tool permission "always", holds `gh`, git over SSH, the repos and the vault. Bots reach it only while the app runs and the computer is awake; long jobs run under `caffeinate` on a Mac.
 - **A dev VM** (optional), reached over SSH. Previews, dev servers and visual proof the owner needs run there, never on `localhost`.
 
@@ -671,7 +671,7 @@ Each weekday run:
    - Link the styles repo instead of repeating code style.
    - Keep verbatim prompt and profile copies identical to the live text.
    - No secrets, and no employer-specific details in the public brain repo.
-   - Commit as Justintime50 with no trailers. Never force-push or merge. Open any new PR as a draft, and leave an existing PR's draft or ready state alone (the Friday routine marks it ready). DevEnv deletes its clone afterward.
+   - Commit as Justintime50 with no trailers. Never merge, and force-push only with `--force-with-lease` to rebase a behind PR. Open any new PR as a draft, and leave an existing PR's draft or ready state alone (the Friday routine marks it ready). DevEnv deletes its clone afterward.
    Use Adversarial Reviewer only for large, nuanced or uncertain changes, once, at the end.
 5. Don't message Justin on daily runs unless something is blocked or needs his decision. The Friday routine tells him the PRs are ready.
 
@@ -776,7 +776,7 @@ Current as of 2026-11-30. Running today. Account-specific details, including the
   - DevEnv Engineer owns the dotfiles, the dotfiles sync tool, editor and AI-tool config, the company dev VM, and the company's dev and deploy tooling.
   - Platform Engineer owns every other company repo.
   - Historian keeps the work vault (shared pages, audit, weekly summaries) and the work accomplishments notes, including the weekly usage snapshot.
-- **Connectors:** GitHub, work Gmail, the company Slack workspace, the company issue tracker and wiki, Google Drive and Google Docs, plus X. Tool lockdowns are as in [Connectors to set up](README.md#connectors-to-set-up).
+- **Connectors:** GitHub, work Gmail, the company Slack workspace, the company issue tracker and wiki, Google Drive and Google Docs, plus X. Tool lockdowns are as in the README's human setup guide.
 - **Machines:** the work laptop is registered with the app and holds `gh`, git over SSH, the client-library checkouts and the vault. Most other company repos live on the company dev VM, reached from the laptop over SSH. The vault also syncs from a 5-minute cron on that dev VM (see [Vault layout](#vault-layout)).
 - **Avatars:** Orchestrator blob/black, Historian square/violet, Adversarial Reviewer sparkle/red, Researcher blob/magenta. The engineers are all stars: Client Libs Engineer green, Docs Engineer blue, Platform Engineer gray, DevEnv Engineer orange.
 - **Settings:** every bot has notifications for agent updates on. Globally, auto-update when idle is on and notifications are off. The laptop's local-tool permission is "always", and the registered phone's is "ask".
@@ -787,9 +787,9 @@ Current as of 2026-11-30. Running today. Account-specific details, including the
 Current as of 2026-11-26. Running today. Account-specific details live in the account's [private brain doc](#private-brain-docs).
 
 - **Bots:** the team from [Team structure](#team-structure), trimmed to what personal work needs: Orchestrator, one engineer bot per personal area (for example open-source projects, and the dev environment), Adversarial Reviewer, Researcher, and Historian. Historian is vault-only: it keeps the personal vault and does not keep an accomplishments log.
-- **Connectors:** GitHub, personal Gmail, and personal Google Drive and Google Docs. Add Slack or an issue tracker only if personal work uses them. Lock down tools as in [Connectors to set up](README.md#connectors-to-set-up).
+- **Connectors:** GitHub, personal Gmail, and personal Google Drive and Google Docs. Add Slack or an issue tracker only if personal work uses them. Lock down tools as in the README's human setup guide.
 - **Machines:** a personal computer registered with the app, holding `gh`, git over SSH, personal repos and the personal vault.
-- **Setup:** follow [Step-by-step setup](README.md#step-by-step-setup). Start with fewer routines and add them as you need them.
+- **Setup:** follow the README's step-by-step setup. Start with fewer routines and add them as you need them.
 - **Not covered:** calendar and meetings.
 
 ## Private brain docs
