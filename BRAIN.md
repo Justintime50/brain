@@ -50,6 +50,7 @@ Each core rule's name, linked to its one definition. The index restates nothing.
 - [A 🚀 reaction means do it](#other-standing-rules)
 - [Work where the repo lives](#machines)
 - [Vault writes use a sha guard](#vault-layout)
+- [Access inventory](#vault-layout)
 - [How a plan moves](#how-a-plan-moves)
 - [Routine cadence](#routines-worth-copying)
 - [One rolling PR per repo](#rolling-readme-prs)
@@ -252,7 +253,7 @@ Historian's counting rules: authored PRs count in the month they merged, and rev
 - **No secrets** in notes or handoff files; name credentials by location only.
 - **Narrow and tidy.** Destructive commands touch only what the task created, by name or ID, never a blanket prune. Email goes to trash, never permanent deletion. Dotfile changes need the owner's OK for the specific change. When a task ends, done or stopped, the bot deletes what it created (scratch clones, worktrees, temp files, downloads, cookies, anything holding a credential) on every machine, never the owner's own files.
 - **Order and scale.** Work that needs the owner goes first so they can review while CI runs; independent steps run in parallel. Fan-out does one repo end to end before the batch, and two identical failures in a row mean stop and report. A mechanical change across more than 10 files is one script run, reviewed through the script and its check; mechanical moves land separately from claim changes, and claims are verified at their source. Held items go to the owner on one decision card per phase.
-- **Budget check-in.** Past the private brain doc's spend threshold, one hour of wall-clock time or three review rounds, the engineer tells the coordinator what's spent, what's left and a cheaper path, and the coordinator decides or asks the owner.
+- **Budget check-in.** Past the private brain doc's spend threshold, one hour of wall-clock time or three review rounds, the engineer stops and tells the coordinator what's spent, what's left and a cheaper path. Work continues only after the coordinator decides or asks the owner.
 - **Every decision is recorded** in the bots' memory and this file in generic wording, or in the private brain doc when employer-specific, without being asked.
 - **Mistakes get a process fix.** When a bot breaks a rule this file defines (or the owner believes it does), the coordinator fixes the process (a skill, checklist, brief, routine or this file); a missing rule gets added. Trying harder isn't a fix. The coordinator also corrects unwise, unsafe, slow or costly work by a teammate directly, within the owner's rules.
 - **The owner's schedule moves the routines.** Logging off early: bots run that day's remaining routines now and wrap up on that machine. Logging on early: the first message starts the morning routines. Days off: the coordinator sets one-off routines to pause the weekday routines the evening before and resume them on return.
