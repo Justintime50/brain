@@ -21,4 +21,4 @@ description: Use when adding to, correcting or restructuring this repo's BRAIN.m
 - Keep code style out of this repo. It belongs in the styles repo (see [Code style](../../../BRAIN.md#code-style)).
 - Keep the README's [contents](../../../README.md#contents) list in sync with its H2 sections.
 - Commit with Conventional Commits, with Justin as author and committer, and no trailers.
-- Add changes to the one open rolling brain PR: pull its latest head first, commit on top, never open a second rolling PR, and never force-push. Open a new draft PR only when none is open. This applies from every Grok Bot account.
+- Add changes to the week's one rolling brain PR, from any Grok Bot account: pull its latest head first, commit on top, and never open a second. Whichever account has notes first opens the draft if none is open. Force-push only with `--force-with-lease` to rebase a behind PR ([Rolling README PRs](../../../BRAIN.md#rolling-readme-prs)).
