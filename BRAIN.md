@@ -748,10 +748,10 @@ Current as of 2026-11-30. Running today. Account-specific details, including the
 
 ### Personal account
 
-Current as of 2026-11-26. Running today. Account-specific details live in the account's [private brain doc](#private-brain-docs).
+Current as of 2026-11-30. Running today. Account-specific details, including the access inventory note's path, live in the account's [private brain doc](#private-brain-docs).
 
-- **Bots:** the team from [Team structure](#team-structure), trimmed to what personal work needs: Orchestrator, one engineer bot per personal area (for example open-source projects, and the dev environment), Adversarial Reviewer, Researcher, and Historian. Historian is vault-only: it keeps the personal vault and does not keep an accomplishments log.
-- **Connectors:** GitHub, personal Gmail, and personal Google Drive and Google Docs. Add Slack or an issue tracker only if personal work uses them. Lock down tools as in the README's human setup guide.
+- **Bots:** the team from [Team structure](#team-structure), trimmed to what personal work needs: Orchestrator, one engineer bot per personal area (for example open-source projects, and the dev environment), Network Admin (an engineer bot for the home network: router, firewall and DNS), Adversarial Reviewer, Researcher, and Historian. Historian is vault-only: it keeps the personal vault and does not keep an accomplishments log.
+- **Connectors:** listed in the vault's [access inventory](#vault-layout). Lock down tools as in the README's human setup guide.
 - **Setup:** follow the README's step-by-step setup. Start with fewer routines and add them as you need them.
 - **Not covered:** calendar and meetings.
 
