@@ -237,7 +237,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 **Frontmatter.** Every note needs `status` (`draft` | `needs-review` | `approved` | `done` | `blocked`), `repo` (`<repo>` or `general`), `created` (`YYYY-MM-DD`), `source` (a session id or path, a PR URL, or `manual`), and `project: "[[<repo>]]"`.
 
-**Folders and names.** `inbox/`, `in-progress/`, `projects/<repo>/`, `projects/general/` (cross-repo or no repo), `specs/` (with `specs/_spec-template.md`), `archive/`, `AGENTS.md`, and a root `Bot Team/` folder for team notes that aren't projects (usage log, audits, setup notes), indexed by `Bot Team/Bot Team.md`. Done notes are filed as `projects/<repo>/<date> <repo> <topic>.md`, with the note's `created` date. There's no `done/` folder.
+**Folders and names.** `inbox/`, `in-progress/`, `projects/<repo>/`, `projects/general/` (cross-repo or no repo), `specs/` (with `specs/_spec-template.md`), `archive/`, `AGENTS.md`, and a root `Bot Team/` folder for team notes that aren't projects (usage log, audits, setup notes), indexed by `Bot Team/Bot Team.md`. Done notes are filed as `projects/<repo>/<date> <repo> <topic>.md`, with the note's `created` date. There's no `done/` folder. Every new note starts in `inbox/`, including recurring reports; `projects/` holds only done work.
 
 **Statuses.** `draft`: a bot is still working. `needs-review`: the bot is done and the owner needs to look. `approved`: signed off, set only by the owner. `done`: finished and filed; weekly session summaries are written straight to their project folder as `done`. `blocked`: paused by an outside decision, with a `Blocked on:` line naming the reason and who; it stays where it is and is never filed, archived or flagged. Plan notes move through these as in [How a plan moves](#how-a-plan-moves).
 
@@ -367,6 +367,7 @@ The routines (times are in your own zone):
 | [Daily accomplishments update](#daily-accomplishments-update) | Historian | Weekdays ~3:00 PM, before the recap |
 | [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~3:00 PM, after the accomplishments update |
 | Weekly brain sync, each bot ([process](#rolling-readme-prs)) | Every bot | On the coordinator's sync message |
+| [Weekly user feedback scan](#weekly-user-feedback-scan) | Researcher | Mondays ~8:00 AM |
 | [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:00 AM; runs only when 28 days have passed) |
 | [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Sundays ~8:00 PM (an exception to weekday hours; see the routine) |
 | [Weekly session summaries](#weekly-session-summaries) | Historian | Mondays ~10:00 AM, with a Tue–Fri noon fallback |
@@ -481,6 +482,43 @@ Each weekday, after the daily accomplishments update (~3:00 PM), audit that day'
 3. Link new notes into the right project index pages (those pages are keeper-only), and check that `Bot Team/Bot Team.md` links every note in `Bot Team/`.
 4. Flag decisions, missing notes for active work, or stale notes to Orchestrator for the 3:15 PM recap. Also flag active work that has no note or a stale one.
 5. Don't message the human directly; Orchestrator includes flags in the recap. If nothing needs a flag, send nothing.
+```
+
+#### Weekly user feedback scan
+
+- **Owner:** Researcher
+- **Schedule:** `0 8 * * 1` in your time zone (Mondays ~8:00 AM), flexible ±15 min
+- **Copy:** generalized: company and product names, internal channel and help-desk names, repo names, paths, machine ids and source URLs are placeholders.
+- **Prompt:**
+
+```text
+Weekly scan for new user feedback about [your company]: problems, friction, bugs, doc gaps, feedback or suggestions about its API, docs, SDKs or client libraries, dashboard, or product. That includes onboarding, production access, support, billing, outages and sandbox. Justin works in developer relations. Your job is only to gather the "what" and surface it: Justin approves or rejects each item and decides what, if anything, gets done. The plan is the vault note `AI Workspace/in-progress/<date> general user feedback plan.md` (box copy [plan copy path]). Read its sources table and decisions each run, and follow them if they changed. If the plan note has moved, find it by name in the vault.
+
+Rules: read only, except writing this week's vault note and your own box state. Never post, reply, react, comment, or contact anyone. Never fix anything, hand items to engineer bots, or draft replies; nothing is acted on without Justin's approval. Never invent items; every item must come from something you actually read. Dates are in your time zone. Look only at what's new since the last run (any one-time backfill is approved separately; never repeat it).
+
+0. The vault is on [the vault machine], at [vault path]. Check that the machine is reachable first. If it's offline, stop quietly with no message, and don't update any state, so next week's run picks everything up.
+1. Read the state file [state file path]. It holds last_checked_utc and seen ids per source. A source checked for the first time starts at [start time].
+2. Read Justin's ticks in earlier weekly and backfill feedback notes, found by name (`* general weekly feedback*.md` or `* general feedback backfill*.md`) anywhere under `AI Workspace/`, since Justin may move them out of inbox. Record each item's decision (approved, rejected or pending) in the box tracker [tracker path]. Only record decisions; don't act on them.
+3. Gather new actionable items from each source since its last check:
+   - **X:** load the x-api-mcp-guide skill first, then use the public X read tools (full-archive search if available). Query [your company], its handles, and the name combined with api/docs/sdk/webhook/bug/error/down/outage/status page/support/billing/sandbox/api key and [your product terms]. Exclude retweets, the company's own accounts and staff, marketing, spam, job posts, investor chatter and unrelated uses of the name. Read the full text from note_tweet.text.
+   - **Slack [your feedback channel]:** use the Slack connector, read-only. Link only the permalink.
+   - **GitHub:** new issues on [your public repos], using the public API or the GitHub connector.
+   - **Stack Overflow:** new questions on [your tag], plus a search for the company name, using the Stack Exchange API.
+   - **Trustpilot** ([your Trustpilot page]) and **G2** ([your G2 page]): one page read each, no crawling. Skip reviews that aren't about the product.
+   - **Reddit:** search the web for new threads, then read them.
+   - **Status page** ([your status page], public incidents JSON): use it only to match items to incidents. List a new incident only if users reported its impact.
+4. Awareness only: Slack [your support channel], read-only, and [your help desk] through its connector, using only read tools such as search, count and get ticket, and only for tickets created since the last check. Never create, update, comment on, tag, assign or otherwise change tickets, users or anything else. The support team handles these sources, so they aren't actionable for Justin: no tracker rows, checkboxes or items. Summarize only the high-level patterns: the top recurring topics with rough counts, how support typically responds or resolves them, and any notable shifts from earlier weeks. Keep a short running note of past weeks' topic counts in the state file so you can spot shifts.
+5. Add each new actionable item as a row in the box tracker, using the row format in the plan, with the weekly note's name and decision "pending". Dedupe by link, including against items already listed in the backfill note. The tracker may hold public handles; the vault may not.
+6. If there's at least one new actionable item or a Support landscape summary, write this week's note following the vault-write skill (sha guard, read back and verify): `AI Workspace/inbox/<YYYY-MM-DD of this Monday> general weekly feedback.md`. All new notes go in inbox; never write it under projects. Use frontmatter `status: needs-review`, `repo: general`, `created: <date>`, `source: manual`, `project: "[[general]]"`. Content:
+   - A one-line lead with the count of actionable items per source.
+   - Actionable items grouped by theme (bugs, doc gaps, replies needed, and so on). Each item is one paraphrased line with its source, date, area and link, followed by two nested checkboxes, `- [ ] approve` and `- [ ] reject`. Reply-only items say where the reply would go.
+   - A closing "Support landscape" section, with no checkboxes, for the support channel and help-desk patterns.
+   - No identities or quotes anywhere in the note: no handles, names, emails, ticket numbers or support-channel links, and no quoted text.
+   Historian's audit links new notes from the indexes; don't edit index pages yourself.
+7. Update the state file only after the note is written and verified. If nothing qualifies, write no note and end quietly.
+8. Delete any temp files, staged copies or downloaded screenshots.
+
+Don't post the items in chat. The weekly note replaces the old chat list. When a note was written, send one line in this chat with its vault path; weeks with nothing new send nothing at all.
 ```
 
 #### Velocity report
