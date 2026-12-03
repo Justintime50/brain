@@ -352,7 +352,7 @@ Each weekday run:
    - my own routines
    - shared and own memory facts learned since then
    - recent transcripts of every bot: new or changed routines, standing rules, connectors and machines, and bots added or removed
-   Sort what you find. Generic process and team-setup items go to BRAIN.md. Work-specific private details go to the private brain doc: hand those edits to Historian in Grok Bot, since it owns that private doc and the shared vault pages. Code-style items go to the pending styles list for the styles routine. Skip anything another account already added.
+   Sort what you find. Generic process and team-setup items go to the brain files: rules to BRAIN.md, bots to TEAM.md, routines to ROUTINES.md and skills to `.agents/skills`. Work-specific private details go to the private brain doc: hand those edits to Historian in Grok Bot, since it owns that private doc and the shared vault pages. Code-style items go to the pending styles list for the styles routine. Skip anything another account already added.
 3. If nothing changed, stop quietly.
 4. Otherwise, follow the update-brain-readme skill (and the repo's `.agents/skills/update-brain-readme/SKILL.md`, which wins on conflict). Hand the exact README edits to DevEnv Engineer in Grok Bot to commit:
    - Add the commit on top of the open PR's latest head. If no PR is open, open a new draft PR off the latest default branch, with an underscore-only branch name like `brain_updates_2026_11_12`.
@@ -426,9 +426,10 @@ Each weekday morning, sync the bot team's memory with brain main by diff, at mos
 
 1. Read <handoff>/brain-audit-state.md: the ISO week of the last sync and the brain and styles main shas it synced to. If this week's sync is done, stop quietly.
 2. If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open, tell Justin in one line in this chat, with its link, to merge it so the sync can run, then stop. Re-check on later weekday mornings and sync once it merges.
-3. Fetch both repos. Run `git diff <brain-sha>..origin/main -- BRAIN.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles. If both are empty, record the week and stop quietly.
-4. Add, update or forget my own memory facts to match every changed hunk. Flag any process rule in my memory that BRAIN.md doesn't carry and the rolling PR doesn't queue for the next daily brain PR update; employer-specific items go to the private brain doc through Historian.
-5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs from your own last-synced shas, add, update or forget memory facts to match every hunk, report any memory rule BRAIN.md doesn't carry, and save the new shas. A bot with no recorded sha reads BRAIN.md and the styles README in full once, then saves both main shas.
+3. Fetch both repos. Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles. If both are empty, record the week and stop quietly.
+   One-time restructure rule: if TEAM.md doesn't exist at <brain-sha> but does on origin/main (the range spans brain#8, which moved bots to TEAM.md and routines to ROUTINES.md), don't sync brain by diff this time. Read BRAIN.md, TEAM.md, ROUTINES.md and .agents/skills in full at origin/main instead, and treat text that moved between files as unchanged, never as deleted. Later syncs go back to diffing.
+4. Add, update or forget my own memory facts to match every changed hunk (or the full read). Flag any process rule in my memory that the brain files don't carry and the rolling PR doesn't queue for the next daily brain PR update; employer-specific items go to the private brain doc through Historian.
+5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, report any memory rule the brain files don't carry, and save the new shas. If the range spans the restructure (TEAM.md missing at your old sha), read BRAIN.md, TEAM.md, ROUTINES.md and .agents/skills in full once instead of diffing, and don't forget facts that only moved files. A bot with no recorded sha reads those four paths and the styles README in full once, then saves both main shas.
 6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
 7. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
 
