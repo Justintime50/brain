@@ -246,7 +246,7 @@ Current as of 2026-12-03. Running today. Account-specific details, including the
 
 Current as of 2026-11-30. Running today. Account-specific details, including the access inventory note's path, live in the account's [private brain doc](#private-brain-docs).
 
-- **Bots:** the team from [Team structure](TEAM.md#team-structure), trimmed to what personal work needs: Orchestrator, one engineer bot per personal area (for example open-source projects, and the dev environment), Network Admin (an engineer bot for the home network: router, firewall and DNS), Adversarial Reviewer, Researcher, and Historian. Historian is vault-only: it keeps the personal vault and does not keep an accomplishments log.
+- **Bots:** the team from [Team structure](TEAM.md#team-structure), trimmed to what personal work needs: Orchestrator, a single Software Engineer that owns all personal engineering, Network Admin (an engineer bot for the home network: router, firewall and DNS), Adversarial Reviewer, Researcher, and Historian. Historian is vault-only: it keeps the personal vault and does not keep an accomplishments log.
 - **Connectors:** listed in the vault's [access inventory](#vault-layout). Lock down tools as in the README's human setup guide.
 - **Setup:** follow the README's step-by-step setup. Start with fewer routines and add them as you need them.
 - **Not covered:** calendar and meetings.

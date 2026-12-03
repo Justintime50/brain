@@ -8,26 +8,26 @@ The routines (times are in your own zone):
 
 | Routine | Owner | Trigger or schedule | Work | Personal |
 | --- | --- | --- | --- | --- |
-| [Morning nudge](#morning-nudge) | Orchestrator | Weekdays ~8:30 AM | ✅ | ⬜ |
-| [Weekly brain memory audit](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~9:00 AM; runs once a week (Monday, or the first weekday after last week's rolling PR merges) | ✅ | ⬜ |
-| [Done-notes filing](#done-notes-filing) | Orchestrator, with Historian filing | Weekdays ~2:30 PM | ✅ | ⬜ |
+| [Morning nudge](#morning-nudge) | Orchestrator | Weekdays ~8:30 AM (work); weekdays ~6:00 PM and weekends ~9:00 AM (personal) | ✅ | ✅ |
+| [Weekly brain memory audit](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~9:00 AM (work); daily ~6:00 PM, runs once a week (personal) | ✅ | ✅ |
+| [Done-notes filing](#done-notes-filing) | Orchestrator, with Historian filing (work); Historian (personal) | Weekdays ~2:30 PM (work); Saturdays ~2:00 PM (personal) | ✅ | ✅ |
 | [End-of-day recap](#end-of-day-recap) | Orchestrator | Weekdays ~3:15 PM | ✅ | ⬜ |
 | [Daily accomplishments update](#daily-accomplishments-update) | Historian | Weekdays ~3:00 PM, before the recap | ✅ | ⬜ |
-| [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~3:00 PM, after the accomplishments update | ✅ | ⬜ |
-| Weekly brain sync, each bot ([process](BRAIN.md#rolling-readme-prs)) | Every bot | On the coordinator's sync message | ✅ | ⬜ |
+| [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~3:00 PM, after the accomplishments update (work); every day ~8:30 PM (personal) | ✅ | ✅ |
+| Weekly brain sync, each bot ([process](BRAIN.md#rolling-readme-prs)) | Every bot | On the coordinator's sync message | ✅ | ✅ |
 | [User-feedback intake](#user-feedback-intake) | Feedback Steward | Slack message in the feedback channel; weekdays 8 AM–5 PM, held otherwise | ✅ | ⬜ |
 | [Weekly user feedback scan](#weekly-user-feedback-scan) | Feedback Steward | Mondays ~8:00 AM | ✅ | ⬜ |
 | [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:00 AM; runs only when 28 days have passed) | ✅ | ⬜ |
 | [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Sundays ~8:00 PM (an exception to weekday hours; see the routine) | ✅ | ⬜ |
 | [Weekly session summaries](#weekly-session-summaries) | Historian | Mondays ~10:00 AM, with a Tue–Fri noon fallback | ✅ | ⬜ |
-| [Monday weekly bot summaries request](#monday-weekly-bot-summaries-request) | Orchestrator | Mondays ~10:30 AM | ✅ | ⬜ |
-| [Monday weekly bot summaries handoff](#monday-weekly-bot-summaries-handoff) | Orchestrator | Mondays ~12:00 PM | ✅ | ⬜ |
+| [Monday weekly bot summaries request](#monday-weekly-bot-summaries-request) | Orchestrator | Mondays ~10:30 AM (work); Sundays ~6:00 PM (personal) | ✅ | ✅ |
+| [Monday weekly bot summaries handoff](#monday-weekly-bot-summaries-handoff) | Orchestrator | Mondays ~12:00 PM (work); Sundays ~9:00 PM (personal) | ✅ | ✅ |
 | [Daily brain README PR](#daily-brain-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator, with the dev-env bot committing | Weekdays ~3:00 PM | ✅ | ⬜ |
 | [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~3:00 PM | ✅ | ⬜ |
 | [Friday brain and styles PRs ready](#friday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Fridays ~3:15 PM | ✅ | ⬜ |
 | [Merge watcher](#merge-watcher) (one-shot) | Orchestrator | GitHub `pr-merged` / `pr-closed` | ✅ | ⬜ |
 
-**Personal column:** unverified for every routine; no source lists the personal account's routines yet.
+**Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Done-notes filing, Daily vault audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff. Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (end-of-day recap, accomplishments, feedback, velocity, usage snapshot, session summaries, or the daily and Friday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
 
 Only the owning bot can read a routine's prompt back, so the [routine reference](#routine-reference) keeps each one's full prompt, schedule and owner, and the daily brain run updates it whenever a routine changes. Copies name credentials only by location.
 
@@ -47,6 +47,13 @@ Each weekday morning, remind Justin about questions he still hasn't answered. Fi
 If any items are still open, send him one short message listing each in a line, with the decision needed and a link where there is one. Ask the questions so he can answer in a word, and point to the original message or ticket when that helps. Don't nag about parked items he explicitly put on hold, such as paused work; mention them at most once a week, on Mondays, in a single line. Don't take any action or message anyone else. Deliver it to Justin in this Grok Bot chat. If nothing is open, send nothing.
 ```
 
+- **Personal schedule:** weekdays ~6:00 PM, weekends ~9:00 AM (America/Denver), flexible ±15 min. The personal account runs this as an evening (weekday) and morning (weekend) nudge.
+- **Personal prompt:**
+
+```text
+Evening nudge for Justin (personal account; runs weekday evenings and weekend mornings). Call WakeParent asking Orchestrator to check its open tasks and recent chat for anything waiting on Justin: unanswered questions, approvals, drafts he hasn't sent, or decisions a specialist bot (Historian, Software Engineer, Researcher, Adversarial Reviewer, Network Admin) is blocked on. Orchestrator then sends Justin one short nudge in this Grok Bot chat listing only those items, each with what it needs from him. If nothing is waiting, send nothing at all.
+```
+
 ### Done-notes filing
 
 - **Owner:** Orchestrator, with Historian doing the filing
@@ -61,6 +68,27 @@ Justin asked for his notes vault's in-progress notes to be checked regularly and
 - File each confirmed done note in the most appropriate place, following the Vault layout rules in the Justintime50/brain BRAIN.md (the vault's AGENTS.md is only a pointer to it). Done notes go to their project folder, `projects/<repo>/`, named `<date> <repo> <topic>.md`, using the note's `created` date. Use the note's `repo:`/`project:` fields and its content to pick the folder. There is no done/ folder, and archive/ is only for superseded or abandoned notes. Keep the content unchanged except for fixing links that the move breaks, and verify each move afterward.
 - When something was moved or flagged, send Orchestrator a short summary that gives each note's old path, new path, and the evidence used. Anything flagged comes with the reason. If nothing was moved or flagged, send nothing.
 This run does not message Justin. Historian reports to Orchestrator in Grok Bot only when it moved or flagged a note, and Orchestrator then tells Justin in this chat. If nothing changed, nobody hears anything.
+```
+
+- **Personal owner:** Historian
+- **Personal schedule:** `CRON_TZ=America/Denver 0 14 * * 6`, every Saturday around 2:00 PM (flexible, 15 min early or late)
+- **Personal copy:** the live prompt, generalized: the vault's absolute path, the machine name, and the work vault's name.
+- **Personal prompt:**
+
+```text
+Weekly filing of finished notes in Justin's personal Obsidian vault, obsidian-personal, on his Mac. You are Historian, the vault's owner. Never touch the work vault.
+
+0. Reachability first. Run one trivial command (such as `true`) on his Mac. If the Mac is offline or the check fails, exit immediately: no further work, no message, no WakeParent.
+
+1. Cheap check. List in-progress/ and read each note's frontmatter status. If no note has status done, exit quietly with no message.
+
+2. For each in-progress/ note with status done, confirm the work is actually finished. Use its linked GitHub PRs only (there's no Jira): every PR the note links should be merged or closed. A note that links no PR counts as finished when its own content says the work is complete. If you can't confirm, leave the note and list it in the report. Never move a note that is approved, draft, needs-review or blocked. Blocked notes always stay where they are.
+
+3. File each confirmed note. Load the vault-write skill and follow it, sha guard included: sha256 the note, re-check right before the move, and skip and report if it changed. Move it to projects/<repo>/ (or projects/general/ when repo is general) as "<created date> <repo> <topic>.md", using the created date from its frontmatter. Keep its content unchanged except for links the move breaks. Then fix any links to it and make sure projects/<repo>.md (or projects/general.md) links it, sha guard on each index edit. Read back and verify every move and edit. Follow the Justintime50/brain BRAIN.md on main for filing rules; obsidian-personal/private-brain.md wins for personal specifics. Never commit, pull or push (the Obsidian Git plugin syncs), never set approved, never create top-level folders, and never delete except to Trash.
+
+4. Delete any temp files you created, on the box and on the Mac.
+
+5. If you filed anything, or anything couldn't be confirmed or was skipped, call WakeParent with a short plain list: each note filed (old and new path, and the sha) and each one left behind with the reason, so Historian can pass it to Orchestrator in Grok Bot. If nothing was filed or skipped, end quietly. Nothing from this run goes to Justin directly.
 ```
 
 ### End-of-day recap
@@ -126,6 +154,26 @@ Each weekday, after the daily accomplishments update (~3:00 PM), audit that day'
 3. Link new notes into the right project index pages (those pages are keeper-only), and check that `Bot Team/Bot Team.md` links every note in `Bot Team/`.
 4. Flag decisions, missing notes for active work, or stale notes to Orchestrator for the 3:15 PM recap. Also flag active work that has no note or a stale one.
 5. Don't message the human directly; Orchestrator includes flags in the recap. If nothing needs a flag, send nothing.
+```
+
+- **Personal schedule:** `CRON_TZ=America/Denver 30 20 * * *`, every day around 8:30 PM (flexible, 15 min early or late)
+- **Personal copy:** the live prompt, generalized: the vault's absolute path, the machine name, the work vault's name, and the audit state path (shown as `<handoff>`).
+- **Personal prompt:**
+
+```text
+Nightly audit of Justin's personal Obsidian vault, obsidian-personal, on his Mac. You are Historian, the vault's owner. Never touch the work vault.
+
+0. Reachability first, before anything else. Make one cheap check that his Mac is reachable, by running a trivial command such as `true` on it. If the Mac is offline or the check fails, exit immediately: no further work, no message, no WakeParent.
+
+1. Cheap check next. Run `git status -sb` in the vault. If any file has been uncommitted or untracked for more than 15 minutes (check the file times), or main is ahead of or behind origin/main, Obsidian Git sync is stalled: include that in the step 5 report, with the paths and the ahead/behind counts. Then read `git rev-parse HEAD` and a sha256 of `git status --porcelain`, and compare them with the last audit's values in <handoff>/vault-audit.json on your own computer (the box). If both match and sync isn't stalled, exit quietly: no message, no WakeParent. If the file is missing, treat this as a first run.
+
+2. Otherwise audit the vault against the Vault layout rules in the Justintime50/brain BRAIN.md on main (source of truth) and obsidian-personal/private-brain.md (personal specifics; BRAIN.md wins for generic process). Current layout rules: every note has frontmatter status (draft | needs-review | approved | done | blocked), repo, created (YYYY-MM-DD), source, and project: "[[<repo>]]"; folders are inbox/, in-progress/, projects/<repo>/, projects/general/, specs/, archive/, Bot Team/; done notes are filed as projects/<repo>/<date> <repo> <topic>.md with no done/ folder; projects/<repo>.md and projects/general.md index their notes and Bot Team/Bot Team.md indexes team notes; only Justin sets approved; no new top-level folders without asking; distill, don't append; never copy raw transcripts; deletions go to Trash. "Who is Justin.md" stays at the vault root as-is. Check frontmatter, file names, folders, and index links (missing or dead entries), plus conflict markers and anything that looks like a credential (report the path and line only, never the value).
+
+3. Fix small, unambiguous slips yourself (a missing frontmatter field you can fill from the note itself, a done note filed to its right projects/<repo>/ path, a missing or dead index link). Load the vault-write skill and follow it. Always use the sha guard: sha256 the file when you read it, re-check the sha right before writing, and if it changed, skip the write and report it. After writing, read the file back and confirm its content and sha. Never commit, pull, push, rewrite history or force-push; the Obsidian Git plugin syncs every 5 minutes. Never set status approved, never create top-level folders, never delete except by moving to Trash, never put secrets in notes. Leave the who-is-justin branch alone. Anything ambiguous or bigger goes in the report instead of being fixed.
+
+4. Save to <handoff>/vault-audit.json: the new HEAD and porcelain sha (after your fixes), an America/Denver timestamp, and a write log (path, sha before and after, conflict yes or no) for this run. Delete any temp or scratch files you created during the run, on the box and on the Mac; never touch files you didn't create.
+
+5. If anything needs Justin's decision or didn't go as expected (stalled sync, a skipped sha-guarded write, anything else), call WakeParent with a short plain list so Historian can pass it to Orchestrator in Grok Bot. Leave out happy-path detail and routine fixes. If there is nothing like that, end quietly. Nothing from this run goes to Justin directly.
 ```
 
 ### User-feedback intake
@@ -252,6 +300,14 @@ Every Monday, have the engineer and cross-cutting bots write their own weekly su
 3. Don't message the human unless a bot is blocked.
 ```
 
+- **Personal schedule:** Sundays ~6:00 PM America/Denver
+- **Personal copy:** the live prompt, generalized: the shared-box week-summary folder path.
+- **Personal prompt:**
+
+```text
+Weekly bot summaries for Justin's personal bot team, adapted from the brain README's Monday weekly bot summaries request (personal routines run on weekends). Work out this week's ISO week id (YYYY-Www, the Mon–Sun week ending today) and create the shared-box folder weekly-summaries/<YYYY-Www>/ if it's missing. Send one non-urgent message each to Software Engineer, Researcher, Adversarial Reviewer and Network Admin (not Historian) asking them to write a short markdown summary of what they did Mon–Sun this week (deliverables with links, decisions Justin made, open items) to weekly-summaries/<YYYY-Www>/<bot-kebab-name>.md, with no secrets or deeply personal content, and to reply only once the file is written. Write Orchestrator's own summary to orchestrator.md in that folder. Don't message Justin.
+```
+
 ### Monday weekly bot summaries handoff
 
 - **Owner:** Orchestrator
@@ -265,6 +321,14 @@ Every Monday around noon, ping Historian that the week's bot summaries are ready
 1. Look in the shared-box week-summary folder for <YYYY-Www> (the week that ended Sunday).
 2. Message Historian, priority true: "weekly summaries ready <YYYY-Www>", and name any bots whose files are missing.
 3. Historian files them into the vault as part of Weekly session summaries. Don't message the human unless Historian is blocked or the folder is missing.
+```
+
+- **Personal schedule:** Sundays ~9:00 PM America/Denver
+- **Personal copy:** the live prompt, generalized: the shared-box week-summary folder path.
+- **Personal prompt:**
+
+```text
+Hand this week's bot summaries to Historian, adapted from the brain README's Monday weekly bot summaries handoff. Work out this week's ISO week id (YYYY-Www, the Mon–Sun week ending today) and list weekly-summaries/<YYYY-Www>/ on the shared box. If the folder is missing or empty, stop quietly. Otherwise send Historian one non-urgent message: "weekly summaries ready <YYYY-Www>", naming which bot files are present and which are missing (missing files are fine). Historian files them into the personal vault. Don't message Justin.
 ```
 
 ### Weekly session summaries
@@ -432,6 +496,24 @@ Each weekday morning, sync the bot team's memory with brain main by diff, at mos
 5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, report any memory rule the brain files don't carry, and save the new shas. If the range spans the restructure (TEAM.md missing at your old sha), read BRAIN.md, TEAM.md, ROUTINES.md and .agents/skills in full once instead of diffing, and don't forget facts that only moved files. A bot with no recorded sha reads those four paths and the styles README in full once, then saves both main shas.
 6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
 7. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
+
+Never merge, force-push or approve anything.
+```
+
+- **Personal schedule:** daily ~6:00 PM America/Denver (acts at most once a week).
+- **Personal copy:** the live prompt, generalized: the audit state path (shown as `<handoff>`). The personal account's coordinator sends the per-bot sync message to Software Engineer, Adversarial Reviewer, Researcher, Historian and Network Admin.
+- **Personal prompt:**
+
+```text
+Sync the personal bot team's memory with Justintime50/brain main by diff, at most once a week (Monday, matching BRAIN.md, or the first run after last week's rolling brain PR merges). This runs daily around 6 PM so it can catch the merge; most runs should stop quietly at step 1 or 2. Justin's Mac isn't needed: brain and styles are public, so read them on the box with a temp clone deleted afterward, and never sign GitHub in on the box.
+
+1. Read <handoff>/brain-audit-state.md: the ISO week of the last sync and the brain and styles main shas it synced to. If this week's sync is done, stop quietly.
+2. If last week's rolling brain or styles PR (the one marked ready) is still open, tell Justin in one line in this chat, with its link, to merge it so the sync can run, then stop. Say it once per PR; on later runs stay quiet until it merges. Other open PRs don't block the sync. If it's not Monday and no rolling PR merged since the last sync, stop quietly.
+3. Fetch both repos. Run `git diff <brain-sha>..origin/main -- BRAIN.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles. If both are empty, record the week and stop quietly.
+4. Hand the diff to Orchestrator (WakeParent) to add, update or forget its own memory facts per hunk, applying only what fits the personal account (private-brain.md wins for its own specifics), and to flag any process rule in memory that BRAIN.md doesn't carry; personal specifics go to private-brain.md through Historian.
+5. Ask Orchestrator to send Historian, Software Engineer, Researcher, Adversarial Reviewer and Network Admin one sync message with both ranges (`<old>..<new>`): run the same diffs from your own last-synced shas, add, update or forget memory facts per hunk, report any memory rule BRAIN.md doesn't carry, save the new shas, and reply to Orchestrator in one line. A bot with no recorded sha reads BRAIN.md and the styles README in full once, then saves both main shas.
+6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
+7. Orchestrator tells Justin in one short message the ranges synced and what changed.
 
 Never merge, force-push or approve anything.
 ```
