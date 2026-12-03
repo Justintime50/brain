@@ -1,6 +1,27 @@
 # Brain
 
-The bot team's operating guide and rebuild record: the manifesto, rules, bots, skills and routines. Bots read only this file; [README.md](README.md) holds the intro, results, story and build-your-own guide for people. This file is the source of truth for how the team works. Change it with [the update skill](.agents/skills/update-brain-readme/SKILL.md) whenever a bot, skill, routine or rule changes.
+The bot team's operating guide and rebuild record: the manifesto and rules here, the bots in [TEAM.md](TEAM.md), the skills in [.agents/skills](.agents/skills) and the routines in [ROUTINES.md](ROUTINES.md). Bots read only these files; [README.md](README.md) holds the intro, results, story and build-your-own guide for people. This file is the source of truth for how the team works. Change them with [the update skill](.agents/skills/update-brain-readme/SKILL.md) whenever a bot, skill, routine or rule changes.
+
+## Contents
+
+- [Manifesto](#manifesto)
+- [Core rules index](#core-rules-index)
+- [Team](#team), with the roster and bot profiles in [TEAM.md](TEAM.md)
+- **Rules**
+  - [Handoff and reporting rules](#handoff-and-reporting-rules)
+  - [Verify and cite](#verify-and-cite)
+  - [When to use Adversarial Reviewer](#when-to-use-adversarial-reviewer)
+  - [Git, PR and commit conventions](#git-pr-and-commit-conventions)
+  - [Code style](#code-style)
+  - [Other standing rules](#other-standing-rules)
+  - [Machines](#machines)
+  - [Vault layout](#vault-layout)
+  - [How a plan moves](#how-a-plan-moves)
+- [Shared skills worth copying](#shared-skills-worth-copying), with the skills in [.agents/skills](.agents/skills)
+- [Routines worth copying](#routines-worth-copying), with the routines in [ROUTINES.md](ROUTINES.md)
+  - [Rolling README PRs](#rolling-readme-prs)
+- [Account-specific setup](#account-specific-setup)
+- [Private brain docs](#private-brain-docs)
 
 ## Manifesto
 
@@ -202,7 +223,7 @@ The routine list and every routine's prompt are in [ROUTINES.md](ROUTINES.md).
 
 ## Account-specific setup
 
-The only section for per-account details. Name the kind of system ("company issue tracker"), never the system itself. The account-specific rebuild checklist is in the [private brain doc](#private-brain-docs).
+The only section for per-account details, besides the Work and Personal columns of the bot, routine and skill tables. Name the kind of system ("company issue tracker"), never the system itself. The account-specific rebuild checklist is in the [private brain doc](#private-brain-docs).
 
 ### Work account
 

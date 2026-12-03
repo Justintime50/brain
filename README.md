@@ -12,13 +12,13 @@ This repo does three jobs at once:
 
 - **The story** of what the team changed, how it evolved and what I learned: [Results](#results), [How velocity tripled](#how-velocity-tripled) and [How the team evolved](#how-the-team-evolved).
 - **Technical instructions** anyone can follow to build their own: [Step-by-step setup](#step-by-step-setup), [Connectors to set up](#connectors-to-set-up) and [Machines](#machines).
-- **A backup and the current state of my team,** enough to recreate it, in [BRAIN.md](BRAIN.md): the manifesto, every bot's ready-to-paste description, the rules, the shared skills, the routines with their full prompts and the per-account details.
+- **A backup and the current state of my team,** enough to recreate it, in [BRAIN.md](BRAIN.md) and the files it links: the manifesto, the rules and the per-account details in BRAIN.md, every bot's ready-to-paste description in [TEAM.md](TEAM.md), the shared skills in [.agents/skills](.agents/skills), and the routines with their full prompts in [ROUTINES.md](ROUTINES.md).
 
-[BRAIN.md](BRAIN.md) is the single source of truth for the team's process and setup, and its backup and rebuild record. Bots read only that file, so routine reads and team syncs skip this README. Nothing outside its [Account-specific setup](BRAIN.md#account-specific-setup) is tied to one employer; wherever my setup points at a company system, it uses a placeholder such as "your company's docs repo". Code style lives in my [styles repo](https://github.com/Justintime50/styles). To change either file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
+[BRAIN.md](BRAIN.md) is the single source of truth for the team's process and setup, and its backup and rebuild record. Bots read only it and the files it links, so routine reads and team syncs skip this README. Nothing outside its [Account-specific setup](BRAIN.md#account-specific-setup) is tied to one employer; wherever my setup points at a company system, it uses a placeholder such as "your company's docs repo". Code style lives in my [styles repo](https://github.com/Justintime50/styles). To change either file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
 
 ## Contents
 
-- **[BRAIN.md](BRAIN.md): how the team works.** Bots read only that file: the core rules, team structure, bot profiles, rules, shared skills, routines and per-account setup.
+- **[BRAIN.md](BRAIN.md): how the team works.** Bots read only it and the files it links: the core rules, rules and per-account setup in BRAIN.md, the team structure and bot profiles in [TEAM.md](TEAM.md), the shared skills in [.agents/skills](.agents/skills) and the routines in [ROUTINES.md](ROUTINES.md).
 - **The story**
   - [Results](#results)
   - [How velocity tripled](#how-velocity-tripled)

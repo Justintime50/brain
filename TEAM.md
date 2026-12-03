@@ -4,17 +4,21 @@ The bot roster and every bot's ready-to-paste description. The team's rules are 
 
 ## Team structure
 
-| Bot | Kind | Owns |
-| --- | --- | --- |
-| Orchestrator | Coordinator | Your quick asks, routing, tracking, daily recaps. Read-only ticket work, plus Slack and email reads, summaries and drafts. |
-| Client Libs Engineer | Engineer | A set of related code repos, for example your SDKs or client libraries: changes, cross-repo parity, releases and the PR work. |
-| Docs Engineer | Engineer | Your docs repos and knowledge-base lookups. Answers how-to questions with sources and does the docs PR work. |
-| DevEnv Engineer | Engineer | Your dev environment: dotfiles, the dotfiles sync tool, editor and AI-tool config, your dev machines, and dev or deploy tooling. |
-| Platform Engineer | Engineer | Every other project repo that isn't one of the lanes above. |
-| Feedback Steward | Steward | User feedback end to end: live intake from the feedback channel, a weekly scan of online sources, doneness, assignee and watcher audits of the feedback queues, the vault feedback note, and support handoffs. |
-| Adversarial Reviewer | Cross-cutting | Reviews bot-written code and plans before you see them. Never rewrites, approves or merges. |
-| Researcher | Cross-cutting | Read-only cross-system lookups, answered with sources. Any bot can send it work; in practice the coordinator sends nearly all of it. Its value is in what it finds. |
-| Historian | Cross-cutting | Keeper of the notes vault: shared index pages, the vault's rules file, git sync, a daily audit, and weekly session summaries. Also the accomplishments log: a daily update, a velocity report every four weeks, and a weekly usage snapshot. An account may run Historian vault-only, without the accomplishments log; see [Account-specific setup](BRAIN.md#account-specific-setup). |
+| Bot | Kind | Owns | Work | Personal |
+| --- | --- | --- | --- | --- |
+| Orchestrator | Coordinator | Your quick asks, routing, tracking, daily recaps. Read-only ticket work, plus Slack and email reads, summaries and drafts. | ✅ | ✅ |
+| Client Libs Engineer | Engineer | A set of related code repos, for example your SDKs or client libraries: changes, cross-repo parity, releases and the PR work. | ✅ | ⬜ |
+| Docs Engineer | Engineer | Your docs repos and knowledge-base lookups. Answers how-to questions with sources and does the docs PR work. | ✅ | ⬜ |
+| DevEnv Engineer | Engineer | Your dev environment: dotfiles, the dotfiles sync tool, editor and AI-tool config, your dev machines, and dev or deploy tooling. | ✅ | ⬜ |
+| Platform Engineer | Engineer | Every other project repo that isn't one of the lanes above. | ✅ | ⬜ |
+| Feedback Steward | Steward | User feedback end to end: live intake from the feedback channel, a weekly scan of online sources, doneness, assignee and watcher audits of the feedback queues, the vault feedback note, and support handoffs. | ✅ | ⬜ |
+| Adversarial Reviewer | Cross-cutting | Reviews bot-written code and plans before you see them. Never rewrites, approves or merges. | ✅ | ✅ |
+| Researcher | Cross-cutting | Read-only cross-system lookups, answered with sources. Any bot can send it work; in practice the coordinator sends nearly all of it. Its value is in what it finds. | ✅ | ✅ |
+| Historian | Cross-cutting | Keeper of the notes vault: shared index pages, the vault's rules file, git sync, a daily audit, and weekly session summaries. Also the accomplishments log: a daily update, a velocity report every four weeks, and a weekly usage snapshot. An account may run Historian vault-only, without the accomplishments log; see [Account-specific setup](BRAIN.md#account-specific-setup). | ✅ | ✅ |
+| Network Admin | Engineer | The home network: router, firewall and DNS. | ⬜ | ✅ |
+| Software Engineer | Engineer | The personal account's code work: one generic engineer in place of the four engineer lanes. | ⬜ | ✅ |
+
+**Across accounts.** The personal account runs one generic Software Engineer where the work account runs Client Libs, Docs, DevEnv and Platform Engineer, plus Network Admin for the home network; its Historian is vault-only (see [Personal account](BRAIN.md#personal-account)). Network Admin and Software Engineer have no profile copy here yet.
 
 Rename the engineer lanes to match your own work. The pattern matters more than the names: one coordinator, one owner per area, one reviewer, one reader, and one keeper for the notes vault and, on accounts that use it, the accomplishments log.
 
@@ -24,7 +28,7 @@ Rename the engineer lanes to match your own work. The pattern matters more than 
 
 Replace `{owner}` with your name and the bracketed placeholders with your own repos and systems. Send each one as that bot's first message and ask it to remember it, or paste it into a shared bot's description field.
 
-These are the live descriptions, generalized: names, hosts, repos and dollar thresholds are placeholders. Each follows the README's [Profile pattern](README.md#profile-pattern). Each shared rule uses the same sentence in every description, defined in its own section (see the [Core rules index](BRAIN.md#core-rules-index)); where a live description still carries a superseded line, the copy states the current rule.
+These are the live descriptions, generalized: names, hosts, repos and dollar thresholds are placeholders. Each follows the README's [Profile pattern](README.md#profile-pattern). Each shared rule uses the same sentence in every description, defined in its own section (see the [Core rules index](BRAIN.md#core-rules-index)); where a live description still carries a superseded line, the copy states the current rule. Each copy is wrapped for reading, one sentence per line: to get the live text, join each line to the one before it with a single space, after removing its leading spaces, except blank lines and lines starting with `- `, which keep their line breaks.
 
 #### Orchestrator
 
