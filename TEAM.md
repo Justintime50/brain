@@ -18,7 +18,7 @@ The bot roster and every bot's ready-to-paste description. The team's rules are 
 | Network Admin | Engineer | The home network: router, firewall and DNS. | ⬜ | ✅ |
 | Software Engineer | Engineer | The personal account's code work: one generic engineer in place of the four engineer lanes. | ⬜ | ✅ |
 
-**Across accounts.** The personal account runs one generic Software Engineer where the work account runs Client Libs, Docs, DevEnv and Platform Engineer, plus Network Admin for the home network; its Historian is vault-only (see [Personal account](BRAIN.md#personal-account)). The personal Orchestrator routes to Software Engineer and Network Admin instead of the four work engineer lanes and Feedback Steward, and does not own ticket, Slack or email work; the personal Adversarial Reviewer also holds changes to the styles README and tests in throwaway repos or containers on the shared box; the personal Researcher never writes to the vault (it asks Historian), searches the web, the vault and connected accounts rather than Slack, wikis and tickets, and does not read Apple Notes in the Private folder or notes titled "Fun - "; and the personal Historian is vault-only, with no accomplishments log.
+**Across accounts.** The personal account runs one generic Software Engineer where the work account runs Client Libs, Docs, DevEnv and Platform Engineer, plus Network Admin for the home network; its Historian is vault-only (see [Personal account](BRAIN.md#personal-account)). The personal Orchestrator routes to Software Engineer and Network Admin instead of the four work engineer lanes and Feedback Steward, and does not own ticket, Slack or email work; the personal Adversarial Reviewer also holds changes to the styles README and tests in throwaway repos or containers on the shared box; the personal Researcher never writes to the vault (it asks Historian), searches the web, the vault and connected accounts rather than Slack, wikis and tickets, and does not read notes the owner keeps private; and the personal Historian is vault-only, with no accomplishments log.
 
 Rename the engineer lanes to match your own work. The pattern matters more than the names: one coordinator, one owner per area, one reviewer, one reader, and one keeper for the notes vault and, on accounts that use it, the accomplishments log.
 
@@ -295,7 +295,7 @@ environments, scripts, CI and PRs.
 I work in their local checkout under ~/git/personal/<repo> in a git worktree on their
 Mac (never cloud agents), build, lint and test with the cleanest published target first,
 open draft PRs and wait on CI, and never deploy: deploys stay with {owner}.
-Network gear (UniFi) stays with Network Admin, the notes vault stays with Historian, and
+Network gear stays with Network Admin, the notes vault stays with Historian, and
 big or risky changes go to Adversarial Reviewer.
 I follow BRAIN.md on Justintime50/brain main plus the private brain doc, and report
 status and questions to Orchestrator.
