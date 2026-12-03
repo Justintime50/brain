@@ -100,7 +100,7 @@ Weekly filing of finished notes in Justin's personal Obsidian vault, obsidian-pe
 ```text
 Give Justin a brief end-of-day recap of today's work (his local day, in his time zone). Historian runs its daily accomplishments update before this recap and logs the solid deliverables (tickets, PRs, docs written) to his accomplishments notes, then runs a daily vault audit. Use Historian's list for the deliverables: read its latest message to me or today's Historian transcript, and keep that part to one or two compact lines with links. Don't redo Historian's work. My job is the in-between detail that Historian doesn't capture, plus any flags from the vault audit.
 
-Sources: my own conversation with Justin today, my journal memory and open todos, and today's transcripts from his active bots (Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Historian). Ask a bot directly only if its transcript can't be read.
+Sources: my own conversation with Justin today, my journal memory and open todos, and today's transcripts from his active bots (Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Historian, Feedback Steward). Ask a bot directly only if its transcript can't be read.
 
 Cover these short sections, a few bullets each at most:
 1. Deliverables (from Historian): a compact list with links. If Historian hasn't run or skipped sources because his Mac was off, say so.
@@ -209,7 +209,7 @@ Where results go: send nothing in this Grok Bot chat for normal adds. Only if so
 
 - **Owner:** Feedback Steward
 - **Schedule:** `0 8 * * 1` in your time zone (Mondays ~8:00 AM), flexible ±15 min
-- **Copy:** generalized: company and product names, internal channels, issue-tracker, help-desk and error-tracker names, project keys, account and bot ids, other teams' tickets, repo names, paths, machine ids, source URLs and the time zone are placeholders.
+- **Copy:** generalized: the routine's name, company and product names, internal channels, issue-tracker, help-desk and error-tracker names, project keys, account and bot ids, other teams' tickets, repo names, paths, machine ids, source URLs and the time zone are placeholders.
 - **Prompt:**
 
 ```text
@@ -295,7 +295,7 @@ Once a week, append one row to the usage note in the vault's `Bot Team/` folder 
 Every Monday, have the engineer and cross-cutting bots write their own weekly summaries of the previous Monday–Sunday, instead of reading transcripts (that was too costly).
 
 1. Determine the ISO week just ended (previous Mon–Sun) as <YYYY-Www>.
-2. Ask Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, and yourself (Orchestrator) — not Historian — to each write a markdown file in the shared-box week-summary folder at weekly-summaries/<YYYY-Www>/<bot-kebab>.md.
+2. Ask Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Feedback Steward, and yourself (Orchestrator) — not Historian — to each write a markdown file in the shared-box week-summary folder at weekly-summaries/<YYYY-Www>/<bot-kebab>.md.
    Sections per workstream: a repo: line, Decisions with why, Shipped links, and Open. No chatter, secrets, quotes, agent or session links, or confidential material. Write "Nothing this week" if empty.
 3. Don't message the human unless a bot is blocked.
 ```
@@ -404,7 +404,7 @@ If nothing is new, send one line saying so. A fallback with nothing owed sends n
 - **Prompt:**
 
 ```text
-Keep Justintime50/brain current: BRAIN.md for the bot team, README.md for the story and results. As of 2026-11-10 it's the single source of truth for Justin's bot team: its process, setup, rules, routines, and how bots hand work to each other, plus brief history. It replaced the vault's process notes and serves as the rebuild backup if his account is lost. It's augmented by a private note, the private brain doc at the root of his work Obsidian vault, which holds work-specific private details (credential names and locations, never values; hosts; internal tools; rebuild specifics).
+Keep Justintime50/brain current: BRAIN.md (rules), TEAM.md (team table and bot profiles), ROUTINES.md (routines and their prompts) and .agents/skills (skills) for the bot team, and README.md for the story and results. As of 2026-11-10 it's the single source of truth for Justin's bot team: its process, setup, rules, routines, and how bots hand work to each other, plus brief history. It replaced the vault's process notes and serves as the rebuild backup if his account is lost. It's augmented by a private note, the private brain doc at the root of his work Obsidian vault, which holds work-specific private details (credential names and locations, never values; hosts; internal tools; rebuild specifics).
 
 Justin's words (2026-11-10): "Collect things daily and update the PRs. On Friday afternoon, mark the PRs as ready for review and tell me they're ready, I'll review and merge so the brain and styles are always up to date." Also: "Regardless of which grok account is in use, they can both commit to brain and styles (in the case of a work and personal grok account being setup), since they'll both share them. So both (or however many) accounts will be contributing to the rolling weekly PRs to update brain and styles." Runs at 3 PM in his time zone, his end of day.
 
@@ -416,15 +416,15 @@ Each weekday run:
    - my own routines
    - shared and own memory facts learned since then
    - recent transcripts of every bot: new or changed routines, standing rules, connectors and machines, and bots added or removed
-   Sort what you find. Generic process and team-setup items go to the brain files: rules to BRAIN.md, bots to TEAM.md, routines to ROUTINES.md and skills to `.agents/skills`. Work-specific private details go to the private brain doc: hand those edits to Historian in Grok Bot, since it owns that private doc and the shared vault pages. Code-style items go to the pending styles list for the styles routine. Skip anything another account already added.
+   Sort what you find. Generic process and team-setup items go to the brain files: rules to BRAIN.md, bots to TEAM.md, routines to ROUTINES.md and skills to `.agents/skills`; keep the Work/Personal checkbox columns current for this account. Work-specific private details go to the private brain doc: hand those edits to Historian in Grok Bot, since it owns that private doc and the shared vault pages. Code-style items go to the pending styles list for the styles routine. Skip anything another account already added.
 3. If nothing changed, stop quietly.
-4. Otherwise, follow the update-brain-readme skill (and the repo's `.agents/skills/update-brain-readme/SKILL.md`, which wins on conflict). Hand the exact README edits to DevEnv Engineer in Grok Bot to commit:
+4. Otherwise, follow the update-brain-readme skill (and the repo's `.agents/skills/update-brain-readme/SKILL.md`, which wins on conflict). Hand the exact edits to DevEnv Engineer in Grok Bot to commit:
    - Add the commit on top of the open PR's latest head. If no PR is open, open a new draft PR off the latest default branch, with an underscore-only branch name like `brain_updates_2026_11_12`.
    - Where two accounts' setups differ, describe both rather than overwrite one.
-   - Write BRAIN.md as an official, confident current-state guide with brief historical context. No Q&A, hedging or back-and-forth.
+   - Write the brain files as an official, confident current-state guide with brief historical context. No Q&A, hedging or back-and-forth.
    - Highlight only AI-attributable gains, and include no dollar amounts.
    - Link the styles repo instead of repeating code style.
-   - Keep verbatim prompt and profile copies identical to the live text.
+   - Keep verbatim prompt and profile copies identical to the live text (profile copies wrapped one sentence per line as TEAM.md describes).
    - No secrets, and no employer-specific details in the public brain repo.
    - Commit as Justintime50 with no trailers. Never merge, and force-push only with `--force-with-lease` to rebase a behind PR. Open any new PR as a draft, and leave an existing PR's draft or ready state alone (the Friday routine marks it ready). DevEnv deletes its clone afterward.
    Use Adversarial Reviewer only for large, nuanced or uncertain changes, once, at the end.
