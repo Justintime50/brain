@@ -12,13 +12,13 @@ This repo does three jobs at once:
 
 - **The story** of what the team changed, how it evolved and what I learned: [Results](#results), [How velocity tripled](#how-velocity-tripled) and [How the team evolved](#how-the-team-evolved).
 - **Technical instructions** anyone can follow to build their own: [Step-by-step setup](#step-by-step-setup), [Connectors to set up](#connectors-to-set-up) and [Machines](#machines).
-- **A backup and the current state of my team,** enough to recreate it, in [BRAIN.md](BRAIN.md): the manifesto, every bot's ready-to-paste description, the rules, the shared skills, the routines with their full prompts and the per-account details.
+- **A backup and the current state of my team,** enough to recreate it, in [BRAIN.md](BRAIN.md) and the files it links: the manifesto, the rules and the per-account details in BRAIN.md, every bot's ready-to-paste description in [TEAM.md](TEAM.md), the shared skills in [.agents/skills](.agents/skills), and the routines with their full prompts in [ROUTINES.md](ROUTINES.md).
 
-[BRAIN.md](BRAIN.md) is the single source of truth for the team's process and setup, and its backup and rebuild record. Bots read only that file, so routine reads and team syncs skip this README. Nothing outside its [Account-specific setup](BRAIN.md#account-specific-setup) is tied to one employer; wherever my setup points at a company system, it uses a placeholder such as "your company's docs repo". Code style lives in my [styles repo](https://github.com/Justintime50/styles). To change either file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
+[BRAIN.md](BRAIN.md) is the single source of truth for the team's process and setup, and its backup and rebuild record. Bots read only it and the files it links, so routine reads and team syncs skip this README. Nothing outside its [Account-specific setup](BRAIN.md#account-specific-setup) is tied to one employer; wherever my setup points at a company system, it uses a placeholder such as "your company's docs repo". Code style lives in my [styles repo](https://github.com/Justintime50/styles). To change either file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
 
 ## Contents
 
-- **[BRAIN.md](BRAIN.md): how the team works.** Bots read only that file: the core rules, team structure, bot profiles, rules, shared skills, routines and per-account setup.
+- **[BRAIN.md](BRAIN.md): how the team works.** Bots read only it and the files it links: the core rules, rules and per-account setup in BRAIN.md, the team structure and bot profiles in [TEAM.md](TEAM.md), the shared skills in [.agents/skills](.agents/skills) and the routines in [ROUTINES.md](ROUTINES.md).
 - **The story**
   - [Results](#results)
   - [How velocity tripled](#how-velocity-tripled)
@@ -100,18 +100,18 @@ The design leaned on these public sources:
 
 ## Step-by-step setup
 
-These steps build the team described in [The current team](BRAIN.md#team-structure) on a fresh Grok Bot account. Swap in your own repos, systems and names as you go.
+These steps build the team described in [The current team](TEAM.md#team-structure) on a fresh Grok Bot account. Swap in your own repos, systems and names as you go.
 
 1. **Account and computer.** Create the Grok Bot account. Install the desktop app on your computer, register it, set local-tool permission to "always", and keep the app running.
 2. **Connectors.** Connect GitHub, Gmail, Slack, Atlassian, Google Drive and Google Docs (see [Connectors to set up](#connectors-to-set-up) for the Gmail scope and GitHub repo grants a rebuild needs).
 3. **Lock down tools.** In global settings, turn off the connector tools listed in [Connectors to set up](#connectors-to-set-up), set your time zone so every bot reports times in your zone, and turn on auto-update when idle. If you register a phone, give it "ask", not "always".
 4. **Vault.** Create a private git repo for your Obsidian vault and clone it on your computer. Install the Obsidian Git plugin, and set it to auto commit, push and pull every 5 minutes, plus pull on open.
 5. **Check your computer.** Confirm `gh auth status` shows your account, your SSH key works, your repos are where you expect, and the vault from step 4 syncs with Obsidian Git.
-6. **Orchestrator.** Rename your primary bot to Orchestrator, send its [description](BRAIN.md#ready-to-paste-descriptions) as a message and ask it to remember it, then send it the standing rules from this guide to save to memory.
+6. **Orchestrator.** Rename your primary bot to Orchestrator, send its [description](TEAM.md#ready-to-paste-descriptions) as a message and ask it to remember it, then send it the standing rules from this guide to save to memory.
 7. **Specialists.** Create the other bots in this order: Historian → the engineer bots → Researcher → Adversarial Reviewer. Historian comes early because it keeps the vault (shared index pages, the rules file, git sync and a daily audit); other bots write their own notes directly (see [Vault layout](BRAIN.md#vault-layout)). The reviewer depends on the others. For each bot, create it with its name and picture (see [Profile pattern](#profile-pattern)), send its description as the bot's first message and ask it to remember it, leave the label empty, turn on notifications for agent updates, then send it its rules and tell it to save them to memory.
-8. **Team-wide rules.** Send every bot the shared rules: [reporting and handoffs](BRAIN.md#handoff-and-reporting-rules), [verify and cite](BRAIN.md#verify-and-cite), [when to use the reviewer](BRAIN.md#when-to-use-adversarial-reviewer), [git conventions](BRAIN.md#git-pr-and-commit-conventions), the [code style](BRAIN.md#code-style) link, the [other standing rules](BRAIN.md#other-standing-rules), and the routine cadence rules. Each shared rule uses the same sentence in every bot description, defined in the sections linked above; copy it from an existing [description](BRAIN.md#ready-to-paste-descriptions).
+8. **Team-wide rules.** Send every bot the shared rules: [reporting and handoffs](BRAIN.md#handoff-and-reporting-rules), [verify and cite](BRAIN.md#verify-and-cite), [when to use the reviewer](BRAIN.md#when-to-use-adversarial-reviewer), [git conventions](BRAIN.md#git-pr-and-commit-conventions), the [code style](BRAIN.md#code-style) link, the [other standing rules](BRAIN.md#other-standing-rules), and the routine cadence rules. Each shared rule uses the same sentence in every bot description, defined in the sections linked above; copy it from an existing [description](TEAM.md#ready-to-paste-descriptions).
 9. **Shared skills.** Ask Orchestrator to save each of the six [shared skills](BRAIN.md#shared-skills-worth-copying) as a shared skill, replacing the examples with your own repos and tracker.
-10. **Routines.** Ask the owning bot to create each of the [routines](BRAIN.md#routines-worth-copying) with the schedule or trigger in the table, starting with the morning nudge, end-of-day recap and the daily brain README PR.
+10. **Routines.** Ask the owning bot to create each of the [routines](ROUTINES.md#routine-list) with the schedule or trigger in the table, starting with the morning nudge, end-of-day recap and the daily brain README PR.
 11. **Smoke test.** Give each bot one harmless, read-only task. For example: Historian lists the vault, an engineer runs `gh pr list` or `git status` in its repo, Orchestrator summarizes your inbox and one Slack thread, and Researcher answers one sourced question.
 12. **Grow the rules from real decisions.** When a bot slips, write the rule down right away where every bot sees it. If it's about code style, put it in your style-guide README.
 
@@ -158,7 +158,7 @@ Connector details a rebuild needs:
 - Google Docs: `delete_content`, `replace_text`
 - Slack: optionally `slack_send_message` and `slack_schedule_message`, if you'd rather bots never post
 
-**The vault isn't a connector.** It's a git-backed Obsidian vault in a private repo on your computer, synced by the Obsidian Git plugin (step 4 of [Step-by-step setup](#step-by-step-setup)). Who writes to it is in [Vault layout](BRAIN.md#vault-layout) and the [vault-write](BRAIN.md#vault-write) skill.
+**The vault isn't a connector.** It's a git-backed Obsidian vault in a private repo on your computer, synced by the Obsidian Git plugin (step 4 of [Step-by-step setup](#step-by-step-setup)). Who writes to it is in [Vault layout](BRAIN.md#vault-layout) and the [vault-write](.agents/skills/vault-write/SKILL.md) skill.
 
 ## Machines
 

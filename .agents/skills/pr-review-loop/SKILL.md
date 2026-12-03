@@ -1,0 +1,15 @@
+---
+name: pr-review-loop
+description: 'Use when a bot has opened or updated a pull request whose change is large, nuanced, likely to have impact, or uncertain, and it needs adversarial review before the human acts on it.'
+---
+
+# pr-review-loop
+
+0. **Decide if review is needed.** Skip it for small, straightforward, low-impact or certain changes. Review when the change is large, nuanced, likely to have impact, or uncertain. Request **one review only, once the original ask is fully done** and the changeset is comprehensive and done changing. The owner may split the work into smaller tasks and commit one piece at a time, but never requests review per step, per commit or per phase.
+1. **The owner sends the PR to the reviewer bot.** Include the PR link, head SHA, and the spec or ticket. Keep the PR description and commit structure clear, because the reviewer uses them to find its way around.
+2. **The reviewer reviews adversarially and smartly.** It reads the PR description and the separate commits, and when it needs to keep context it reviews the change in chunks or pieces on its own side. It then returns one consolidated set of findings. It checks correctness against the real API and source, precedent, a minimal diff, breaking changes for callers, and parity across sibling PRs. It cites file and line for every finding and writes long findings to a handoff file (with byte count and sha). It sends them to the coordinator bot (Orchestrator) only and stays silent in its own chat.
+3. **The coordinator tells the human.** It distills the findings into plain words with a proposed fix for each, and uses a question card (always with a free-text option) when a decision is needed. The owner and reviewer don't message the human directly about handed-off work.
+4. **Review fixes go straight onto the draft PR.** Unless the human has said otherwise, the owner may push fixes for review findings to its own draft PR without asking each time. The PR stays a draft, and the owner keeps the PR description in step with the changes. Anything beyond the review fixes, such as new scope, a judgement call, or a change to behavior the human picked, needs the human's OK, which the coordinator relays word for word.
+   - **One validation pass, only when needed.** If the fixes are themselves large or nuanced, the owner sends them back for a single validation pass that covers only those fixes (the diff since the reviewed head, plus anything it directly affects). Small fixes skip it. A comprehensive re-review happens only when the human explicitly asks for one.
+5. **Finish.** Tell the human it's ready. Marking it ready for review, posting review requests, and merging all need the human's explicit words. Once it's ready, it stays ready (see [Git, PR and commit conventions](../../../BRAIN.md#git-pr-and-commit-conventions)).
+6. **Keep it quiet.** Don't post PR comments or replies on GitHub unless the human asked for that exact text. An engineer bot posts one audit-log line in its own chat only for the first concrete deliverable (for example, the PR opened), not for follow-up commits.
