@@ -11,6 +11,6 @@ The shared skills, one folder each. How they fit the rules is in [Shared skills 
 | [update-brain-readme](update-brain-readme/SKILL.md) | ✅ | ✅ |
 | [vault-write](vault-write/SKILL.md) | ✅ | ✅ |
 
-**Personal column:** the personal account uses pr-review-loop, update-brain-readme and vault-write; it does not use client-library-release, multi-library-change or ticket-implement. The skill copies here are the shared, generic ones both accounts follow. The personal account adds to the week's rolling brain PR only when a real decision comes up (no daily brain or styles README routine); the work account also runs those daily rolling-PR routines.
+**Personal column:** the personal account uses pr-review-loop, update-brain-readme and vault-write; it does not use client-library-release, multi-library-change or ticket-implement. The skill copies here are the shared, generic ones both accounts follow.
 
 update-brain-readme is used when adding to, correcting or restructuring BRAIN.md, TEAM.md, ROUTINES.md, these skills or the README. It is this repo's own skill; the shared copy points to its file.

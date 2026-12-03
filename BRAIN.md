@@ -229,7 +229,7 @@ The only section for per-account details, besides the Work and Personal columns 
 
 Current as of 2026-12-03. Running today. Account-specific details, including the access inventory note's path, live in the account's [private brain doc](#private-brain-docs).
 
-- **Bots:** the nine from [Team structure](TEAM.md#team-structure).
+- **Bots:** the nine bots with a Work check from [Team structure](TEAM.md#team-structure).
   - Orchestrator also owns read-only issue-tracker work and Slack and work-email reads, summaries and drafts.
   - Client Libs Engineer owns the company's client libraries (SDKs) and their examples repo.
   - Docs Engineer owns the company docs repo and lookups in the company knowledge base.
@@ -244,11 +244,12 @@ Current as of 2026-12-03. Running today. Account-specific details, including the
 
 ### Personal account
 
-Current as of 2026-11-30. Running today. Account-specific details, including the access inventory note's path, live in the account's [private brain doc](#private-brain-docs).
+Current as of 2026-12-03. Running today. Account-specific details, including the access inventory note's path, live in the account's [private brain doc](#private-brain-docs).
 
 - **Bots:** the team from [Team structure](TEAM.md#team-structure), trimmed to what personal work needs: Orchestrator, a single Software Engineer that owns all personal engineering, Network Admin (an engineer bot for the home network: router, firewall and DNS), Adversarial Reviewer, Researcher, and Historian. Historian is vault-only: it keeps the personal vault and does not keep an accomplishments log.
 - **Connectors:** listed in the vault's [access inventory](#vault-layout). Lock down tools as in the README's human setup guide.
 - **Setup:** follow the README's step-by-step setup. Start with fewer routines and add them as you need them.
+- **Rolling PRs:** the personal account adds to the week's rolling brain PR only when a real decision comes up (no daily brain or styles README routine); the work account also runs those daily rolling-PR routines.
 - **Not covered:** calendar and meetings.
 
 ## Private brain docs
