@@ -14,7 +14,7 @@ The routines (times are in your own zone):
 | [End-of-day recap](#end-of-day-recap) | Orchestrator | Weekdays ~3:15 PM | ✅ | ⬜ |
 | [Daily accomplishments update](#daily-accomplishments-update) | Historian | Weekdays ~3:00 PM, before the recap | ✅ | ⬜ |
 | [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~3:00 PM, after the accomplishments update (work); every day ~8:30 PM (personal) | ✅ | ✅ |
-| Weekly brain sync, each bot ([process](BRAIN.md#rolling-readme-prs)) | Every bot | On the coordinator's sync message | ✅ | ✅ |
+| [Weekly brain sync, each bot](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs)) | Every bot | On the coordinator's sync message | ✅ | ✅ |
 | [User-feedback intake](#user-feedback-intake) | Feedback Steward | Slack message in the feedback channel; weekdays 8 AM–5 PM, held otherwise | ✅ | ⬜ |
 | [Weekly user feedback scan](#weekly-user-feedback-scan) | Feedback Steward | Mondays ~8:00 AM | ✅ | ⬜ |
 | [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:00 AM; runs only when 28 days have passed) | ✅ | ⬜ |
@@ -286,7 +286,7 @@ Nightly audit of Justin's personal Obsidian vault, obsidian-personal, on his Mac
   If the file is missing, treat this as a first run.
 
 2. Otherwise audit the vault against the Vault layout rules in the Justintime50/brain BRAIN.md on main (source of truth) and obsidian-personal/private-brain.md (personal specifics; BRAIN.md wins for generic process).
-  Current layout rules: every note has frontmatter status (draft | needs-review | approved | done | blocked), repo, created (YYYY-MM-DD), source, and project: "[[<repo>]]"; folders are inbox/, in-progress/, projects/<repo>/, projects/general/, specs/, archive/, Bot Team/; done notes are filed as projects/<repo>/<date> <repo> <topic>.md with no done/ folder; projects/<repo>.md and projects/general.md index their notes and Bot Team/Bot Team.md indexes team notes; only Justin sets approved; no new top-level folders without asking; distill, don't append; never copy raw transcripts; deletions go to Trash.
+  Current layout rules: every note has frontmatter status (draft | needs-review | approved | done | blocked), repo, created (YYYY-MM-DD), source, and project: "[[<repo>]]"; folders are inbox/, in-progress/, projects/<repo>/, projects/general/, specs/, archive/, Bot Team/; every new note starts in inbox/, including recurring reports, and projects/ holds only done work; specs stay in specs/ through every status; flag PII in new or changed notes by path, line and kind only, never remove it; done notes are filed as projects/<repo>/<date> <repo> <topic>.md with no done/ folder; projects/<repo>.md and projects/general.md index their notes and Bot Team/Bot Team.md indexes team notes; only Justin sets approved; no new top-level folders without asking; distill, don't append; never copy raw transcripts; deletions go to Trash.
   "Who is Justin.md" stays at the vault root as-is.
   Check frontmatter, file names, folders, and index links (missing or dead entries), plus conflict markers and anything that looks like a credential (report the path and line only, never the value).
 
@@ -522,7 +522,7 @@ Every Monday, have the engineer and cross-cutting bots write their own weekly su
 - **Personal prompt:**
 
 ```text
-Weekly bot summaries for Justin's personal bot team, adapted from the brain README's Monday weekly bot summaries request (personal routines run on weekends).
+Weekly bot summaries for Justin's personal bot team, adapted from the brain ROUTINES.md's Monday weekly bot summaries request (personal routines run on weekends).
   Work out this week's ISO week id (YYYY-Www, the Mon–Sun week ending today) and create the shared-box folder weekly-summaries/<YYYY-Www>/ if it's missing.
   Send one non-urgent message each to Software Engineer, Researcher, Adversarial Reviewer and Network Admin (not Historian) asking them to write a short markdown summary of what they did Mon–Sun this week (deliverables with links, decisions Justin made, open items) to weekly-summaries/<YYYY-Www>/<bot-kebab-name>.md, with no secrets or deeply personal content, and to reply only once the file is written.
   Write Orchestrator's own summary to orchestrator.md in that folder.
@@ -550,7 +550,7 @@ Every Monday around noon, ping Historian that the week's bot summaries are ready
 - **Personal prompt:**
 
 ```text
-Hand this week's bot summaries to Historian, adapted from the brain README's Monday weekly bot summaries handoff.
+Hand this week's bot summaries to Historian, adapted from the brain ROUTINES.md's Monday weekly bot summaries handoff.
   Work out this week's ISO week id (YYYY-Www, the Mon–Sun week ending today) and list weekly-summaries/<YYYY-Www>/ on the shared box.
   If the folder is missing or empty, stop quietly.
   Otherwise send Historian one non-urgent message: "weekly summaries ready <YYYY-Www>", naming which bot files are present and which are missing (missing files are fine).
@@ -791,13 +791,9 @@ Each weekday morning, sync the bot team's memory with brain main by diff, at mos
 3. Fetch both repos.
   Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles.
   If both are empty, record the week and stop quietly.
-   One-time restructure rule: if TEAM.md doesn't exist at <brain-sha> but does on origin/main (the range spans brain#8, which moved bots to TEAM.md and routines to ROUTINES.md), don't sync brain by diff this time.
-     Read BRAIN.md, TEAM.md, ROUTINES.md and .agents/skills in full at origin/main instead, and treat text that moved between files as unchanged, never as deleted.
-     Later syncs go back to diffing.
 4. Add, update or forget my own memory facts to match every changed hunk (or the full read).
   Flag any process rule in my memory that the brain files don't carry and the rolling PR doesn't queue for the next daily brain PR update; employer-specific items go to the private brain doc through Historian.
 5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, report any memory rule the brain files don't carry, and save the new shas.
-  If the range spans the restructure (TEAM.md missing at your old sha), read BRAIN.md, TEAM.md, ROUTINES.md and .agents/skills in full once instead of diffing, and don't forget facts that only moved files.
   A bot with no recorded sha reads those four paths and the styles README in full once, then saves both main shas.
 6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
 7. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
@@ -823,13 +819,10 @@ Sync the personal bot team's memory with Justintime50/brain main by diff, at mos
 3. Fetch both repos.
   Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles.
   If both are empty, record the week and stop quietly.
-   One-time restructure rule: if TEAM.md doesn't exist at <brain-sha> but does on origin/main (the range spans brain#8, which moved bots to TEAM.md and routines to ROUTINES.md), don't sync brain by diff this time.
-     Read BRAIN.md, TEAM.md, ROUTINES.md and .agents/skills in full at origin/main instead, and treat text that moved between files as unchanged, never as deleted.
-     Later syncs go back to diffing.
-4. Hand the diff (or the full read) to Orchestrator (WakeParent) to add, update or forget its own memory facts to match every changed hunk, applying only what fits the personal account (private-brain.md wins for its own specifics), and to flag any process rule in memory that the brain files don't carry; personal specifics go to private-brain.md through Historian.
+   Skip anything the brain's Work and Personal checkbox columns (TEAM.md, ROUTINES.md, .agents/skills/README.md) or its Work account section mark as not applicable to the personal account, and treat text that moved between the four paths as unchanged, never as deleted.
+4. Hand the diff to Orchestrator (WakeParent) to add, update or forget its own memory facts to match every changed hunk, applying only what fits the personal account (private-brain.md wins for its own specifics), and to flag any process rule in memory that the brain files don't carry; personal specifics go to private-brain.md through Historian.
 5. Ask Orchestrator to send Historian, Software Engineer, Researcher, Adversarial Reviewer and Network Admin one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, report any memory rule the brain files don't carry, save the new shas, and reply to Orchestrator in one line.
-  If the range spans the restructure (TEAM.md missing at your old sha), read BRAIN.md, TEAM.md, ROUTINES.md and .agents/skills in full once instead of diffing, and don't forget facts that only moved files.
-  A bot with no recorded sha reads those four paths and the styles README in full once, then saves both main shas.
+  A bot with no recorded sha reads those four paths and the styles README in full once (skipping Work-only items), then saves both main shas.
 6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
 7. Orchestrator tells Justin in one short message the ranges synced and what changed.
 

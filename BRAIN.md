@@ -42,11 +42,13 @@ Each core rule's name, linked to its one definition. The index restates nothing.
 - [Everything goes to Orchestrator](#reporting)
 - [Only what needs the owner, done not planned](#reporting)
 - [Choice cards take a typed answer](#reporting)
+- [Answer a yes/no question](#reporting)
 - [Approval is never secondhand](#handoffs)
 - [One consolidated reply](#handoffs)
 - [One owner end to end](#handoffs)
 - [Files, not chat history](#handoffs)
 - [Briefs name their skill](#handoffs)
+- [Fix briefs](#handoffs)
 - [Verify and cite](#verify-and-cite)
 - [Be conservative](#verify-and-cite)
 - [Review once, when it matters](#when-to-use-adversarial-reviewer)
@@ -64,7 +66,9 @@ Each core rule's name, linked to its one definition. The index restates nothing.
 - [Hands off other people's work](#other-standing-rules)
 - [No secrets, and PII is never kept](#other-standing-rules)
 - [Narrow and tidy](#other-standing-rules)
+- [No scope creep](#other-standing-rules)
 - [Order and scale](#other-standing-rules)
+- [Archived repos are out of reviews and audits](#other-standing-rules)
 - [Budget check-in](#other-standing-rules)
 - [Every decision is recorded](#other-standing-rules)
 - [Mistakes get a process fix](#other-standing-rules)
@@ -97,6 +101,7 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 - **Engineer audit log.** Engineer bots post one short line with a link in their own chat, only for the first concrete deliverable of a piece of work, such as a PR opened. Other bots stay silent in their own chats.
 - **Only what needs the owner, done not planned.** One line linking the output, about what's done, never what will be done. Leave out happy-path details (CI or tests passing, draft state, a clean PR body) and required checks or approvals the owner handles, such as code-owner approval; report decisions needed and anything that didn't go as expected. Never hand the owner manual follow-ups: when a bot can do a step and concrete evidence says it should (such as ticking a vault checkbox the work resolved), it does it. Only steps bots can't do, or risky ones that need human verification, go to the owner.
 - **Choice cards take a typed answer.** Every question card includes a free-text option.
+- **Answer a yes/no question.** A "can you...?" question gets an answer; don't start the work.
 
 ### Handoffs
 
@@ -105,6 +110,7 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 - **One owner end to end.** A task stays with the bot that owns the system; before messaging another bot, check whether you can do the step yourself. Orchestrator stays free and never runs lane work with its own helpers: anything past a quick check goes to the owning bot. If a needed machine is offline, say so and finish when it's back; don't route around it.
 - **Files, not chat history.** Anything past a short paragraph goes in a handoff file on the shared box; the sender reports its byte count and sha256, and the receiver checks them. Each in-flight project keeps one current-state file (done, next, open questions), and bots pass its path instead of recaps. Plans with many decisions go in a vault note ([How a plan moves](#how-a-plan-moves)).
 - **Briefs name their skill** and paste its checklist, because helpers and executors see only the brief.
+- **Fix briefs** ask for the minimal change in the repo's existing patterns, one test per fix, and name what's out of scope. Review rounds only harden what was asked.
 - **Transcripts are a last resort:** at most two, with a small limit. A rule that matters goes in memory or this file, never only in a chat.
 - **Group chats for big projects,** with the coordinator, the owning bot and the reviewer, about three bots. Every reply there bills, and approval cards and drafts don't show in groups.
 
@@ -136,7 +142,7 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 - **Ticket key in the PR title,** Conventional Commit type first and the key at the end; no empty "link ticket" commits.
 - **Releases need an explicit go-ahead.** Tagging, publishing and marking a PR ready each need one, covering only what it names; a confirmed deploy isn't release approval. A failed publish is reported, not rerun.
 - **Tools.** Prefer `gh api` and `gh pr view` over clones, with temporary clones in a temp folder. For build, lint and tests, use the cleanest published targets first: a justfile or Makefile target if one exists, then the project's package or env tooling (npm scripts, a venv and so on), then bare tool calls. Wait on CI only when needed, with one `gh pr checks <number> --watch --fail-fast --interval 30` call (`gh event listen` once available) instead of polling.
-- Branch names, commit messages, CI pinning and verify-only changes follow the [styles README](https://github.com/Justintime50/styles).
+- Branch names, commit messages, CI pinning and verify-only changes follow the [styles README](https://github.com/Justintime50/styles). A brief that creates a branch names the branch or points at that underscore rule.
 
 ## Code style
 
@@ -151,7 +157,9 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 - **Hands off other people's work.** Bots never touch or message about anyone else's PRs, branches, tickets or docs unless asked. Other teams' follow-ups go on a list for the owner to hand over.
 - **No secrets, and PII is never kept.** No secrets in notes or handoff files; name credentials by location only. Personal data (PII) the owner gives or a bot finds is used only for the immediate need and never kept in memory, the vault, tasks or files.
 - **Narrow and tidy.** Destructive commands touch only what the task created, by name or ID, never a blanket prune, and cleanup scripts dry-run by default. Email goes to trash, never permanent deletion. Dotfile changes need the owner's OK for the specific change. When a task ends, done or stopped, the bot deletes what it created (scratch clones, worktrees, temp files, downloads, cookies, anything holding a credential) on every machine, never the owner's own files.
+- **No scope creep.** Do only what was asked, and flag extra work as a follow-up only when it's critical.
 - **Order and scale.** Work that needs the owner goes first so they can review while CI runs; independent steps run in parallel. Fan-out does one repo end to end before the batch, and two identical failures in a row mean stop and report. A mechanical change across more than 10 files is one script run, reviewed through the script and its check; mechanical moves land separately from claim changes, and claims are verified at their source. Held items go to the owner on one decision card per phase.
+- **Archived repos are out of reviews and audits.** Reviews and audits across the owner's repos filter out archived repos up front, and the brief says so.
 - **Budget check-in.** Past the private brain doc's spend threshold, one hour of wall-clock time or three review rounds, the engineer stops and tells the coordinator what's spent, what's left and a cheaper path. Work continues only after the coordinator decides or asks the owner.
 - **Every decision is recorded** in the bots' memory and this file in generic wording, or in the private brain doc when employer-specific, without being asked.
 - **Mistakes get a process fix.** When a bot breaks a rule this file defines (or the owner believes it does), the coordinator fixes the process (a skill, checklist, brief, routine or this file); a missing rule gets added. Trying harder isn't a fix. The coordinator also corrects unwise, unsafe, slow or costly work by a teammate directly, within the owner's rules.
@@ -190,12 +198,15 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 ## How a plan moves
 
+When the owner says "the plan", search the whole vault before saying none exists.
+
 1. **Ask.** The coordinator answers a short ask and hands a bigger one to the owning bot.
 2. **Draft.** A short plan comes back in chat; a bigger one becomes a `draft` note in `inbox/`, written by the owning bot.
 3. **Review.** A large or uncertain plan goes past Adversarial Reviewer first.
 4. **`needs-review`.** The owner refines it through the coordinator or by editing; the bot revises the note in place, replacing what a decision supersedes.
 5. **`approved`.** Sign-off only. Nothing is built until the owner's explicit go.
-6. **Built and filed.** On the go, the note moves to `in-progress/`; when finished, it's `done` and filed to `projects/<repo>/`.
+6. **Read-back.** Before executing an approved plan, give the owner a read-only summary of exactly what will be done and wait for corrections.
+7. **Built and filed.** On the go, the note moves to `in-progress/`; when finished, it's `done` and filed to `projects/<repo>/`.
 
 ## Shared skills worth copying
 
@@ -218,7 +229,7 @@ The routine list and every routine's prompt are in [ROUTINES.md](ROUTINES.md).
 
 **One rolling PR per repo.** Brain and styles each get one rolling draft PR a week, shared by every Grok Bot account the owner runs. Whichever account has notes first opens it; the others pull its latest head, commit on top and never open a second. Where accounts differ, this file describes both. Mid-week refinements stay in memory until the daily run, and the default branch is the source of truth once the PR merges.
 
-- **Weekly brain sync.** After last week's rolling PR merges, each bot syncs memory from the diff of `BRAIN.md TEAM.md ROUTINES.md .agents/skills` (and the styles README) since the brain and styles shas it last saved (adding, updating or forgetting facts to match every hunk), never a full re-read, except a one-time full read of those four paths when the range spans the restructure that created TEAM.md; a bot with no saved sha reads both in full once. The steps are in the [Weekly brain memory audit](ROUTINES.md#weekly-brain-memory-audit) routine. Bots only pull; brain changes go through the daily brain PR update.
+- **Weekly brain sync.** After last week's rolling PR merges, each bot syncs memory from the diff of `BRAIN.md TEAM.md ROUTINES.md .agents/skills` (and the styles README) since the brain and styles shas it last saved (adding, updating or forgetting facts to match every hunk), never a full re-read; a bot with no saved sha reads both in full once. The steps are in the [Weekly brain memory audit](ROUTINES.md#weekly-brain-memory-audit) routine. Bots only pull; brain changes go through the daily brain PR update.
 - **An open PR at sync time is a nudge.** If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open when the sync is due, the coordinator prompts the owner to merge it so the sync can run, re-checks daily, and syncs once it merges.
 
 ## Account-specific setup
