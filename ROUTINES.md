@@ -9,12 +9,12 @@ The routines (times are in your own zone):
 | Routine | Owner | Trigger or schedule | Work | Personal |
 | --- | --- | --- | --- | --- |
 | [Morning nudge](#morning-nudge) | Orchestrator | Weekdays ~8:30 AM (work); weekdays ~6:00 PM and weekends ~9:00 AM (personal) | ✅ | ✅ |
-| [Weekly brain memory audit](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~9:00 AM (work); daily ~6:00 PM, runs once a week (personal) | ✅ | ✅ |
-| [Done-notes filing](#done-notes-filing) | Orchestrator, with Historian filing (work); Historian (personal) | Weekdays ~2:30 PM (work); Saturdays ~2:00 PM (personal) | ✅ | ✅ |
+| [Weekly brain memory audit](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Orchestrator | Weekdays ~9:00 AM (work); daily ~6:00 PM, runs once a week (personal) | ✅ | ✅ |
+| [Done-notes filing](#done-notes-filing) ([done-notes-filing](.agents/skills/done-notes-filing/SKILL.md)) | Orchestrator, with Historian filing (work); Historian (personal) | Weekdays ~2:30 PM (work); Saturdays ~2:00 PM (personal) | ✅ | ✅ |
 | [End-of-day recap](#end-of-day-recap) | Orchestrator | Weekdays ~3:15 PM | ✅ | ⬜ |
 | [Daily accomplishments update](#daily-accomplishments-update) | Historian | Weekdays ~3:00 PM, before the recap | ✅ | ⬜ |
 | [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~3:00 PM, after the accomplishments update (work); every day ~8:30 PM (personal) | ✅ | ✅ |
-| [Weekly brain sync, each bot](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs)) | Every bot | On the coordinator's sync message | ✅ | ✅ |
+| [Weekly brain sync, each bot](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Every bot | On the coordinator's sync message | ✅ | ✅ |
 | [User-feedback intake](#user-feedback-intake) | Feedback Steward | Slack message in the feedback channel; weekdays 8 AM–5 PM, held otherwise | ✅ | ⬜ |
 | [Weekly user feedback scan](#weekly-user-feedback-scan) | Feedback Steward | Mondays ~8:00 AM | ✅ | ⬜ |
 | [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:00 AM; runs only when 28 days have passed) | ✅ | ⬜ |

@@ -17,7 +17,7 @@ The bot team's operating guide and rebuild record: the manifesto and rules here,
   - [Machines](#machines)
   - [Vault layout](#vault-layout)
   - [How a plan moves](#how-a-plan-moves)
-- [Shared skills worth copying](#shared-skills-worth-copying), with the skills in [.agents/skills](.agents/skills)
+- [Shared skills worth copying](#shared-skills-worth-copying), with what goes in rules, skills, descriptions and routines, and the skills in [.agents/skills](.agents/skills)
 - [Routines worth copying](#routines-worth-copying), with the routines in [ROUTINES.md](ROUTINES.md)
   - [Rolling README PRs](#rolling-readme-prs)
 - [Account-specific setup](#account-specific-setup)
@@ -78,6 +78,7 @@ Each core rule's name, linked to its one definition. The index restates nothing.
 - [Vault writes use a sha guard](#vault-layout)
 - [Access inventory](#vault-layout)
 - [How a plan moves](#how-a-plan-moves)
+- [Rules, skills, descriptions and routines each do one job](#shared-skills-worth-copying)
 - [Routine cadence](#routines-worth-copying)
 - [One rolling PR per repo](#rolling-readme-prs)
 - [Weekly brain sync](#rolling-readme-prs)
@@ -210,7 +211,9 @@ When the owner says "the plan", search the whole vault before saying none exists
 
 ## Shared skills worth copying
 
-Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These seven are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills. pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, ticket-implement defines the ticket-write steps, and support-handoff defines the support handoff steps; elsewhere, where a skill restates a rule, the rule's section here wins.
+**Rules, skills, descriptions and routines each do one job.** Rules in this file say what always or never happens. Skills hold repeatable multi-step procedures where the exact steps matter, even if only one bot runs them. Bot descriptions in [TEAM.md](TEAM.md) say who a bot is and what it owns, and link to its skills instead of restating steps. [ROUTINES.md](ROUTINES.md) says when things run and links to skills for the how.
+
+Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These nine are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills. pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, ticket-implement defines the ticket-write steps, and support-handoff defines the support handoff steps; elsewhere, where a skill restates a rule, the rule's section here wins.
 
 The skills are in [.agents/skills](.agents/skills), one folder each.
 
@@ -229,7 +232,7 @@ The routine list and every routine's prompt are in [ROUTINES.md](ROUTINES.md).
 
 **One rolling PR per repo.** Brain and styles each get one rolling draft PR a week, shared by every Grok Bot account the owner runs. Whichever account has notes first opens it; the others pull its latest head, commit on top and never open a second. Where accounts differ, this file describes both. Mid-week refinements stay in memory until the daily run, and the default branch is the source of truth once the PR merges.
 
-- **Weekly brain sync.** After last week's rolling PR merges, each bot syncs memory from the diff of `BRAIN.md TEAM.md ROUTINES.md .agents/skills` (and the styles README) since the brain and styles shas it last saved (adding, updating or forgetting facts to match every hunk), never a full re-read; a bot with no saved sha reads both in full once. The steps are in the [Weekly brain memory audit](ROUTINES.md#weekly-brain-memory-audit) routine. Bots only pull; brain changes go through the daily brain PR update.
+- **Weekly brain sync.** After last week's rolling PR merges, each bot syncs memory from the diff of `BRAIN.md TEAM.md ROUTINES.md .agents/skills` (and the styles README) since the brain and styles shas it last saved (adding, updating or forgetting facts to match every hunk), never a full re-read; a bot with no saved sha reads both in full once. The steps are in [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md), which the [Weekly brain memory audit](ROUTINES.md#weekly-brain-memory-audit) routine runs. Bots only pull; brain changes go through the daily brain PR update.
 - **An open PR at sync time is a nudge.** If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open when the sync is due, the coordinator prompts the owner to merge it so the sync can run, re-checks daily, and syncs once it merges.
 
 ## Account-specific setup

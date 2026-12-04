@@ -1,0 +1,35 @@
+---
+name: brain-memory-sync
+description: 'Use when syncing a bot''s memory with the brain repo after a rolling PR merges: the coordinator''s weekly run, and each bot''s sync when the coordinator sends the sync message.'
+---
+
+# brain-memory-sync
+
+When the sync runs is in [Rolling README PRs](../../../BRAIN.md#rolling-readme-prs) and the [Weekly brain memory audit](../../../ROUTINES.md#weekly-brain-memory-audit) routine. The brain files are `BRAIN.md TEAM.md ROUTINES.md .agents/skills` in the brain repo; the styles file is the styles repo's `README.md`.
+
+**Diff, never a full re-read.**
+
+1. Fetch both repos. They're public, so a temp clone works; delete it afterward, and never sign GitHub in on the shared box.
+2. Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles, from the shas you last synced to.
+3. Add, update or forget memory facts to match every changed hunk.
+   - Apply only what fits your account: skip anything the Work and Personal checkbox columns (TEAM.md, ROUTINES.md, `.agents/skills/README.md`) or [Account-specific setup](../../../BRAIN.md#account-specific-setup) mark as not applicable to it. The private brain doc wins for its own specifics.
+   - Treat text that moved between the four brain paths as unchanged, never as deleted. When a range spans a restructure that moves text between files, read the four paths in full once instead.
+4. Report any process rule in your memory that the brain files don't carry and the open rolling PR doesn't already queue. Employer- or account-specific items go to the private brain doc through its keeper. Bots only pull; brain changes go through the daily brain PR update.
+5. Save the new brain and styles main shas.
+
+**No recorded sha.** Read the four brain paths and the styles README in full once (skipping items not applicable to your account), then save both main shas.
+
+## Each bot, on the sync message
+
+The coordinator's message gives both ranges (`<old>..<new>`). Run steps 1–5 from your own last-synced shas, and reply to the coordinator in one line when the message asks for a reply.
+
+## The coordinator's run
+
+1. Read the sync state file: the ISO week of the last sync and the brain and styles main shas it synced to. If this week's sync is done, stop quietly.
+2. If last week's rolling brain or styles PR (the one marked ready) is still open, tell the owner in one line, with its link, to merge it so the sync can run, then stop. Re-check on later runs and sync once it merges.
+3. Run steps 1–4 for your own memory. If both diffs are empty, record the week and stop quietly.
+4. Send every bot one sync message with both ranges, asking each to run this skill's steps from its own last-synced shas.
+5. Record this ISO week and the new shas in the sync state file.
+6. Tell the owner in one short message the ranges synced and what changed.
+
+Never merge, force-push or approve anything.

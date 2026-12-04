@@ -8,7 +8,7 @@ description: Use when adding to, correcting or restructuring this repo's BRAIN.m
 [BRAIN.md](../../../BRAIN.md) is the bot team's guide; bots read only it and the files it links: [TEAM.md](../../../TEAM.md) (bots), [ROUTINES.md](../../../ROUTINES.md) (routines) and [.agents/skills](..) (skills). [README.md](../../../README.md) holds the intro, results, story and build-your-own guide for people. Justin and any AI agent, including bots on his work and personal Grok Bot accounts and other agents, can add findings as they discover them. When you do:
 
 - Follow the [manifesto](../../../BRAIN.md#manifesto): delete before adding. Rules and process stay few and short; merge into an existing rule instead of adding one. Bots, skills and routines stay fully documented.
-- Rules and process go in BRAIN.md, bots in TEAM.md, routines in ROUTINES.md and skills in .agents/skills; the story and results go in README.md.
+- Rules go in BRAIN.md, bots in TEAM.md, routines in ROUTINES.md and multi-step procedures in .agents/skills, split as in [Shared skills worth copying](../../../BRAIN.md#shared-skills-worth-copying); the story and results go in README.md.
 - Keep the body generic, so it works for any account.
 - Put account-specific setup only in [Account-specific setup](../../../BRAIN.md#account-specific-setup) and the Work and Personal columns of the bot, routine and skill tables.
 - Never add secrets, dollar amounts, internal hostnames, company or product internals, people, tickets, ids, tokens or credential locations. Employer specifics go in a private brain doc (see [Private brain docs](../../../BRAIN.md#private-brain-docs)).
