@@ -17,12 +17,13 @@ Hands each user-feedback item in a batch to support through the helpdesk, then c
 ## Steps
 1. **Intake.** The human leaves each batch's ticket keys and requester names and emails in a plain file in their home directory, `~/support-handoff.txt`, on their own computer, outside the synced vault, and never in chat. Read it yourself and run every handoff in it. If a line has no requester, don't guess; report its ticket key to the coordinator.
 2. **Duplicates.** Search the helpdesk for the item's tag (its ticket key) so you don't create a second ticket.
-3. **Create the ticket** with a short subject and one private internal note. The note holds:
+3. **Requester name.** If the helpdesk requester already exists and its name isn't a plausible person or company name (such as a sentence, a question or an email local part), set it to the intake file's name. Never leave a human-readable sentence as a user's name.
+4. **Create the ticket** with a short subject and one private internal note. The note holds:
    - the user's original message, verbatim, in a Markdown quote (`>` on each line) or a code block. Never put it between `---` separators: the helpdesk renders notes as Markdown, and `---` turns the text above it into a heading;
    - the context support needs: the page or URL it came from, the time, the user or account ID and any object IDs the report gives;
    - a link to the source ticket.
-4. **Tag** the ticket with the item's key and a handoff tag. Read it back to confirm that every comment is private, the ticket is unassigned and the note text matches the original.
-5. **Close the source.** Close the ticket and its error-tracker issue with the comment "Handed off to support: <helpdesk link>", and assign both to the human. Follow the [ticket-implement](../ticket-implement/SKILL.md) skill for the ticket.
-6. **Clean up.** Remove the item from the feedback note and update the note's counts, using the vault-write skill.
-7. **Clear the intake.** Once every handoff is verified, truncate the file to empty, keeping only the lines that failed.
-8. **Report** the ticket keys, helpdesk links and anything odd, such as the requester showing as the submitter, to the coordinator. Then delete the requester details from your working context.
+5. **Tag** the ticket with the item's key and a handoff tag. Read it back to confirm that every comment is private, the ticket is unassigned and the note text matches the original.
+6. **Close the source.** Close the ticket and its error-tracker issue with the comment "Handed off to support: <helpdesk link>", and assign both to the human. Follow the [ticket-implement](../ticket-implement/SKILL.md) skill for the ticket.
+7. **Clean up.** Remove the item from the feedback note and update the note's counts, using the vault-write skill.
+8. **Clear the intake.** Once every handoff is verified, truncate the file to empty, keeping only the lines that failed.
+9. **Report** the ticket keys, helpdesk links and anything odd, such as the requester showing as the submitter, to the coordinator. Then delete the requester details from your working context.
