@@ -17,7 +17,11 @@ Hands each user-feedback item in a batch to support through the helpdesk, then c
 ## Steps
 1. **Intake.** The human leaves each batch's ticket keys and requester names and emails in a plain file in their home directory, `~/support-handoff.txt`, on their own computer, outside the synced vault, and never in chat. Read it yourself and run every handoff in it. If a line has no requester, don't guess; report its ticket key to the coordinator.
 2. **Duplicates.** Search the helpdesk for the item's tag (its ticket key) so you don't create a second ticket.
-3. **Requester name.** If the helpdesk requester already exists and its name isn't a plausible person or company name (such as a sentence, a question or an email local part), set it to the intake file's name. Never leave a human-readable sentence as a user's name.
+3. **Requester name.** If the helpdesk requester already exists and its name isn't a plausible person or company name, set it to the intake file's name. Never leave a human-readable sentence as a user's name.
+   - A name is implausible if it contains `?`, reads like a sentence, matches the ticket text, equals the email local part, is a generic word (hello, admin, info, support), or is a bare first name when the intake gives a full name.
+   - Change an obvious all-lowercase or all-caps name to proper case.
+   - If the helpdesk's update tool can't change a name, use its create-or-update-by-email with the existing primary email and the name only.
+   - Read the name back afterward.
 4. **Create the ticket** with a short subject and one private internal note. The note holds:
    - the user's original message, verbatim, in a Markdown quote (`>` on each line) or a code block. Never put it between `---` separators: the helpdesk renders notes as Markdown, and `---` turns the text above it into a heading;
    - the context support needs: the page or URL it came from, the time, the user or account ID and any object IDs the report gives;
