@@ -18,7 +18,7 @@ Hands one user-feedback item to support through the helpdesk, then closes it on 
 1. **Requester.** Get the requester's name and email from the human. If you don't have them, ask through the coordinator and don't guess.
 2. **Duplicates.** Search the helpdesk for the item's tag (its ticket key) so you don't create a second ticket.
 3. **Create the ticket** with a short subject and one private internal note. The note holds:
-   - the user's original message, verbatim;
+   - the user's original message, verbatim, in a Markdown quote (`>` on each line) or a code block. Never put it between `---` separators: the helpdesk renders notes as Markdown, and `---` turns the text above it into a heading;
    - the context support needs: the page or URL it came from, the time, the user or account ID and any object IDs the report gives;
    - a link to the source ticket.
 4. **Tag** the ticket with the item's key and a handoff tag. Read it back to confirm that every comment is private, the ticket is unassigned and the note text matches the original.
