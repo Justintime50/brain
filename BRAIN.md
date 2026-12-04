@@ -210,7 +210,7 @@ When the owner says "the plan", search the whole vault before saying none exists
 
 ## Shared skills worth copying
 
-Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These six are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills. pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, and ticket-implement defines the ticket-write steps; elsewhere, where a skill restates a rule, the rule's section here wins.
+Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These seven are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills. pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, ticket-implement defines the ticket-write steps, and support-handoff defines the support handoff steps; elsewhere, where a skill restates a rule, the rule's section here wins.
 
 The skills are in [.agents/skills](.agents/skills), one folder each.
 
