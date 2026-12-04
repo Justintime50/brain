@@ -9,7 +9,7 @@ description: >-
 Hands one user-feedback item to support through the helpdesk, then closes it on the bot side. Run it only when the human asks for that item.
 
 ## Rules
-- **Internal notes only.** Every helpdesk comment, including the first, is a private internal note. Never post a public reply, because support owns all customer-facing email.
+- **Internal notes only.** Every helpdesk comment, including the first, is a private internal note. Never post a public reply, because support owns all customer-facing email. That's for you to know, not text for the ticket, so the note never says it.
 - **Verbatim input.** The note copies the user's original message word for word. It must make sense on its own, since support can't open the error tracker or the ticket board.
 - **PII.** Use the requester's name and email only to set the helpdesk requester. Never keep them, or the verbatim text, in memory, notes, tasks or files.
 - **Assignee.** Never assign the helpdesk ticket to the human. Leave it unassigned so support triages it.
