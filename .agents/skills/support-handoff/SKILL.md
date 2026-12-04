@@ -22,6 +22,6 @@ Hands one user-feedback item to support through the helpdesk, then closes it on 
    - the context support needs: the page or URL it came from, the time, the user or account ID and any object IDs the report gives;
    - a link to the source ticket.
 4. **Tag** the ticket with the item's key and a handoff tag. Read it back to confirm that every comment is private, the ticket is unassigned and the note text matches the original.
-5. **Close the source.** Close the ticket and its error-tracker issue with the comment "Handed off to support: <helpdesk link>", and assign both to the human. Follow the ticket-write skill for the ticket.
+5. **Close the source.** Close the ticket and its error-tracker issue with the comment "Handed off to support: <helpdesk link>", and assign both to the human. Follow the [ticket-implement](../ticket-implement/SKILL.md) skill for the ticket.
 6. **Clean up.** Remove the item from the feedback note and update the note's counts, using the vault-write skill.
 7. **Report** the helpdesk link and anything odd, such as the requester showing as the submitter, to the coordinator. Then delete the requester details from your working context.
