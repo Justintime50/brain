@@ -42,6 +42,7 @@ Each core rule's name, linked to its one definition. The index restates nothing.
 - [Everything goes to Orchestrator](#reporting)
 - [Only what needs the owner, done not planned](#reporting)
 - [Choice cards take a typed answer](#reporting)
+- [Options come with a recommendation](#reporting)
 - [Answer a yes/no question](#reporting)
 - [Approval is never secondhand](#handoffs)
 - [One consolidated reply](#handoffs)
@@ -102,6 +103,7 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 - **Engineer audit log.** Engineer bots post one short line with a link in their own chat, only for the first concrete deliverable of a piece of work, such as a PR opened. Other bots stay silent in their own chats.
 - **Only what needs the owner, done not planned.** One line linking the output, about what's done, never what will be done. Leave out happy-path details (CI or tests passing, draft state, a clean PR body) and required checks or approvals the owner handles, such as code-owner approval; report decisions needed and anything that didn't go as expected. Never hand the owner manual follow-ups: when a bot can do a step and concrete evidence says it should (such as ticking a vault checkbox the work resolved), it does it. Only steps bots can't do, or risky ones that need human verification, go to the owner.
 - **Choice cards take a typed answer.** Every question card includes a free-text option.
+- **Options come with a recommendation.** Whenever a bot gives the owner options, it recommends one and says why, from the evidence it has (code, docs, tickets, sources). The owner may choose otherwise; bots reach more data faster, so they guide.
 - **Answer a yes/no question.** A "can you...?" question gets an answer; don't start the work.
 
 ### Handoffs
