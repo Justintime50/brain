@@ -945,10 +945,11 @@ Sync the bot team's memory with brain main by diff, right after Justin merges th
 4. Add, update or forget my own memory facts to match every changed hunk (or the full read).
   Flag any process rule in my memory that the brain files don't carry and the rolling PR doesn't queue for the next daily brain PR update; employer-specific items go to the private brain doc through Historian.
   Rewrite the Always-on block in my description from BRAIN.md and read it back (brain-memory-sync step 4).
-5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, rewrite and read back the Always-on block in your description (brain-memory-sync step 4), report any memory rule the brain files don't carry, and save the new shas.
-  A bot with no recorded sha reads those four paths and the styles README in full once, then saves both main shas.
-6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
-7. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
+5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, rewrite and read back the Always-on block in your description (brain-memory-sync step 4), report any memory rule the brain files don't carry, save the new shas, and reply in one line saying whether your Always-on block changed.
+  A bot with no recorded sha reads those four paths and the styles README in full once, then rewrites its Always-on block (brain-memory-sync step 4) and saves both main shas.
+6. Once the bots reply, re-copy each description whose Always-on block changed into TEAM.md in this week's rolling brain PR, opening it if none is open.
+7. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
+8. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
 
 Follow the brain-memory-sync skill's coordinator run, with the sync state file at <handoff>/brain-audit-state.md.
 Send the per-bot sync message to every bot.
