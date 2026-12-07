@@ -14,7 +14,7 @@ When the sync runs is in [Rolling README PRs](../../../BRAIN.md#rolling-readme-p
 3. Add, update or forget memory facts to match every changed hunk.
    - Apply only what fits your account: skip anything the Work and Personal checkbox columns (TEAM.md, ROUTINES.md, `.agents/skills/README.md`) or [Account-specific setup](../../../BRAIN.md#account-specific-setup) mark as not applicable to it. The private brain doc wins for its own specifics.
    - Treat text that moved between the four brain paths as unchanged, never as deleted.
-4. **Always-on block.** Rewrite the always-on block in your description from [Always-on](../../../BRAIN.md#always-on) (the team-wide lines plus your own) with UpdateProfile, then read the description back and confirm the block matches word for word.
+4. **Always-on block.** Rewrite the always-on block in your description from [Always-on](../../../BRAIN.md#always-on) (the team-wide lines plus your own) with UpdateProfile, filling `{owner}` and `[placeholders]` from your account and the private brain doc. The block starts with a line reading `Always-on:`, follows the paragraph that says who you are and what you own, and holds one line per rule. Read the description back and confirm the block matches word for word after that substitution.
 5. Report any process rule in your memory that the brain files don't carry and the open rolling PR doesn't already queue. Employer- or account-specific items go to the private brain doc through its keeper. Bots only pull; brain changes go through the daily brain PR update.
 6. Save the new brain and styles main shas.
 
@@ -30,7 +30,8 @@ The coordinator's message gives both ranges (`<old>..<new>`). Run steps 1–6 fr
 2. If last week's rolling brain or styles PR (the one marked ready) is still open, tell the owner in one line, with its link, to merge it so the sync can run, then stop. Re-check on later runs and sync once it merges.
 3. Run steps 1–5 for your own memory and description. If both diffs are empty, record the week and stop quietly.
 4. Send every bot one sync message with both ranges, asking each to run this skill's steps from its own last-synced shas.
-5. Record this ISO week and the new shas in the sync state file.
-6. Tell the owner in one short message the ranges synced and what changed.
+5. Once the bots reply, re-copy each description whose always-on block changed into [TEAM.md](../../../TEAM.md) in the open rolling brain PR, generalized as its profile note says.
+6. Record this ISO week and the new shas in the sync state file.
+7. Tell the owner in one short message the ranges synced and what changed.
 
 Never merge, force-push or approve anything.

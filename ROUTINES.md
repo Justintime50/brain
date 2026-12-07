@@ -935,10 +935,20 @@ If neither repo has an open PR with changes, do nothing.
 Sync the bot team's memory with brain main by diff, right after Justin merges the week's rolling PRs, so it starts from a fresh, clean state.
   On 2026-12-09 he moved the review-and-merge step to Monday mornings and asked for the sync to start right after.
 
-This wakes when a PR merges in Justintime50/brain or Justintime50/styles.
-  Go ahead only for a rolling PR (branch `brain_updates_*` or `style_updates_*`); ignore any other merge quietly.
-  If the other repo's rolling PR is still open, stop quietly, because its merge will wake this routine again.
-  Once neither rolling PR is still open, run the sync, but at most once per merged pair (check <handoff>/brain-audit-state.md for the last range synced, and skip quietly if this merge is already covered).
+1. Read <handoff>/brain-audit-state.md: the ISO week of the last sync and the brain and styles main shas it synced to.
+  If this week's sync is done, stop quietly.
+2. If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open, tell Justin in one line in this chat, with its link, to merge it so the sync can run, then stop.
+  Re-check on later weekday mornings and sync once it merges.
+3. Fetch both repos.
+  Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles.
+  If both are empty, record the week and stop quietly.
+4. Add, update or forget my own memory facts to match every changed hunk (or the full read).
+  Flag any process rule in my memory that the brain files don't carry and the rolling PR doesn't queue for the next daily brain PR update; employer-specific items go to the private brain doc through Historian.
+  Rewrite the Always-on block in my description from BRAIN.md and read it back (brain-memory-sync step 4).
+5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, rewrite and read back the Always-on block in your description (brain-memory-sync step 4), report any memory rule the brain files don't carry, and save the new shas.
+  A bot with no recorded sha reads those four paths and the styles README in full once, then saves both main shas.
+6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
+7. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
 
 Follow the brain-memory-sync skill's coordinator run, with the sync state file at <handoff>/brain-audit-state.md.
 Send the per-bot sync message to every bot.
