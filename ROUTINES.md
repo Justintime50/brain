@@ -515,6 +515,7 @@ Every Monday, have the engineer and cross-cutting bots write their own weekly su
 2. Ask Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Feedback Steward, and yourself (Orchestrator) — not Historian — to each write a markdown file in the shared-box week-summary folder at weekly-summaries/<YYYY-Www>/<bot-kebab>.md.
    Sections per workstream: a repo: line, Decisions with why, Shipped links, and Open.
      No chatter, secrets, quotes, agent or session links, or confidential material.
+     No sections about working or team rules; those live only in the brain.
      Write "Nothing this week" if empty.
 3. Don't message the human unless a bot is blocked.
 ```
@@ -543,7 +544,8 @@ Every Monday around noon, ping Historian that the week's bot summaries are ready
 
 1. Look in the shared-box week-summary folder for <YYYY-Www> (the week that ended Sunday).
 2. Message Historian, priority true: "weekly summaries ready <YYYY-Www>", and name any bots whose files are missing.
-3. Historian files them into the vault as part of Weekly session summaries.
+3. Remind Historian that only work not done yet (decisions, plans, open projects) goes to the vault inbox/, finished work goes straight to projects/<repo>/ as done, and working rules never become notes.
+4. Historian files them into the vault as part of Weekly session summaries.
   Don't message the human unless Historian is blocked or the folder is missing.
 ```
 
