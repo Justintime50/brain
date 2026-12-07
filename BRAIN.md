@@ -151,7 +151,7 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 
 ## Code style
 
-**Code style lives in the styles repo:** the README of [Justintime50/styles](https://github.com/Justintime50/styles). Bots follow it when writing and reviewing code, and new style decisions go there through the [rolling styles PR](#rolling-readme-prs). Code comments, especially in examples, follow its Comments section: keep only the truly necessary ones, and make each one read clearly where it sits ("Use the following, or ...", never a dangling "Or ..." before the first option). Usage guidance (when or why to call something) goes in the related docs section, not in code comments.
+**Code style lives in the styles repo:** the README of [Justintime50/styles](https://github.com/Justintime50/styles). Bots follow it when writing and reviewing code, and new style decisions go there through the [rolling styles PR](#rolling-readme-prs). Code comments, especially in examples, follow its Comments section.
 
 ## Other standing rules
 
