@@ -1,6 +1,6 @@
 ---
 name: done-notes-filing
-description: 'Use when the vault keeper files finished notes: in-progress notes marked done are confirmed finished, then moved to their project folders.'
+description: 'Use when the vault keeper files finished notes: inbox and in-progress notes marked done are confirmed finished, then moved to their project folders.'
 ---
 
 # done-notes-filing
@@ -8,7 +8,7 @@ description: 'Use when the vault keeper files finished notes: in-progress notes 
 The vault keeper runs this. Filing rules are in [Vault layout](../../../BRAIN.md#vault-layout), which wins if anything here conflicts; the account's private brain doc wins for its own specifics. Never touch another account's vault.
 
 1. **Reachability first.** Run one trivial command (such as `true`) on the machine that holds the vault. If it's offline or the check fails, stop: no further work and no report.
-2. **Cheap check.** List `in-progress/` and read each note's frontmatter status. Only notes with `status: done` are candidates; if there are none, end quietly.
+2. **Cheap check.** List `inbox/` and `in-progress/` and read each note's frontmatter status. Only notes with `status: done` are candidates; if there are none, end quietly.
    - Never move a note that is `approved`, `draft`, `needs-review` or `blocked`. Approved means it's still being worked on.
    - Blocked means an outside decision paused the work, so the note stays where it is and is never flagged.
 3. **Confirm it's finished.** For each candidate, use recent GitHub and ticket-tracker activity where the note links PRs or tickets: every linked PR should be merged or closed, and every linked ticket resolved.
