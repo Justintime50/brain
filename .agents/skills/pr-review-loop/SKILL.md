@@ -1,6 +1,6 @@
 ---
 name: pr-review-loop
-description: 'Use when a bot has opened or updated a pull request whose change is large, nuanced, likely to have impact, or uncertain, and it needs adversarial review before the human acts on it.'
+description: 'Use when a bot has opened or updated a pull request, or written a plan for a bigger change, whose change is large, nuanced, likely to have impact, or uncertain, and it needs adversarial review before the human acts on it.'
 ---
 
 # pr-review-loop

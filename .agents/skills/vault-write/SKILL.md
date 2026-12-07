@@ -5,7 +5,7 @@ description: 'Use when any bot needs to create or change a note in the human''s 
 
 # vault-write
 
-The layout rules are in [Vault layout](../../../BRAIN.md#vault-layout), including Vault writes use a sha guard and Access inventory; read it before writing.
+The layout rules are in [Vault layout](../../../BRAIN.md#vault-layout), including Vault writes use a sha guard, Frontmatter, Folders and names, Statuses, Session-summary notes, Other vault rules and Access inventory; read it before writing.
 
 1. **Your own notes.** The bot that owns the work writes its notes directly (new notes and edits to notes it created or owns). Follow the vault's note rules. Don't add new top-level folders without the human's OK.
 2. **Sha guard.** Read the target file (if it exists) and record its sha256. Right before writing, re-read and compare the sha. If it changed (the human or another bot edited it), merge their changes into yours instead of overwriting. Write to the exact vault path, then read it back and confirm the content and sha. If the copy landed somewhere else, move it into place and re-verify.

@@ -1,13 +1,12 @@
 ---
 name: update-brain-readme
-description: Use when adding to, correcting or restructuring this repo's BRAIN.md (the bot team's guide and backup) and the files it links (TEAM.md, ROUTINES.md and .agents/skills), or README.md (the intro, results and story).
+description: Use when adding, splitting or retiring a bot, or adding to, correcting or restructuring this repo's BRAIN.md (the bot team's guide and backup) and the files it links (TEAM.md, ROUTINES.md and .agents/skills), or README.md (the intro, results and story).
 ---
 
 # Update the brain
 
 [BRAIN.md](../../../BRAIN.md) is the bot team's guide; bots read only it and the files it links: [TEAM.md](../../../TEAM.md) (bots), [ROUTINES.md](../../../ROUTINES.md) (routines) and [.agents/skills](..) (skills). [README.md](../../../README.md) holds the intro, results, story and build-your-own guide for people. Justin and any AI agent, including bots on his work and personal Grok Bot accounts and other agents, can add findings as they discover them. When you do:
 
-- **Write it down once.** Every decision is recorded in this repo in generic wording, or in the private brain doc when employer-specific, without being asked; memory keeps facts and state, never rules.
 - Follow the [manifesto](../../../BRAIN.md#manifesto): delete before adding. Rules and process stay few and short; merge into an existing rule instead of adding one. Bots, skills and routines stay fully documented.
 - Rules go in BRAIN.md, bots in TEAM.md, routines in ROUTINES.md and multi-step procedures in .agents/skills, split as in [Rules, skills, descriptions and routines each do one job](../../../BRAIN.md#shared-skills-worth-copying); the story and results go in README.md.
 - Keep the body generic, so it works for any account.
@@ -15,7 +14,7 @@ description: Use when adding to, correcting or restructuring this repo's BRAIN.m
 - Never add secrets, dollar amounts, internal hostnames, company or product internals, people, tickets, ids, tokens or credential locations. Employer specifics go in a private brain doc (see [Private brain docs](../../../BRAIN.md#private-brain-docs)).
 - Update existing text in place instead of appending duplicates.
 - Bots sync memory from `git diff <last-synced-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` ([Rolling README PRs](../../../BRAIN.md#rolling-readme-prs)), so make each change read correctly as a hunk: edit rules in place and delete superseded text.
-- Define each rule exactly once, in the section or skill where it fits best, and link to it from elsewhere instead of repeating it. The Core rules index only names and links rules, and every index line ends with exactly one delivery tag ([How rules reach bots](../../../BRAIN.md#how-rules-reach-bots)): `always:<audience>` for a principle every turn needs, `trigger:<skill>` for a rule needed at one moment (the skill must name the rule), or `routine:<name>` for a rule a routine carries. Prefer a trigger: a rule belongs where the action happens.
+- Define each rule exactly once, in the section or skill where it fits best, and link to it from elsewhere instead of repeating it. The Core rules index only names and links rules, and every index line ends with exactly one delivery tag ([How rules reach bots](../../../BRAIN.md#how-rules-reach-bots)): `always:<audience>` for a principle every turn needs, `trigger:<skill>` for a rule needed at one moment (the skill must name the rule), or `routine:<name>` for a rule a routine carries. Prefer a trigger: a rule belongs where the action happens. A rule is a bold name ending in a period or colon, and every one needs its own index line.
 - Keep each part doing its job: the story stays narrative, the how-to stays generic, and the team reference matches the team as it runs today.
 - Refresh [Results](../../../README.md#results) only with newly measured figures, and name their sources and windows.
 - Write the current state with brief historical context, in official, certain wording. No Q&A or open-questions sections, and no back-and-forth narration.

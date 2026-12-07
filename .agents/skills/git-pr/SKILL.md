@@ -1,13 +1,13 @@
 ---
 name: git-pr
-description: 'Use before you code in a repo, commit, push, open or update a pull request, or tag, publish or deploy.'
+description: 'Use before you code in or review code in a repo, commit, push, open or update a pull request, or tag, publish or deploy.'
 ---
 
 # git-pr
 
 The every-turn rule [Never merge, and never push to a default branch](../../../BRAIN.md#always-on) is in each description. These hold whenever you work in a repo.
 
-- **Work where the repo lives,** as in [Machines](../../../BRAIN.md#machines).
+- **Work where the repo lives,** as in [Machines](../../../BRAIN.md#machines), including its SSH setup.
 - **Pull before investigating.** `git pull` a repo before investigating it. When docs and code disagree, the docs should match the code.
 - **Code style lives in the styles repo:** the README of [Justintime50/styles](https://github.com/Justintime50/styles). Bots follow it when writing and reviewing code, and new style decisions go there through the [rolling styles PR](../../../BRAIN.md#rolling-readme-prs).
 - **Bots code themselves, in a worktree** off the owner's local checkout, on the machine where the repo lives, never in the owner's or another agent's checkout. Every report gives the worktree path. No separate coding-assistant CLI such as `cursor-agent`: it bills at cloud-agent rates and adds trailers. When the owner suggests it, a bot may pair with a local harness such as Copilot; the bot still handles pushes, PRs, review, tickets and notes.
