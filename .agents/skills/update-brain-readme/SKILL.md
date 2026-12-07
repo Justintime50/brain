@@ -18,6 +18,7 @@ description: Use when adding to, correcting or restructuring this repo's BRAIN.m
 - Keep each part doing its job: the story stays narrative, the how-to stays generic, and the team reference matches the team as it runs today.
 - Refresh [Results](../../../README.md#results) only with newly measured figures, and name their sources and windows.
 - Write the current state with brief historical context, in official, certain wording. No Q&A or open-questions sections, and no back-and-forth narration.
+- Keep [Always-on](../../../BRAIN.md#always-on) to rules a bot needs on every turn, about 10 lines per bot (team-wide plus its own), with each line its rule's only definition. Bots re-copy changed lines into their descriptions at the weekly sync.
 - Keep word-for-word copies, such as routine prompts and bot descriptions, identical to the live text. Mark any part generalized for the public repo as noted. Bot description copies in TEAM.md are wrapped one sentence per line, as its profile note says.
 - Keep code style out of this repo. It belongs in the styles repo (see [Code style](../../../BRAIN.md#code-style)).
 - Keep the README's [contents](../../../README.md#contents) list and BRAIN.md's [contents](../../../BRAIN.md#contents) list in sync with their H2 sections.
