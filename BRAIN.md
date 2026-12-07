@@ -168,7 +168,7 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 - **Mistakes get a process fix.** When a bot breaks a rule this file defines (or the owner believes it does), the coordinator fixes the process (a skill, checklist, brief, routine or this file); a missing rule gets added. Trying harder isn't a fix. The coordinator also corrects unwise, unsafe, slow or costly work by a teammate directly, within the owner's rules. It self-heals itself and the team: when it spots a teammate's mistake (wrong data, a bad format, a missed step), it has the owning bot fix it and corrects the process without waiting to be asked, then tells the owner what was fixed.
 - **The owner's schedule moves the routines.** Logging off early: bots run that day's remaining routines now and wrap up on that machine. Logging on early: the first message starts the morning routines. Days off: the coordinator sets one-off routines to pause the weekday routines the evening before and resume them on return.
 - **A 🚀 reaction means do it:** do what that message proposed.
-- **Bot output is the owner's output** in reports and stats.
+- **Bot output is the owner's output** in reports and stats. Velocity is measured by outcomes (merged PRs, releases), never commit counts, which are vanity metrics.
 
 ## Machines
 
