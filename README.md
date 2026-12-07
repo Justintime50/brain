@@ -1,6 +1,12 @@
+<div align="center">
+
 # brAIn
 
 The brAIn for my bot team.
+
+<img src="https://raw.githubusercontent.com/justintime50/assets/main/src/brain/showcase.png" alt="Showcase">
+
+</div>
 
 ## How I built a bot team that doubled my productivity
 
