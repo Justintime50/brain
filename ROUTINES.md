@@ -320,7 +320,7 @@ New messages were posted in Slack [your feedback channel] ([channel id], [your S
   Messages posted outside weekday 8 AM-5 PM [your time zone] are held and arrive together on the next wake.
   To be sure nothing is missed, read the channel yourself (Slack connector, read-only) for every message newer than last_processed_ts in [intake state path], including the ones in the wake, and add each new feedback post to Justin's feedback note right away.
 
-The note: `<date> general feedback backfill.md`, currently in `AI Workspace/inbox/` of the Obsidian vault at [vault path] on [the vault machine].
+The note: `General [your company] Feedback Workspace.md`, currently in `AI Workspace/inbox/` of the Obsidian vault at [vault path] on [the vault machine].
   If it moved, find it by name under `AI Workspace/`.
   Load the vault-write skill and use its change-guard (sha guard, read back, verify) for every write.
 
@@ -337,7 +337,7 @@ For each new message (skip channel joins, thread replies, and anything that isn'
 3. Add one paraphrased line in the note's existing line format: source, date (your time zone), area, a type tag (bug, doc gap, feature request, question, billing, and so on) and the direct link: `[<KEY>-N](<ticket URL>)`, or `[<ISSUE-ID>](<error-tracker issue URL>)` only when no ticket exists yet, or the Slack permalink for any other post.
   Follow it with nested `- [ ] approve` and `- [ ] reject`.
   Every feature request goes in "## Feature requests (triage separately)"; everything else goes in the matching theme section (add one only if none fits).
-  Never edit, reorder or remove existing lines, Justin's checks, or the "## Follow up: [other team] tickets" section.
+  Never edit, reorder or remove existing lines, Justin's checks, or the "## Follow up" section.
   Leave [the owner's separate-effort ticket] alone.
   Recount the header(s) (total, per source, per type) so counts match entries.
 4. If a ticket exists, make sure Justin ([his issue-tracker account id]) is a watcher: the issue-tracker connector is signed in as Justin, so use its watch operation ([watch tool]) and confirm it reads back as watching.
@@ -369,10 +369,10 @@ Weekly scan for new public online feedback about [your company] (problems, frict
   Be conservative: never drop scope Justin didn't explicitly remove.
 
 Each run does five things: (A) gather new online chatter from X, Trustpilot, Reddit, G2, GitHub and Stack Overflow and append it to the feedback note (steps 1-7), (A2) summarize [your support channel] and [your help desk] patterns (step 4), (B) audit doneness of the user-feedback queues (step 8), (C) audit that issue-tracker and error-tracker assignees match (step 9), and (D) keep Justin a watcher on every feedback ticket (step 9a).
-  The queues are the feedback project <KEY> in [your issue tracker] (issue-tracker connector), the user-feedback issues in [your error tracker] (error-tracker connector), and [another team]'s tickets listed in the note's "## Follow up: [other team] tickets" section.
+  The queues are the feedback project <KEY> in [your issue tracker] (issue-tracker connector), the user-feedback issues in [your error tracker] (error-tracker connector), and [another team]'s tickets listed in the note's "## Follow up" section.
   Leave [the owner's separate-effort ticket] and its error-tracker issue out of B and C entirely.
 
-The feedback note: `<date> general feedback backfill.md`, currently in `AI Workspace/inbox/` of the vault at [vault path].
+The feedback note: `General [your company] Feedback Workspace.md`, currently in `AI Workspace/inbox/` of the vault at [vault path].
   Never write a new weekly note.
   If it moved, find it by name under `AI Workspace/`.
   Always load the vault-write skill and use its change-guard (sha guard, read back, verify) for every note write, and keep header counts matching the entries.
