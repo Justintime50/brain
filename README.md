@@ -4,7 +4,7 @@ The brAIn for my bot team.
 
 ## How I built a bot team that doubled my productivity
 
-Setting up a team of AI bots in Grok Bot more than doubled the pull requests I merge, and the pace has held for about seven weeks. From Oct 21 to Dec 7, 2026 (6.9 weeks), I merged 155 PRs, 22.6 a week against 9.7 in the 12 weeks before (2.3x), and published 32 releases, 4.7 a week against 0.8. Against the 4 weeks just before, when I was already trying AI on my own, the gain is modest (1.2x merged PRs); the win there is that the same output now goes through bots, with one review gate and less of my time. More delivery without an increase in Sentry errors or rollbacks - the process backs it up: bots never merge, every PR goes through my review, and Adversarial Reviewer gives larger, nuanced or uncertain changes one comprehensive review once the work is done. The numbers and how they were measured are in [Results](#results). [How velocity doubled](#how-velocity-doubled) explains why.
+Setting up a team of AI bots in Grok Bot more than doubled the pull requests I merge, and the pace has held for about seven weeks. From Oct 21 to Dec 7, 2026 (6.9 weeks), I merged 155 PRs, 22.6 a week against 9.7 in the 12 weeks before (2.3x), and published 32 releases, 4.7 a week against 0.8. Against the 4 weeks just before, when I was already trying AI on my own, the gain is modest (1.2x merged PRs); the win there is that the same output now goes through bots, with one review gate and less of my time. More delivery without an increase in production errors or rollbacks - the process backs it up: bots never merge, every PR goes through my review, and Adversarial Reviewer gives larger, nuanced or uncertain changes one comprehensive review once the work is done. The numbers are in [Results](#results). [How velocity doubled](#how-velocity-doubled) explains why.
 
 The team is one coordinator bot I talk to, a few engineer bots that each own an area, and a handful of cross-cutting helpers: a reviewer, a researcher, and a historian that keeps the notes vault and, on accounts that use it, the accomplishments log.
 
@@ -41,9 +41,7 @@ These figures compare two periods with the bot team against the 12 and 4 weeks b
 | Distinct repos touched per week | 6.8 | 13.5 | 20.0 | 14.5 |
 | Median hours from PR open to merge | 1.8 | 1.7 | 1.2 | 2.5 |
 
-The first 20 days were a spike, driven by a Node 24 upgrade sweep across many repos and a client-library release batch. The latest 4 weeks dipped from there, settling at 2.0x the 12-week baseline for merged PRs and level with the 4 weeks before (1.03x), with fewer reviews and slower merges. The work also shifted to bigger PRs: about 1,073 lines changed per merged PR in the latest 4 weeks, against 748 and 658 in the 4 and 12 weeks before.
-
-**How it was measured.** A read-only research bot pulled my authored PRs, reviews on others' PRs and releases from GitHub, across all the orgs and personal repos I work in, for each window. Times were bucketed in my time zone, and automation accounts are excluded. Work the bots did under my name counts as mine, so there's no me-vs-bots split. The latest window was pulled the morning of Dec 7, so that day is partial.
+The first weeks included a few large batches of work, so the latest 4 weeks dipped from there, settling at 2.0x the 12-week baseline for merged PRs and level with the 4 weeks before (1.03x), with fewer reviews and slower merges. The work also shifted to bigger PRs: about 1,073 lines changed per merged PR in the latest 4 weeks, against 748 and 658 in the 4 and 12 weeks before.
 
 ## How velocity doubled
 
