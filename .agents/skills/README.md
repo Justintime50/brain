@@ -7,13 +7,14 @@ The shared skills, one folder each. What goes in a skill and how skills fit the 
 | [brain-memory-sync](brain-memory-sync/SKILL.md) | ✅ | ✅ |
 | [client-library-release](client-library-release/SKILL.md) | ✅ | ⬜ |
 | [done-notes-filing](done-notes-filing/SKILL.md) | ✅ | ✅ |
-| [jira-ticket-implement](jira-ticket-implement/SKILL.md) | ✅ | ⬜ |
+| [git-pr](git-pr/SKILL.md) | ✅ | ✅ |
+| [handoff](handoff/SKILL.md) | ✅ | ✅ |
 | [multi-library-change](multi-library-change/SKILL.md) | ✅ | ⬜ |
 | [pr-review-loop](pr-review-loop/SKILL.md) | ✅ | ✅ |
 | [support-handoff](support-handoff/SKILL.md) | ✅ | ⬜ |
 | [update-brain-readme](update-brain-readme/SKILL.md) | ✅ | ✅ |
 | [vault-write](vault-write/SKILL.md) | ✅ | ✅ |
 
-**Personal column:** the personal account uses brain-memory-sync, done-notes-filing, pr-review-loop, update-brain-readme and vault-write; it does not use client-library-release, multi-library-change, support-handoff or jira-ticket-implement. The skill copies here are the shared, generic ones both accounts follow.
+**Personal column:** the personal account uses brain-memory-sync, done-notes-filing, git-pr, handoff, pr-review-loop, update-brain-readme and vault-write; it does not use client-library-release, multi-library-change, support-handoff or ticket-implement. The skill copies here are the shared, generic ones both accounts follow.
 
 update-brain-readme is used when adding to, correcting or restructuring BRAIN.md, TEAM.md, ROUTINES.md, these skills or the README. It is this repo's own skill; the shared copy points to its file.

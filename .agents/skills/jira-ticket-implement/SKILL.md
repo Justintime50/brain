@@ -5,6 +5,8 @@ description: 'Load it before any ticket write by any bot or helper (create, tran
 
 # jira-ticket-implement
 
+**Tickets are read-only unless the owner asks.** Any ticket a bot touches is assigned to the owner, placed in the current active sprint (when its board has sprints) and read back to confirm, as below. Feedback Steward's standing ask is in [Always-on](../../../BRAIN.md#always-on). A ticket blocked by unfinished outside work gets a comment linking the blockers, moves to Blocked, leaves the sprint, and its partial changes come out of the PR. Blocked tickets the owner unassigns stay unassigned and out of the sprint, and hygiene checks skip them.
+
 **Every ticket write**, for any ticket a bot touches, including obsolete, inactionable and audit closes and tickets the human created:
 
 1. **Assignee.** Assign the ticket to the human. Look up their account id; don't guess.
