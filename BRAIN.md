@@ -206,7 +206,7 @@ When the owner says "the plan", search the whole vault before saying none exists
 1. **Ask.** The coordinator answers a short ask and hands a bigger one to the owning bot.
 2. **Draft.** A short plan comes back in chat; a bigger one becomes a `draft` note in `inbox/`, written by the owning bot.
 3. **Review.** A large or uncertain plan goes past Adversarial Reviewer first.
-4. **`needs-review`.** The owner refines it through the coordinator or by editing; the bot revises the note in place, replacing what a decision supersedes.
+4. **`needs-review`.** The owner refines it through the coordinator or by editing; the bot revises the note in place, replacing what a decision supersedes. In plans that ask the owner to approve or reject each item, only actionable items (changes or real decisions) get checkboxes; items checked that need no change go in a plain reference list with a one-line reason, never "approve with no change".
 5. **`approved`.** Sign-off only. Nothing is built until the owner's explicit go.
 6. **Read-back.** Before executing an approved plan, give the owner a read-only summary of exactly what will be done and wait for corrections.
 7. **Built and filed.** On the go, the note moves to `in-progress/`; when finished, it's `done` and filed to `projects/<repo>/`.
