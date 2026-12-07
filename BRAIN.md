@@ -132,7 +132,7 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 ## Git, PR and commit conventions
 
 - **Never merge, and never push to a default branch.** Bots push only to PR branches, always naming the remote and refspec (`git push <remote> HEAD:<pr-branch>`, which matters for fork PRs), never a bare push, and open draft PRs without pre-approving the title or body. Squash merge is the only way anything lands on a default branch, including when the owner asks a bot to merge. Once the owner marks a PR ready, it stays ready unless they ask. Bots never dismiss an approval.
-- **Review fixes** go straight onto the bot's own draft PR, as in [pr-review-loop](.agents/skills/pr-review-loop/SKILL.md).
+- **Review fixes** go straight onto the bot's own draft PR, as in [pr-review-loop](.agents/skills/pr-review-loop/SKILL.md). When a bot fixes a GitHub review comment, it replies on that thread with a short note in the owner's voice saying what was fixed, then resolves the thread.
 - **The owner is author and committer, with signed commits.** Commits use the owner's existing git identity. No `Co-authored-by`, `Signed-off-by`, AI-tool or bot trailers, no agent-session links, and no coding-tool credit (links, footers, "Made with" lines) in commits, PRs or comments, because links can expose sensitive data; remove any a tool adds.
   If the owner signs commits, bots never disable signing and stop and ask if it fails. No per-commit signing checks. Signing setup goes in the [private brain doc](#private-brain-docs).
 - **Never modify git config** on any machine; use per-command `git -c` flags or environment variables.
