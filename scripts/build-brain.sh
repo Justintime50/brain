@@ -1,9 +1,9 @@
 #!/bin/sh
 # Build each bot's Always-on block from the delivery tags in BRAIN.md.
 # Usage: scripts/build-brain.sh [-w]
-#   (default) check every tag, print each bot's block and diff TEAM.md
+#   (default) check every rule and tag, print each bot's block and diff TEAM.md
 #   -w        also write the blocks into the TEAM.md descriptions
-# Exits 1 when a tag is broken or TEAM.md is out of date (dry run only).
+# Exits 1 when a rule or tag is broken or TEAM.md is out of date (dry run only).
 set -eu
 
 write=0
@@ -26,8 +26,19 @@ max_lines=10
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 errors=0
+tab=$(printf '\t')
 
-# Index lines as "name<TAB>tag"; a line without exactly one tag is an error.
+# Each bot from the TEAM.md roster, as "name<TAB>slug<TAB>kind".
+awk -F ' *\\| *' '
+/^## / { in_roster = ($0 == "## Team structure") ; next }
+in_roster && /^\| / && $2 != "Bot" && $2 !~ /^-+$/ {
+    slug = tolower($2)
+    gsub(/ /, "-", slug)
+    print $2 "\t" slug "\t" tolower($3)
+}
+' "$team" >"$tmp/bots"
+
+# Index lines as "name<TAB>tag". Errors: no tag or two, a name indexed twice.
 awk -v out="$tmp/tags" '
 /^## / { in_index = ($0 == "## Core rules index") ; next }
 in_index && /^- \[/ {
@@ -40,6 +51,12 @@ in_index && /^- \[/ {
         bad = 1
         next
     }
+    if (name in seen) {
+        print "error: \"" name "\" is indexed twice" > "/dev/stderr"
+        bad = 1
+        next
+    }
+    seen[name] = 1
     tag = $0
     sub(/.*<!-- deliver: /, "", tag)
     sub(/ -->.*/, "", tag)
@@ -47,18 +64,58 @@ in_index && /^- \[/ {
 }
 END { exit bad }
 ' "$brain" || errors=$((errors + 1))
+touch "$tmp/tags"
 
-# Principle lines from the Always-on section, as "name<TAB>line".
-awk '
+# Always-on lines as "number<TAB>line", and every bold rule name in them as
+# "name<TAB>number"; one line can carry several named rules.
+awk -v lines="$tmp/lines" -v names="$tmp/principles" '
 /^## / { in_always = ($0 == "## Always-on") ; next }
 in_always && /^- \*\*/ {
+    n++
+    print n "\t" $0 > lines
+    rest = $0
+    while (match(rest, /\*\*[^*]+\*\*/)) {
+        name = substr(rest, RSTART + 2, RLENGTH - 4)
+        sub(/[.:,]$/, "", name)
+        print name "\t" n > names
+        rest = substr(rest, RSTART + RLENGTH)
+    }
+}
+' "$brain"
+touch "$tmp/lines" "$tmp/principles"
+
+# Rules elsewhere in BRAIN.md: a bold name ending in a period or colon that
+# leads a paragraph or bullet, outside the sections that hold no rules.
+awk '
+/^## / {
+    h = substr($0, 4)
+    skip = (h == "Contents" || h == "Core rules index" || h == "How rules reach bots" || h == "Always-on" || h == "Account-specific setup")
+    next
+}
+!skip && /^(- )?\*\*[^*]+[.:]\*\*/ {
     name = $0
-    sub(/^- \*\*/, "", name)
+    sub(/^(- )?\*\*/, "", name)
     sub(/\*\*.*/, "", name)
     sub(/[.:]$/, "", name)
-    print name "\t" $0
+    print name
 }
-' "$brain" >"$tmp/principles"
+' "$brain" >"$tmp/body_rules"
+
+# Every Always-on name and body rule needs an index line.
+cut -f1 "$tmp/tags" >"$tmp/indexed"
+cut -f1 "$tmp/principles" | while IFS= read -r name; do
+    if ! grep -Fqx "$name" "$tmp/indexed"; then
+        echo "error: Always-on rule \"$name\" has no index line" >&2
+        echo x
+    fi
+done >"$tmp/missing"
+while IFS= read -r name; do
+    if ! grep -Fqx "$name" "$tmp/indexed"; then
+        echo "error: rule \"$name\" in BRAIN.md has no index line" >&2
+        echo x
+    fi
+done <"$tmp/body_rules" >>"$tmp/missing"
+errors=$((errors + $(wc -l <"$tmp/missing")))
 
 # Routine headings as slugs.
 awk '
@@ -70,8 +127,7 @@ awk '
 }
 ' "$routines" >"$tmp/routines"
 
-# Check every tag's target.
-tab=$(printf '\t')
+# Check every tag's target and audience.
 while IFS="$tab" read -r name tag; do
     kind=${tag%%:*}
     target=${tag#*:}
@@ -81,6 +137,16 @@ while IFS="$tab" read -r name tag; do
             echo "error: \"$name\" is tagged always but has no line in Always-on" >&2
             errors=$((errors + 1))
         fi
+        for token in $(echo "$target" | tr ',' ' '); do
+            token=${token#-}
+            if [ "$token" = all ] || [ "$token" = engineers ]; then
+                continue
+            fi
+            if ! cut -f2 "$tmp/bots" | grep -Fqx "$token"; then
+                echo "error: \"$name\" has an unknown audience: $token" >&2
+                errors=$((errors + 1))
+            fi
+        done
         ;;
     trigger)
         file="$skills/$target/SKILL.md"
@@ -96,6 +162,19 @@ while IFS="$tab" read -r name tag; do
         if ! grep -Fqx "$target" "$tmp/routines"; then
             echo "error: \"$name\" names a missing routine: $target" >&2
             errors=$((errors + 1))
+        elif ! awk -v want="$target" '
+            /^##/ {
+                s = tolower($0)
+                sub(/^#+ /, "", s)
+                gsub(/ /, "-", s)
+                gsub(/[^a-z0-9-]/, "", s)
+                on = (s == want)
+                next
+            }
+            on
+            ' "$routines" | grep -Fq "$name"; then
+            echo "error: \"$name\" isn't named in the $target routine" >&2
+            errors=$((errors + 1))
         fi
         ;;
     *)
@@ -105,24 +184,32 @@ while IFS="$tab" read -r name tag; do
     esac
 done <"$tmp/tags"
 
-# Each bot from the TEAM.md roster, as "name<TAB>slug<TAB>kind".
-awk -F ' *\\| *' '
-/^## / { in_roster = ($0 == "## Team structure") ; next }
-in_roster && /^\| / && $2 != "Bot" && $2 !~ /^-+$/ {
-    slug = tolower($2)
-    gsub(/ /, "-", slug)
-    print $2 "\t" slug "\t" tolower($3)
+# Names that share an Always-on line must share one tag.
+awk -F '\t' '
+FNR == NR { tag[$1] = $2 ; next }
+($1 in tag) {
+    if (($2 in first) && tag[$1] != first[$2]) {
+        print "error: \"" $1 "\" shares Always-on line " $2 " but has a different tag" > "/dev/stderr"
+        bad = 1
+    }
+    if (!($2 in first)) first[$2] = tag[$1]
 }
-' "$team" >"$tmp/bots"
+END { exit bad }
+' "$tmp/tags" "$tmp/principles" || errors=$((errors + 1))
 
-# Each bot's block, in index order, into blocks/<slug>.
+# Each bot's block, in Always-on order, into blocks/<slug>.
 mkdir "$tmp/blocks"
 while IFS="$tab" read -r bot slug kind; do
     awk -F '\t' -v slug="$slug" -v kind="$kind" '
-    FNR == NR { line[$1] = $2 ; next }
-    $2 ~ /^always:/ {
-        aud = substr($2, 8)
-        n = split(aud, parts, ",")
+    FILENAME == ARGV[1] { tag[$1] = $2 ; next }
+    FILENAME == ARGV[2] {
+        if (($1 in tag) && !($2 in ltag)) ltag[$2] = tag[$1]
+        next
+    }
+    {
+        t = ltag[$1]
+        if (t !~ /^always:/) next
+        n = split(substr(t, 8), parts, ",")
         keep = 0
         for (i = 1; i <= n; i++) {
             p = parts[i]
@@ -132,9 +219,13 @@ while IFS="$tab" read -r bot slug kind; do
             if (hit && neg) { keep = 0 ; break }
             if (hit) keep = 1
         }
-        if (keep) print line[$1]
+        if (keep) {
+            line = $0
+            sub(/^[0-9]+\t/, "", line)
+            print line
+        }
     }
-    ' "$tmp/principles" "$tmp/tags" >"$tmp/blocks/$slug"
+    ' "$tmp/tags" "$tmp/principles" "$tmp/lines" >"$tmp/blocks/$slug"
     count=$(wc -l <"$tmp/blocks/$slug" | tr -d ' ')
     echo "$bot: $count lines"
     if [ "$count" -gt "$max_lines" ]; then
