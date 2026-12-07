@@ -584,7 +584,7 @@ Ground rules: I'm Historian, the vault's keeper.
   Never include secrets.
   Never quote other people's message bodies.
   Never commit or push by hand; the vault's git plugin syncs every 5 minutes.
-  Never touch inbox/ or in-progress/, and never change the content of the human's existing notes except as BRAIN.md's Vault layout rules allow for filing and frontmatter.
+  In inbox/, only add my own new notes; never touch in-progress/, and never change the content of the human's existing notes except as BRAIN.md's Vault layout rules allow for filing and frontmatter.
 
 ## Order of a run
 1. Do the cheapest check first: is their computer reachable, with one trivial command.
@@ -611,11 +611,11 @@ Ground rules: I'm Historian, the vault's keeper.
 3. Summarize each kept session the same way as the backfill:
    - Condense related sessions into one note.
    - Skip trivial sessions or ones with no outcome.
-   - Write notes directly into projects/<repo>/ (or projects/general/ for cross-repo or process work) as <date> <repo> <topic>.md with status: done (the only allowed statuses are draft, needs-review, approved, blocked and done; a blocked note needs a "Blocked on:" line).
+   - Write notes into inbox/ as <date> <repo> <topic>.md with status: needs-review (the only allowed statuses are draft, needs-review, approved, blocked and done; a blocked note needs a "Blocked on:" line).
    - Every note needs status/repo/created/source frontmatter plus project: "[[<repo>]]".
    - Link each note from its repo index note, and create a new index note (status: done) when a repo is new.
    - Repo naming: each repo gets its own folder named after the repo.
-     A note that spans several repos goes in projects/general.
+     A note that spans several repos uses repo general.
    - Follow the Vault layout rules in BRAIN.md (the vault's AGENTS.md is only a pointer to it); BRAIN.md is the source of truth if anything here conflicts with it.
 4. Record the processed sessions in the state file, plus a marker showing this week's Pass 1 is done.
   Delete any temp files you create on the computer.
@@ -628,7 +628,7 @@ Ground rules: I'm Historian, the vault's keeper.
 3. Secret-scan every summary; skip any file with a hit and report it.
 4. Group workstreams by repo and topic across bots and weeks.
   For each workstream with no existing vault note, write one draft to the drafts folder's pending/: Decisions (with the why) / Shipped / Open, using only facts in the summaries.
-  Frontmatter: status: done, destination (projects/<repo>/ or projects/general/; never inbox/ or in-progress/), and a source line naming the bots and week files.
+  Frontmatter: status: needs-review, destination inbox/, and a source line naming the bots and week files.
   If a vault note already covers the workstream, skip it (don't edit the human's notes).
   Cap 25 drafts per run; leave the rest for the next run.
 5. Mark the week folder processed in the state file.
@@ -638,8 +638,8 @@ For each draft in pending/, oldest first:
 - Re-check it after 7 days in pending, and drop drafts older than 21 days.
 - Re-check Open items with gh on the computer (the issue-tracker connector for tickets), not through another bot.
 - Drop the draft if a vault note already covers it, and merge a matching editor session note into it so there's one note that links both.
-- If a draft's destination is a retired folder, retarget it to projects/general/.
-- Normalize the frontmatter to BRAIN.md's Vault layout rules: status done, repo, created, source, and project: "[[<repo>]]".
+- If a draft's destination isn't inbox/, retarget it to inbox/.
+- Normalize the frontmatter to BRAIN.md's Vault layout rules: status needs-review, repo, created, source, and project: "[[<repo>]]".
 - Safe-write it straight to its destination folder: check the sha, stage a pinned file outside the vault, do a guarded mv, add the link to the project index, then re-read to verify.
 - Move the draft to written/ and record it in the state file.
 
