@@ -27,7 +27,7 @@ Hands each user-feedback item in a batch to support through the helpdesk, then c
    - the context support needs: the page or URL it came from, the time, the user or account ID and any object IDs the report gives;
    - a link to the source ticket.
 5. **Tag** the ticket with the item's key and a handoff tag. Read it back to confirm that every comment is private, the ticket is unassigned and the note text matches the original.
-6. **Close the source.** Close the ticket and its error-tracker issue with the comment "Handed off to support: <helpdesk link>", and assign both to the human. Follow the [ticket-implement](../ticket-implement/SKILL.md) skill for the ticket.
+6. **Close the source.** Close the ticket and its error-tracker issue with the comment "Handed off to support: <helpdesk link>", and assign both to the human. Follow the [jira-ticket-implement](../jira-ticket-implement/SKILL.md) skill for the ticket.
 7. **Clean up.** Remove the item from the feedback note and update the note's counts, using the vault-write skill.
 8. **Clear the intake.** Once every handoff is verified, truncate the file to empty, keeping only the lines that failed.
 9. **Report** the ticket keys, helpdesk links and anything odd, such as the requester showing as the submitter, to the coordinator. Then delete the requester details from your working context.

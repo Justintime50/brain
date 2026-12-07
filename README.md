@@ -141,7 +141,7 @@ Connectors are set up once for the account, and every bot sees the same set.
 | GitHub | PRs, issues, CI, merge-watcher triggers | Bots push PR branches and open drafts. They never merge. |
 | Gmail | Reads, triage, drafts | Drafts only. Trash, never delete. |
 | Slack | Reads, summaries, drafts | Posts only when you ask, in your voice. |
-| Jira / Confluence (Atlassian) | Ticket lookups, the ticket-implement flow | Read-only unless you ask. |
+| Jira / Confluence (Atlassian) | Ticket lookups, the jira-ticket-implement flow | Read-only unless you ask. |
 | Google Drive | Reading docs and files | Read-only. |
 | Google Docs | Reading docs, such as a style guide | Read-only. |
 | X (optional) | Reading posts | Optional. |

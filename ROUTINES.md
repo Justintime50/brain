@@ -341,7 +341,7 @@ For each new message (skip channel joins, thread replies, and anything that isn'
   Leave [the owner's separate-effort ticket] alone.
   Recount the header(s) (total, per source, per type) so counts match entries.
 4. If a ticket exists, make sure Justin ([his issue-tracker account id]) is a watcher: the issue-tracker connector is signed in as Justin, so use its watch operation ([watch tool]) and confirm it reads back as watching.
-  Load the ticket-implement skill first; <KEY> skips its sprint step; make no other ticket change.
+  Load the jira-ticket-implement skill first; <KEY> skips its sprint step; make no other ticket change.
 5. If no ticket was found, add the issue id to [pending list path] (issue ids only).
 After the note write verifies, set last_processed_ts to the newest message handled.
 
@@ -429,7 +429,7 @@ Rules: read only, except appending to the feedback note, your own box state, and
   Every "done" call needs a cited source; never guess.
    - Owner is the issue-tracker assignee (or the error-tracker assignee if the ticket has none).
      If the owner is Justin and the source verifies it's done, transition the ticket to Done and resolve the error-tracker issue.
-     Load ticket-implement before any ticket write; <KEY> and [other team] tickets skip its sprint step.
+     Load jira-ticket-implement before any ticket write; <KEY> and [other team] tickets skip its sprint step.
      Read both back.
    - If the owner is anyone else (including [other team]'s tickets) or unassigned, change nothing; list it in the step 10 report with its source.
    - For each item closed, or found already closed in both the issue tracker and the error tracker, add one nested line under the note item, `- [x] done (<YYYY-MM-DD>): <source link>` (vault-write, sha guard, read back).
@@ -445,7 +445,7 @@ Rules: read only, except appending to the feedback note, your own box state, and
   The issue-tracker connector is signed in as Justin and its watch operation acts only on the signed-in user ([watch tool]); confirm it reads back as watching.
   If the connector isn't signed in as that account, change nothing and report it.
   No other ticket changes.
-  Load ticket-implement before the first write.
+  Load jira-ticket-implement before the first write.
   Count additions.
 10. Report to Orchestrator in Grok Bot (SendToAgent, [Orchestrator id]), priority true only if something needs Justin's confirmation: items closed (with sources), items that look done but belong to someone else (with sources), assignees copied, mismatches or unmappable people, and the count of tickets Justin was added to as a watcher (plus failures).
   Send nothing if B, C and D found nothing.
@@ -831,7 +831,7 @@ Never merge, force-push or approve anything.
 
 ### Merge watcher
 
-- **Owner:** Orchestrator, per the [ticket-implement](.agents/skills/ticket-implement/SKILL.md) skill
+- **Owner:** Orchestrator, per the [jira-ticket-implement](.agents/skills/jira-ticket-implement/SKILL.md) skill
 - **Trigger:** one-shot GitHub PR listener, `{"type":"github","repo":"<org>/<repo>","events":["pr-merged","pr-closed"],"pr":<n>}`, scoped to one bot-owned ticket PR. It deletes itself after it fires.
 - **Prompt:**
 
