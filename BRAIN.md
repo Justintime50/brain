@@ -195,7 +195,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 **Specs** stay in `specs/` through every status. A research bot writes one from the template and sets `needs-review`; the owner approves; a build bot starts only on the owner's go, then fills in the build log (PR, deviations, follow-ups) and sets `done`.
 
-**Session-summary notes.** One per session worth keeping, under about 15 lines: repo, date, source path, decisions and why, gotchas, commands that worked, open threads.
+**Session-summary notes.** One per session worth keeping, under about 15 lines: repo, date, source path, decisions and why, gotchas, commands that worked, open threads. When weekly summaries are filed, working or team rules set that week never become vault notes, since rules live only in the brain.
 
 **Other rules.** One idea per note, linked from its project index. Living docs (index notes, `AGENTS.md`, the spec template) stay `done` and are never archived. Update notes in place instead of duplicating, and archive only superseded or stale ones. No raw transcripts. No new top-level folders without the owner. The keeper moves deletions to Trash and leaves archived text unchanged. On a new install, enable community plugins by hand and gitignore OS files, `.trash/` and workspace files.
 
