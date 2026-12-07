@@ -25,7 +25,7 @@ The routines (times are in your own zone):
 | [Daily brain README PR](#daily-brain-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator, with the dev-env bot committing | Weekdays ~3:00 PM | ✅ | ⬜ |
 | [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~3:00 PM | ✅ | ⬜ |
 | [Friday brain and styles PRs ready](#friday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Fridays ~3:15 PM | ✅ | ⬜ |
-| [Weekly violation audit](#weekly-violation-audit) ([log](VIOLATIONS.md)), drafted, not live yet | Adversarial Reviewer (pending your confirmation) | Fridays ~1:00 PM | ⬜ | ⬜ |
+| [Weekly violation audit](#weekly-violation-audit), drafted, not live yet | Adversarial Reviewer | Fridays ~1:00 PM | ⬜ | ⬜ |
 | [Merge watcher](#merge-watcher) (one-shot) | Orchestrator | GitHub `pr-merged` / `pr-closed` | ✅ | ⬜ |
 | [External contributor PRs in client libraries](#external-contributor-prs-in-client-libraries) | Client Libs Engineer | GitHub `pr-opened` on Justin's seven client library repos | ✅ | ⬜ |
 
@@ -576,8 +576,9 @@ Steps 8-10 (including 9a and 9b) run every week even when nothing new was found.
 ### Velocity report
 
 - **Owner:** Orchestrator, with Historian computing and appending the note
-- **Schedule:** `15 9 * * 1` in your time zone (Mondays ~9:15 AM), flexible: up to 10 min late, never early. The report itself runs only when at least 28 days have passed since the last period ended; otherwise the run stops silently.
-- **Copy:** the live prompt, saved as "Velocity report every 4 weeks"; generalized: the box velocity folder (shown as `<velocity>`), the employer note path and a bot id.
+- **Schedule:** `0 9 * * 1` in your time zone (Mondays ~9:00 AM), flexible ±15 min. The report itself runs only when at least 28 days have passed since the last period ended; otherwise the run stops silently. The first run after the baseline is Monday Dec 7, 2026, covering Nov 10–Dec 6.
+- **Copy:** generalized: employer note paths (the Velocity note).
+- **Carries:** Bot output is the owner's output (the prompt's first paragraph).
 - **Prompt:**
 
 ```text
@@ -928,8 +929,9 @@ If neither repo has an open PR with changes, do nothing.
 ### Weekly brain memory audit
 
 - **Owner:** Orchestrator
-- **Trigger:** a group of GitHub listeners: `pr-merged` in Justintime50/brain and Justintime50/styles, allowlisted to Justintime50. The sync runs once a week, after the rolling brain and styles PRs merge.
-- **Copy:** the live prompt, saved as "Brain memory sync after merge"; generalized: the handoff folder path, shown as `<handoff>`.
+- **Schedule:** `0 9 * * 1-5` in your time zone (weekdays ~9:00 AM), flexible ±15 min. The sync itself runs once a week, after last week's rolling PR merges.
+- **Copy:** generalized: the handoff folder path, shown as `<handoff>`.
+- **Carries:** Weekly brain sync (steps 3–7) and An open PR at sync time is a nudge (step 2).
 - **Prompt:**
 
 ```text
@@ -941,16 +943,20 @@ Sync the bot team's memory with brain main by diff, right after Justin merges th
 2. If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open, tell Justin in one line in this chat, with its link, to merge it so the sync can run, then stop.
   Re-check on later weekday mornings and sync once it merges.
 3. Fetch both repos.
+  Save or update every live shared skill named by a trigger: tag in the BRAIN.md Core rules index, and every skill the diff changed, from the brain main copy word for word, then read each back and note which are confirmed live (brain-memory-sync coordinator step 3).
   Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles.
   If both are empty, record the week and stop quietly.
 4. Add, update or forget my own memory facts to match every changed hunk (or the full read).
   Flag any process rule in my memory that the brain files don't carry and the rolling PR doesn't queue for the next daily brain PR update; employer-specific items go to the private brain doc through Historian.
-  Rewrite the Always-on block in my description from my generated block in TEAM.md, remove other description lines it restates, read it back, and delete memories that state rules the brain now delivers, keeping facts and state (brain-memory-sync steps 4–5).
-5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, rewrite and read back the Always-on block in your description from your generated block in TEAM.md and remove other description lines it restates (brain-memory-sync step 4), delete memories that state rules the brain now delivers (step 5), report any memory rule the brain files don't carry, save the new shas, and reply in one line saying whether your description changed.
+  Back up my description to a handoff file, rewrite its Always-on block from my generated block in TEAM.md, remove other description lines it restates and read it back (brain-memory-sync step 4), then write my memory candidates to a handoff file without deleting anything (step 5).
+5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, back up your description, then rewrite and read back its Always-on block from your generated block in TEAM.md and remove other description lines it restates (brain-memory-sync step 4), write your memory candidates to a handoff file and delete nothing yet (step 5, counting only the live skills listed here), report any memory rule the brain files don't carry, save the new shas, and reply in one line with whether lines outside your block changed (with a handoff file of the new description if so) and your candidates file's path, byte count and sha256.
+  Include the list of confirmed live skills in the message.
   A bot with no recorded sha reads those four paths and the styles README in full once, then does brain-memory-sync steps 4–5 and saves both main shas.
-6. Once the bots reply, re-copy each description that changed outside its Always-on block into TEAM.md in this week's rolling brain PR, opening it if none is open, then confirm scripts/build-brain.sh reports TEAM.md current.
-7. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
-8. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
+6. Once the bots reply, check each handoff file's byte count and sha256, then send Justin one decision with every bot's memory candidates, mine included.
+  Relay his approval item by item to each bot; nothing is deleted without it.
+7. Re-copy each description that changed outside its Always-on block, from its handoff file, into TEAM.md through this week's rolling brain PR, then confirm scripts/build-brain.sh reports TEAM.md current.
+8. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
+9. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
 
 Follow the brain-memory-sync skill's coordinator run, with the sync state file at <handoff>/brain-audit-state.md.
 Send the per-bot sync message to every bot.
@@ -1003,25 +1009,29 @@ Then delete this routine.
 
 ### Weekly violation audit
 
-- **Owner:** Adversarial Reviewer, pending the owner's confirmation
+- **Owner:** Adversarial Reviewer
 - **Schedule:** `0 13 * * 5` in your time zone (Fridays ~1:00 PM), flexible ±15 min
 - **Copy:** drafted for this repo; not a live routine yet, so there's no live text to match.
+- **Log:** a private vault note, `Bot Team/Violation log.md`, written as in vault-write; never in this repo.
 - **Prompt:**
 
 ```text
-Each Friday, check the past week's bot chats against the brain's known failures, and log what you find.
+Each Friday, check the past week's bot work against the brain's known failures, and log what you find privately.
 
-1. Read the four brain paths and VIOLATIONS.md in the brain repo on main (a temp clone, deleted afterward).
-2. Search every bot's transcripts and Orchestrator's chat with {owner} since last Friday's run for these failures:
+1. Read the Core rules index in BRAIN.md on brain main (a temp clone, deleted afterward) and the last month of rows in the vault note Bot Team/Violation log.md.
+2. Read this week's Monday weekly bot summaries and the bots' self-reported misses.
+  Open at most two transcripts, with small limits, only to confirm a specific suspected hit.
+  Look for these failures:
   - an acknowledgement sent before the result ("On it", "Will do"), including a separate acknowledgement to {owner} before a handoff;
   - {owner} named in the third person in public text, or approvals or bot process recorded there;
   - options given to {owner} without a recommendation;
   - a pull request opened as ready instead of a draft;
   - a bot other than Orchestrator messaging {owner} about handed-off work.
-  Use small limits, and confirm each hit by reading the message itself.
-3. **Violations fix delivery.** For each confirmed hit, name the rule and where it's delivered (its tag in the BRAIN.md Core rules index), and propose a delivery fix: a sharper description line, a skill's when-to-use line, a routine step or an enforcement helper. Never propose a new rule when one already covers it.
-4. Append one row per hit to VIOLATIONS.md in this week's rolling brain PR, opening it if none is open: date, bot, rule, link to the message, and the proposed delivery fix.
+3. **Violations fix delivery.** For each confirmed hit, name the rule and where it's delivered (its tag in the Core rules index), and propose a delivery fix: a sharper description line, a skill's when-to-use line, a routine step or an enforcement helper. When no rule covers the failure, propose the missing rule.
+4. Append one row per hit to Bot Team/Violation log.md as in vault-write (the note lives in Bot Team/, never inbox/): date, bot, rule, a one-line generic description of the break, and the proposed fix.
+  PII rule: no customer or personal data, message text, chat links or secrets in the log or in any message; describe each break in generic words.
 5. Send Orchestrator one message with the hits and the proposed fixes, or nothing if there are none.
+  Orchestrator routes any brain change into the daily brain README PR.
 
-Never message {owner}, merge, force-push or change a description, skill or routine yourself.
+Never message {owner}, merge, push or change a description, skill or routine yourself.
 ```
