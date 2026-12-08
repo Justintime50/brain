@@ -944,7 +944,7 @@ Sync the bot team's memory with brain main by diff, right after Justin merges th
 2. If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open, tell Justin in one line in this chat, with its link, to merge it so the sync can run, then stop.
   Re-check on later weekday mornings and sync once it merges.
 3. Fetch both repos.
-  Update every live shared skill named by a trigger: tag in the BRAIN.md Core rules index, and every skill the diff changed, from the brain main copy: use the account's live name for it, back up the current live skill to <handoff>/<skill>-live-<date>.md, apply the account's substitutions, save it, read it back and note which are confirmed live (brain-memory-sync coordinator step 3).
+  Update every live shared skill named by a trigger: tag in the BRAIN.md Core rules index, and every skill the diff changed, from the brain main copy: use the account's live name for it, back up the current live skill to <handoff>/<skill>-live-<date>.md, apply the account's substitutions, rewrite every repo-relative ../ link to the linked skill's live name or the file and section on brain main, save it, read it back, confirm no ../ link is left and note which are confirmed live (brain-memory-sync coordinator step 3).
   Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles.
   If both are empty, record the week and stop quietly.
 4. Add, update or forget my own memory facts to match every changed hunk (or the full read).

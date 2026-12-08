@@ -39,8 +39,8 @@ The coordinator's message gives both ranges (`<old>..<new>`) and the skills now 
 3. **Live skills first.** For every skill named by a `trigger:` tag in the Core rules index, and every skill the diff changed, skipping skills the account's Work or Personal column marks as unused, update the live shared skill from the brain main copy (a temp clone, as in step 1):
    - **Map the name.** Use the account's live name for the skill when it differs from the repo name (the private brain doc lists any renames), and never create a second skill under the repo name.
    - **Back it up.** Save the current live skill, frontmatter and body word for word, to `<handoff>/<skill>-live-<date>.md` before changing it.
-   - **Substitute.** Apply the account's substitutions to the repo copy, as README step 9 does: its own repos, tracker, names and the live names of skills it links, keeping account-specific lines the live skill carries. Then save it.
-   - **Read it back** and confirm it matches the substituted text.
+   - **Substitute.** Apply the account's substitutions to the repo copy, as README step 9 does: its own repos, tracker, names and the live names of skills it links, keeping account-specific lines the live skill carries. Rewrite every repo-relative `../` link to the linked skill's live name, or to the file and section on brain main (for example `BRAIN.md#always-on` in the brain repo). Then save it.
+   - **Read it back,** confirm it matches the substituted text, and confirm no `../` link is left.
 
    Note which skills are confirmed live; only those count as delivered in step 5.
 4. Run steps 1–6 for your own memory and description. If both diffs are empty, record the week and stop quietly.
