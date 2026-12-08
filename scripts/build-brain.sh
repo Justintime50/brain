@@ -22,7 +22,7 @@ brain="$root/BRAIN.md"
 team="$root/TEAM.md"
 routines="$root/ROUTINES.md"
 skills="$root/.agents/skills"
-max_lines=10
+max_lines=15
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 errors=0
@@ -67,7 +67,7 @@ END { exit bad }
 touch "$tmp/tags"
 
 # Always-on lines as "number<TAB>line", and every bold rule name in them as
-# "name<TAB>number"; one line can carry several named rules.
+# "name<TAB>number"; a line with more than one name is an error below.
 awk -v lines="$tmp/lines" -v names="$tmp/principles" '
 /^## / { in_always = ($0 == "## Always-on") ; next }
 in_always && /^- \*\*/ {
@@ -184,18 +184,12 @@ while IFS="$tab" read -r name tag; do
     esac
 done <"$tmp/tags"
 
-# Names that share an Always-on line must share one tag.
-awk -F '\t' '
-FNR == NR { tag[$1] = $2 ; next }
-($1 in tag) {
-    if (($2 in first) && tag[$1] != first[$2]) {
-        print "error: \"" $1 "\" shares Always-on line " $2 " but has a different tag" > "/dev/stderr"
-        bad = 1
-    }
-    if (!($2 in first)) first[$2] = tag[$1]
-}
-END { exit bad }
-' "$tmp/tags" "$tmp/principles" || errors=$((errors + 1))
+# One principle per Always-on line.
+cut -f2 "$tmp/principles" | sort | uniq -d >"$tmp/merged"
+while IFS= read -r number; do
+    echo "error: Always-on line $number holds more than one rule" >&2
+    errors=$((errors + 1))
+done <"$tmp/merged"
 
 # Each bot's block, in Always-on order, into blocks/<slug>.
 mkdir "$tmp/blocks"
