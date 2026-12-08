@@ -322,8 +322,9 @@ New messages were posted in Slack [your feedback channel] ([channel id], [your S
   Messages posted outside weekday 8 AM-5 PM [your time zone] are held and arrive together on the next wake.
   To be sure nothing is missed, read the channel yourself (Slack connector, read-only) for every message newer than last_processed_ts in [intake state path], including the ones in the wake, and add each new feedback post to Justin's feedback note right away.
 
-The note: `General [your company] Feedback Workspace.md`, currently in `AI Workspace/inbox/` of the Obsidian vault at [vault path] on [the vault machine].
-  If it moved, find it by name under `AI Workspace/`.
+The note: `Feedback/General [your company] Feedback Workspace.md` in the Obsidian vault at [vault path] on [the vault machine].
+  Justin moved all feedback notes into the root `Feedback/` folder on 2026-12-08 (index `Feedback/Feedback.md`, kept by Historian).
+  If it moved or was renamed again, find it by name under the vault (it's the note with the "## Follow up" section and the <KEY> items).
   Load the vault-write skill and use its change-guard (sha guard, read back, verify) for every write.
 
 PII rule (Justin): names, emails, handles and other customer identities are used only for the immediate need and never retained in memory, the vault, tasks, files or reports.
@@ -345,7 +346,16 @@ For each new message (skip channel joins, thread replies, and anything that isn'
 4. If a ticket exists, make sure Justin ([his issue-tracker account id]) is a watcher: the issue-tracker connector is signed in as Justin, so use its watch operation ([watch tool]) and confirm it reads back as watching.
   Load the jira-ticket-implement skill first; <KEY> skips its sprint step; make no other ticket change.
 5. If no ticket was found, add the issue id to [pending list path] (issue ids only).
-After the note write verifies, set last_processed_ts to the newest message handled.
+6. Patterns note (Justin, 2026-12-08): the rolling, historical patterns note `Feedback/[your company] Feedback Patterns.md` (find it by name if it moved) lists only recurring themes, each with a status, a dated history and a few <KEY> keys.
+  After the feedback note write verifies, check each new item against it.
+  If the item fits an existing pattern, add a dated history line (e.g. "grown: +1 report, <KEY>-N") and update its count and keys (keep keys to about 5, plus the total).
+  If a fixed pattern gets a new matching report, add a "reopened" history line and set it Outstanding.
+  Start a new pattern only when at least 3 separate reports share a theme (check the feedback note's open items too); one-offs never go in.
+  Never delete or rewrite history lines.
+  Keep the CEO summary at the top accurate if a pattern's weight or status changes.
+  Use the vault-write change-guard.
+  No identities or quotes.
+After the note write(s) verify, set last_processed_ts to the newest message handled.
 
 If the vault machine is offline, write nothing and leave last_processed_ts unchanged, so the next run catches up.
   Never post, reply, react or contact anyone, and never fix, assign or close anything.
@@ -365,23 +375,24 @@ Where results go: send nothing in this Grok Bot chat for normal adds.
 Weekly scan for new public online feedback about [your company] (problems, friction, bugs, doc gaps, suggestions about the API, docs, SDKs/client libraries, dashboard or product, including onboarding, production access, support, billing, outages, [your product areas] and sandbox), plus a support-patterns summary and doneness, assignee and watcher audits of the user-feedback queues.
   Justin works in developer relations.
   This run only gathers the "what" and surfaces it: Justin approves or rejects each item and decides what, if anything, gets done.
-  The plan is the vault note `AI Workspace/in-progress/<date> general user feedback plan.md`; read its sources table and decisions each run and follow them if they changed (find it by name if it moved).
+  The plan is the vault note `Feedback/<date> general user feedback plan.md`; read its sources table and decisions each run and follow them if they changed (find it by name if it moved).
+  Justin moved all feedback notes into the root `Feedback/` folder on 2026-12-08 (index `Feedback/Feedback.md`, kept by Historian; new feedback notes go in `Feedback/` and skip the inbox/in-progress flow).
   Slack [your feedback channel] and new feedback tickets and error-tracker feedback are NOT gathered here: the separate "User-feedback intake" routine adds those to the note as they arrive.
   This routine stays weekly (Justin dropped the plan to make it daily, 2026-12-03).
   Be conservative: never drop scope Justin didn't explicitly remove.
 
-Each run does five things: (A) gather new online chatter from X, Trustpilot, Reddit, G2, GitHub and Stack Overflow and append it to the feedback note (steps 1-7), (A2) summarize [your support channel] and [your help desk] patterns (step 4), (B) audit doneness of the user-feedback queues (step 8), (C) audit that issue-tracker and error-tracker assignees match (step 9), and (D) keep Justin a watcher on every feedback ticket (step 9a).
+Each run does six things: (A) gather new online chatter from X, Trustpilot, Reddit, G2, GitHub and Stack Overflow and append it to the feedback note (steps 1-7), (A2) summarize [your support channel] and [your help desk] patterns (step 4), (B) audit doneness of the user-feedback queues (step 8), (C) audit that issue-tracker and error-tracker assignees match (step 9), (D) keep Justin a watcher on every feedback ticket (step 9a), and (E) keep the patterns note current (step 9b).
   The queues are the feedback project <KEY> in [your issue tracker] (issue-tracker connector), the user-feedback issues in [your error tracker] (error-tracker connector), and [another team]'s tickets listed in the note's "## Follow up" section.
   Leave [the owner's separate-effort ticket] and its error-tracker issue out of B and C entirely.
 
-The feedback note: `General [your company] Feedback Workspace.md`, currently in `AI Workspace/inbox/` of the vault at [vault path].
+The feedback note: `Feedback/General [your company] Feedback Workspace.md` in the vault at [vault path].
   Never write a new weekly note.
-  If it moved, find it by name under `AI Workspace/`.
+  If it moved or was renamed again, find it by name (it's the note with the "## Follow up" section and the <KEY> items).
   Always load the vault-write skill and use its change-guard (sha guard, read back, verify) for every note write, and keep header counts matching the entries.
 
 PII rule (Justin): names, emails, handles and other customer identities are used only for the immediate need and never retained in memory, the vault, tasks, files (including the tracker and state file) or reports.
 
-Rules: read only, except appending to the feedback note, your own box state, and the issue-tracker and error-tracker writes that steps 8, 9 and 9a allow.
+Rules: read only, except appending to the feedback note, updating the patterns note (step 9b), your own box state, and the issue-tracker and error-tracker writes that steps 8, 9 and 9a allow.
   Never post, reply, react, comment, or contact anyone; the only message besides the chat line is the step 10 report to Orchestrator.
   Never fix anything, hand items to engineer bots, or draft replies.
   Never invent items; every item must come from something you actually read.
@@ -424,7 +435,7 @@ Rules: read only, except appending to the feedback note, your own box state, and
    - For the support channel and help-desk patterns, add a dated `### Week of <YYYY-MM-DD of this Monday>` subsection, no checkboxes, under the note's Support landscape section (create it at the end if missing).
    - Never edit, reorder or remove existing lines, Justin's checkmarks, or the [other team] section.
      No identities or quotes anywhere: no handles, names, emails, help-desk ticket numbers or support-channel links (issue-tracker keys are fine).
-   Don't edit index pages.
+   Don't edit index pages (Feedback/Feedback.md and others go through Historian).
 7. Update the state file only after the append is verified.
 8. Doneness audit (B).
   For every open <KEY> ticket, every unresolved user-feedback issue in [your error tracker], and every ticket in the note's [other team] section, check whether the work looks done: a merged PR or commit, a deploy, the other side already closed, or a linked ticket marked Done.
@@ -443,19 +454,34 @@ Rules: read only, except appending to the feedback note, your own box state, and
   No error-tracker line or unresolvable issue id: report.
   Read back every change.
 9a. Watcher audit (D).
-  For every <KEY> ticket (any status, [the owner's separate-effort ticket] included) where Justin ([his issue-tracker account id]) isn't watching, add him.
+  For every <KEY> ticket (`project = <KEY>`, any status, [the owner's separate-effort ticket] included) where Justin ([his issue-tracker account id]) isn't watching (`watcher = currentUser()` searches help), add him.
   The issue-tracker connector is signed in as Justin and its watch operation acts only on the signed-in user ([watch tool]); confirm it reads back as watching.
   If the connector isn't signed in as that account, change nothing and report it.
   No other ticket changes.
   Load jira-ticket-implement before the first write.
   Count additions.
-10. Report to Orchestrator in Grok Bot (SendToAgent, [Orchestrator id]), priority true only if something needs Justin's confirmation: items closed (with sources), items that look done but belong to someone else (with sources), assignees copied, mismatches or unmappable people, and the count of tickets Justin was added to as a watcher (plus failures).
-  Send nothing if B, C and D found nothing.
+9b. Patterns note (E) (Justin, 2026-12-08).
+  The rolling, historical patterns note `Feedback/[your company] Feedback Patterns.md` (find it by name if it moved) holds only recurring themes, closed or open, each with a plain theme, status (Outstanding, or Fixed with date and how), dated history lines and a few <KEY> keys, ordered by weight and recency under a short CEO summary.
+  Every week, regardless of source:
+   - Check each new item from steps 3-4 (X, Trustpilot, Reddit, G2, GitHub, Stack Overflow and the support-channel and help-desk topic counts) and every <KEY> item added to the feedback note since the last run against it.
+     If one fits an existing pattern, add a dated "grown" history line and update its count.
+     Start a new pattern only when at least 3 separate reports share a theme.
+     One-offs never go in.
+   - For every <KEY> ticket closed since the last run (handed off to support, answered, closed in step 8 or by anyone else; check comments and resolution dates), add a dated history line to its pattern ("handed off", "answered", "closed").
+     Mark a pattern Fixed, with the date and how, only with cited evidence that the underlying cause is fixed (merged PR, shipped docs change, release or explicit fix comment).
+     A handoff or answer alone keeps it Outstanding.
+     A new report on a Fixed pattern adds a "reopened" line and sets it Outstanding.
+   - Never delete or rewrite history lines.
+     Refresh the CEO summary and the "as of" date.
+     Use the vault-write change-guard.
+     No identities or quotes.
+10. Report to Orchestrator in Grok Bot (SendToAgent, [Orchestrator id]), priority true only if something needs Justin's confirmation: items closed (with sources), items that look done but belong to someone else (with sources), assignees copied, mismatches or unmappable people, the count of tickets Justin was added to as a watcher (plus failures), and any pattern that became Fixed, reopened or newly started.
+  Send nothing if B, C, D and E found nothing.
   Never ask Justin in this chat.
   No customer identities in the report.
 11. Delete any temp files or staged copies.
 
-Steps 8-10 (including 9a) run every week even when nothing new was found.
+Steps 8-10 (including 9a and 9b) run every week even when nothing new was found.
   Where results go: when items were appended, send one line to Justin in this Grok Bot chat with the note's vault path and the count appended; the only other message is the step 10 report to Orchestrator in Grok Bot; otherwise send nothing at all.
 ```
 
