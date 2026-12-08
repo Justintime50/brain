@@ -18,7 +18,7 @@ description: Use when adding, splitting or retiring a bot, or adding to, correct
 - Keep each part doing its job: the story stays narrative, the how-to stays generic, and the team reference matches the team as it runs today.
 - Refresh [Results](../../../README.md#results) only with newly measured figures, and name their sources and windows.
 - Write the current state with brief historical context, in official, certain wording. No Q&A or open-questions sections, and no back-and-forth narration.
-- Keep [Always-on](../../../BRAIN.md#always-on) to principles a bot needs on every turn, each one line with one short example, about 10 per bot. After any rule change, run `scripts/build-brain.sh`, fix every error it reports, then run it with `-w` to write the TEAM.md blocks; never hand-edit an `Always-on:` block.
+- Keep [Always-on](../../../BRAIN.md#always-on) to principles a bot needs on every turn, each on its own line with one short example and never merged with another, about 15 lines per bot. After any rule change, run `scripts/build-brain.sh`, fix every error it reports, then run it with `-w` to write the TEAM.md blocks; never hand-edit an `Always-on:` block.
 - Team changes follow [When to add a bot or split a lane](../../../BRAIN.md#team) and [Retiring a bot](../../../BRAIN.md#team); routine changes follow [Routine cadence](../../../BRAIN.md#routines-worth-copying).
 - Keep word-for-word copies, such as routine prompts and bot descriptions, identical to the live text. Mark any part generalized for the public repo as noted. Bot description copies in TEAM.md are wrapped one sentence per line, as its profile note says.
 - Keep code style out of this repo. It belongs in the styles repo (see [git-pr](../git-pr/SKILL.md)).

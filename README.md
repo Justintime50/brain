@@ -129,7 +129,7 @@ Each bot has a name, a picture, an optional label (leave it empty) and a descrip
 
 1. **What it owns.** Name the repos, systems or folders.
 2. **How work reaches it, and where results go.** Usually "from Orchestrator, back to Orchestrator".
-3. **Guardrails.** Its generated `Always-on:` block, word for word: the [principles](BRAIN.md#always-on) it needs on every turn, about 10 lines.
+3. **Guardrails.** Its generated `Always-on:` block, word for word: the [principles](BRAIN.md#always-on) it needs on every turn, about 15 lines.
 4. **Lane boundaries.** Who owns the neighboring areas, so it can flag crossover instead of doing it.
 
 A shape that works for engineer avatars is the same icon in a different color per engineer, with a distinct icon for each cross-cutting bot. That makes the bot list easy to scan.
