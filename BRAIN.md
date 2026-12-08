@@ -203,8 +203,6 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 ## How a plan moves
 
-When the owner says "the plan", search the whole vault before saying none exists.
-
 1. **Ask.** The coordinator answers a short ask and hands a bigger one to the owning bot.
 2. **Draft.** A short plan comes back in chat; a bigger one becomes a `draft` note in `inbox/`, written by the owning bot.
 3. **Review.** A large or uncertain plan goes past Adversarial Reviewer first.
