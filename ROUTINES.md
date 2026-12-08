@@ -637,7 +637,7 @@ Result: send Orchestrator in Grok Bot a short non-priority message with the week
 
 - **Owner:** Orchestrator
 - **Schedule:** `30 10 * * 1` in your time zone (Mondays ~10:30 AM), flexible: never early, up to 15 min late
-- **Copy:** drafted from the routine's described behavior; generalized: the week-summary folder path.
+- **Copy:** drafted from the routine's described behavior; generalized: the week-summary folder path. The Misses section is new here and not in the live prompt yet.
 - **Prompt:**
 
 ```text
@@ -646,6 +646,7 @@ Every Monday, have the engineer and cross-cutting bots write their own weekly su
 1. Determine the ISO week just ended (previous Mon–Sun) as <YYYY-Www>.
 2. Ask Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Feedback Steward, and yourself (Orchestrator) — not Historian — to each write a markdown file in the shared-box week-summary folder at weekly-summaries/<YYYY-Www>/<bot-kebab>.md.
    Sections per workstream: a repo: line, Decisions with why, Shipped links, and Open.
+   Then one Misses section for the whole file: the bot's self-reported misses, one line per Core rules index rule it broke this week, giving the rule's name and a generic description of what happened, with no message text, or "None".
      No chatter, secrets, quotes, agent or session links, or confidential material.
      No sections about working or team rules; those live only in the brain.
      Write "Nothing this week" if empty.
@@ -943,7 +944,7 @@ Sync the bot team's memory with brain main by diff, right after Justin merges th
 2. If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open, tell Justin in one line in this chat, with its link, to merge it so the sync can run, then stop.
   Re-check on later weekday mornings and sync once it merges.
 3. Fetch both repos.
-  Save or update every live shared skill named by a trigger: tag in the BRAIN.md Core rules index, and every skill the diff changed, from the brain main copy word for word, then read each back and note which are confirmed live (brain-memory-sync coordinator step 3).
+  Update every live shared skill named by a trigger: tag in the BRAIN.md Core rules index, and every skill the diff changed, from the brain main copy: use the account's live name for it, back up the current live skill to <handoff>/<skill>-live-<date>.md, apply the account's substitutions, save it, read it back and note which are confirmed live (brain-memory-sync coordinator step 3).
   Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles.
   If both are empty, record the week and stop quietly.
 4. Add, update or forget my own memory facts to match every changed hunk (or the full read).
@@ -1019,8 +1020,8 @@ Then delete this routine.
 Each Friday, check the past week's bot work against the brain's known failures, and log what you find privately.
 
 1. Read the Core rules index in BRAIN.md on brain main (a temp clone, deleted afterward) and the last month of rows in the vault note Bot Team/Violation log.md.
-2. Read this week's Monday weekly bot summaries and the bots' self-reported misses.
-  Open at most two transcripts, with small limits, only to confirm a specific suspected hit.
+2. Read the Misses sections of this week's Monday weekly bot summaries: each bot's self-reported misses, as defined in the Monday weekly bot summaries request.
+  Open at most two transcripts, with small limits, only to confirm a reported miss.
   Look for these failures:
   - an acknowledgement sent before the result ("On it", "Will do"), including a separate acknowledgement to {owner} before a handoff;
   - {owner} named in the third person in public text, or approvals or bot process recorded there;
@@ -1028,7 +1029,7 @@ Each Friday, check the past week's bot work against the brain's known failures, 
   - a pull request opened as ready instead of a draft;
   - a bot other than Orchestrator messaging {owner} about handed-off work.
 3. **Violations fix delivery.** For each confirmed hit, name the rule and where it's delivered (its tag in the Core rules index), and propose a delivery fix: a sharper description line, a skill's when-to-use line, a routine step or an enforcement helper. When no rule covers the failure, propose the missing rule.
-4. Append one row per hit to Bot Team/Violation log.md as in vault-write (the note lives in Bot Team/, never inbox/): date, bot, rule, a one-line generic description of the break, and the proposed fix.
+4. Append one row per hit to Bot Team/Violation log.md as in vault-write (the note lives in Bot Team/): date, bot, rule, a one-line generic description of the break, and the proposed fix.
   PII rule: no customer or personal data, message text, chat links or secrets in the log or in any message; describe each break in generic words.
 5. Send Orchestrator one message with the hits and the proposed fixes, or nothing if there are none.
   Orchestrator routes any brain change into the daily brain README PR.

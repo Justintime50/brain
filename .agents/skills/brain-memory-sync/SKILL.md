@@ -36,7 +36,13 @@ The coordinator's message gives both ranges (`<old>..<new>`) and the skills now 
 
 1. Read the sync state file: the ISO week of the last sync and the brain and styles main shas it synced to. If this week's sync is done, stop quietly.
 2. If last week's rolling brain or styles PR (the one marked ready) is still open, tell the owner in one line, with its link, to merge it so the sync can run, then stop. Re-check on later runs and sync once it merges.
-3. **Live skills first.** For every skill named by a `trigger:` tag in the Core rules index, and every skill the diff changed, save or update the live shared skill from the brain main copy (a temp clone, as in step 1) (frontmatter and body word for word, skipping skills the account's Work or Personal column marks as unused), then read each one back. Note which are confirmed live; only those count as delivered in step 5.
+3. **Live skills first.** For every skill named by a `trigger:` tag in the Core rules index, and every skill the diff changed, skipping skills the account's Work or Personal column marks as unused, update the live shared skill from the brain main copy (a temp clone, as in step 1):
+   - **Map the name.** Use the account's live name for the skill when it differs from the repo name (the private brain doc lists any renames), and never create a second skill under the repo name.
+   - **Back it up.** Save the current live skill, frontmatter and body word for word, to `<handoff>/<skill>-live-<date>.md` before changing it.
+   - **Substitute.** Apply the account's substitutions to the repo copy, as README step 9 does: its own repos, tracker, names and the live names of skills it links, keeping account-specific lines the live skill carries. Then save it.
+   - **Read it back** and confirm it matches the substituted text.
+
+   Note which skills are confirmed live; only those count as delivered in step 5.
 4. Run steps 1–6 for your own memory and description. If both diffs are empty, record the week and stop quietly.
 5. Send every bot one sync message with both ranges and the list of confirmed live skills, asking each to run this skill's steps from its own last-synced shas and reply as in [Each bot, on the sync message](#each-bot-on-the-sync-message).
 6. Once the bots reply, check each handoff file's byte count and sha256, then send the owner one decision with every bot's memory candidates (including your own). Relay the owner's approval, item by item, to each bot; nothing is deleted without it.
