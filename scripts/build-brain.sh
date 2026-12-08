@@ -3,7 +3,8 @@
 # Usage: scripts/build-brain.sh [-w]
 #   (default) check every rule and tag, print each bot's block and diff TEAM.md
 #   -w        also write the blocks into the TEAM.md descriptions
-# Exits 1 when a rule or tag is broken or TEAM.md is out of date (dry run only).
+# Exits 1 when a rule or tag is broken, a block is over the cap, or TEAM.md
+# is out of date (dry run only).
 set -eu
 
 write=0
@@ -223,7 +224,8 @@ while IFS="$tab" read -r bot slug kind; do
     count=$(wc -l <"$tmp/blocks/$slug" | tr -d ' ')
     echo "$bot: $count lines"
     if [ "$count" -gt "$max_lines" ]; then
-        echo "warning: $bot has $count always-on lines (cap $max_lines)" >&2
+        echo "error: $bot has $count always-on lines (cap $max_lines)" >&2
+        errors=$((errors + 1))
     fi
 done <"$tmp/bots"
 
@@ -281,7 +283,7 @@ if ! diff -u "$team" "$tmp/TEAM.md" >"$tmp/diff"; then
     stale=1
 fi
 if [ "$errors" -gt 0 ]; then
-    echo "$errors tag error(s); TEAM.md not written" >&2
+    echo "$errors error(s); TEAM.md not written" >&2
     exit 1
 fi
 if [ "$stale" -eq 0 ]; then
