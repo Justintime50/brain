@@ -8,24 +8,26 @@ The routines (times are in your own zone):
 
 | Routine | Owner | Trigger or schedule | Work | Personal |
 | --- | --- | --- | --- | --- |
-| [Morning nudge](#morning-nudge) | Orchestrator | Weekdays ~8:30 AM (work); weekdays ~6:00 PM and weekends ~9:00 AM (personal) | ✅ | ✅ |
-| [Weekly brain memory audit](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Orchestrator | Weekdays ~9:00 AM (work); daily ~6:00 PM, runs once a week (personal) | ✅ | ✅ |
-| [Done-notes filing](#done-notes-filing) ([done-notes-filing](.agents/skills/done-notes-filing/SKILL.md)) | Orchestrator, with Historian filing (work); Historian (personal) | Weekdays ~2:30 PM (work); Saturdays ~2:00 PM (personal) | ✅ | ✅ |
-| [End-of-day recap](#end-of-day-recap) | Orchestrator | Weekdays ~3:15 PM | ✅ | ⬜ |
-| [Daily accomplishments update](#daily-accomplishments-update) | Historian | Weekdays ~3:00 PM, before the recap | ✅ | ⬜ |
-| [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~3:00 PM, after the accomplishments update (work); every day ~8:30 PM (personal) | ✅ | ✅ |
+| [Morning nudge](#morning-nudge) | Orchestrator | Weekdays ~8:50 AM, as the morning recap of the previous workday in up to three short messages (work); weekdays ~6:00 PM and weekends ~9:00 AM (personal) | ✅ | ✅ |
+| [Weekly brain memory audit](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Orchestrator | On the merge of the rolling brain and styles PRs (work); daily ~6:00 PM, runs once a week (personal) | ✅ | ✅ |
+| [Done-notes filing](#done-notes-filing) ([done-notes-filing](.agents/skills/done-notes-filing/SKILL.md)) | Orchestrator, with Historian filing (work); Historian (personal) | Weekdays ~8:35 AM (work); Saturdays ~2:00 PM (personal) | ✅ | ✅ |
+| [End-of-day recap](#end-of-day-recap) | Orchestrator | Paused; the ~8:50 AM morning recap covers the previous workday | ✅ | ⬜ |
+| [Daily accomplishments update](#daily-accomplishments-update) | Historian | Weekdays ~8:30 AM, covering the previous workday, before the recap | ✅ | ⬜ |
+| [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~8:30 AM, covering the previous workday (work); every day ~8:30 PM (personal) | ✅ | ✅ |
 | [Weekly brain sync, each bot](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Every bot | On the coordinator's sync message | ✅ | ✅ |
 | [User-feedback intake](#user-feedback-intake) | Feedback Steward | Slack message in the feedback channel; weekdays 8 AM–5 PM, held otherwise | ✅ | ⬜ |
 | [Weekly user feedback scan](#weekly-user-feedback-scan) | Feedback Steward | Mondays ~8:00 AM | ✅ | ⬜ |
-| [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:00 AM; runs only when 28 days have passed) | ✅ | ⬜ |
-| [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Sundays ~8:00 PM (an exception to weekday hours; see the routine) | ✅ | ⬜ |
+| [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:15 AM; runs only when 28 days have passed) | ✅ | ⬜ |
+| [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Mondays ~8:30 AM, covering the prior week | ✅ | ⬜ |
 | [Weekly session summaries](#weekly-session-summaries) | Historian | Mondays ~10:00 AM, with a Tue–Fri noon fallback | ✅ | ⬜ |
 | [Monday weekly bot summaries request](#monday-weekly-bot-summaries-request) | Orchestrator | Mondays ~10:30 AM (work); Sundays ~6:00 PM (personal) | ✅ | ✅ |
 | [Monday weekly bot summaries handoff](#monday-weekly-bot-summaries-handoff) | Orchestrator | Mondays ~12:00 PM (work); Sundays ~9:00 PM (personal) | ✅ | ✅ |
-| [Daily brain README PR](#daily-brain-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator, with the dev-env bot committing | Weekdays ~3:00 PM | ✅ | ⬜ |
-| [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~3:00 PM | ✅ | ⬜ |
-| [Friday brain and styles PRs ready](#friday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Fridays ~3:15 PM | ✅ | ⬜ |
+| [Daily brain README PR](#daily-brain-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator, with the dev-env bot committing | Weekdays ~8:40 AM | ✅ | ⬜ |
+| [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~8:45 AM | ✅ | ⬜ |
+| [Friday brain and styles PRs ready](#friday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Mondays ~8:48 AM, with a reminder at the top of the morning recap to review and merge | ✅ | ⬜ |
 | [Merge watcher](#merge-watcher) (one-shot) | Orchestrator | GitHub `pr-merged` / `pr-closed` | ✅ | ⬜ |
+
+**Work schedules:** the work times above follow the morning cadence in [Routine cadence](BRAIN.md#routines-worth-copying). The prompt copies below for routines that moved to the morning are re-synced from the live text in a later daily brain run, so their prompts and schedule lines can still show the earlier times.
 
 **Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Done-notes filing, Daily vault audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff. Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (end-of-day recap, accomplishments, feedback, velocity, usage snapshot, session summaries, or the daily and Friday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
 
