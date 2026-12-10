@@ -966,20 +966,20 @@ Then delete this routine.
 ### External contributor PRs in client libraries
 
 - **Owner:** Client Libs Engineer
-- **Trigger:** GitHub `pr-opened` on the owner's seven client library repos (python, ruby, php, java, csharp, go and node). It delivers to no chat and only wakes the owning bot.
-- **Copy:** generalized: the owner's and the coordinator's names, the employer's name and GitHub org, the owner's own GitHub login and the rule's date.
+- **Trigger:** GitHub `pr-opened` on Justin's seven client library repos (python, ruby, php, java, csharp, go and node). It delivers to no chat and only wakes the owning bot.
+- **Copy:** generalized: the employer's name and GitHub org, Justin's own GitHub login and the rule's date.
 - **Prompt:**
 
 ```text
-A pull request was just opened in one of the owner's seven client library repos.
-  The owner's standing rule: every PR from an external contributor gets a review that checks security first and then correctness, plus a check of all the other libraries for the same fix, and CI on the fork is approved only after the review shows nothing malicious.
+A pull request was just opened in one of Justin's seven client library repos.
+  Justin's standing rule: every PR from an external contributor gets a review that checks security first and then correctness, plus a check of all the other libraries for the same fix, and CI on the fork is approved only after the review shows nothing malicious.
 
 From the event, find the repo, PR number, URL, title and author login.
-  Decide whether the author is external: skip it (end quietly, no wake) if the author is the owner's own account, any bot account (dependabot, renovate, github-actions or any login ending in [bot]), or a member of the employer's GitHub org (check membership read-only with the GitHub tools if needed).
+  Decide whether the author is external: skip it (end quietly, no wake) if the author is Justin's own account, any bot account (dependabot, renovate, github-actions or any login ending in [bot]), or a member of the employer's GitHub org (check membership read-only with the GitHub tools if needed).
   Do not run, approve or post anything yourself, and never execute any code from the PR.
 
-If the author is external, call WakeParent with: "External contributor PR to review under the owner's standing rule: <repo>#<number> <title> by <author>, <URL>.
-  Review it (security first), check the other six libraries for the same fix, approve fork CI only after the review is clean, report findings and any draft comment to the coordinator, and post nothing on GitHub without the owner's OK."
+If the author is external, call WakeParent with: "External contributor PR to review under Justin's standing rule: <repo>#<number> <title> by <author>, <URL>.
+  Review it (security first), check the other six libraries for the same fix, approve fork CI only after the review is clean, report findings and any draft comment to Orchestrator, and post nothing on GitHub without Justin's OK."
 
 This routine reports to no chat: its only output is that WakeParent call, and when the PR is not external it ends with nothing sent.
 ```
