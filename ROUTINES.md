@@ -8,10 +8,11 @@ The routines (times are in your own zone):
 
 | Routine | Owner | Trigger or schedule | Work | Personal |
 | --- | --- | --- | --- | --- |
-| [Morning nudge](#morning-nudge) | Orchestrator | Weekdays ~8:50 AM, as the morning recap of the previous workday in up to three short messages (work); weekdays ~6:00 PM and weekends ~9:00 AM (personal) | ✅ | ✅ |
+| [Morning nudge](#morning-nudge) | Orchestrator | Weekdays ~8:50 AM, as the morning recap and open questions, after the morning prep (work); weekdays ~6:00 PM and weekends ~9:00 AM (personal) | ✅ | ✅ |
 | [Weekly brain memory audit](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Orchestrator | On the merge of the rolling brain and styles PRs (work); daily ~6:00 PM, runs once a week (personal) | ✅ | ✅ |
+| [Slack open-loop sweep](#slack-open-loop-sweep) | Orchestrator | Weekdays ~8:30 AM, before the recap | ✅ | ⬜ |
 | [Done-notes filing](#done-notes-filing) ([done-notes-filing](.agents/skills/done-notes-filing/SKILL.md)) | Orchestrator, with Historian filing (work); Historian (personal) | Weekdays ~8:35 AM (work); Saturdays ~2:00 PM (personal) | ✅ | ✅ |
-| [End-of-day recap](#end-of-day-recap) | Orchestrator | Paused; the ~8:50 AM morning recap covers the previous workday | ✅ | ⬜ |
+| [End-of-day recap (retired)](#end-of-day-recap-retired) | Orchestrator | Retired 2026-12-09, replaced by the morning recap | ⬜ | ⬜ |
 | [Daily accomplishments update](#daily-accomplishments-update) | Historian | Weekdays ~8:30 AM, covering the previous workday, before the recap | ✅ | ⬜ |
 | [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~8:30 AM, covering the previous workday (work); every day ~8:30 PM (personal) | ✅ | ✅ |
 | [Weekly brain sync, each bot](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Every bot | On the coordinator's sync message | ✅ | ✅ |
@@ -24,10 +25,9 @@ The routines (times are in your own zone):
 | [Monday weekly bot summaries handoff](#monday-weekly-bot-summaries-handoff) | Orchestrator | Mondays ~12:00 PM (work); Sundays ~9:00 PM (personal) | ✅ | ✅ |
 | [Daily brain README PR](#daily-brain-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator, with the dev-env bot committing | Weekdays ~8:40 AM | ✅ | ⬜ |
 | [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~8:45 AM | ✅ | ⬜ |
-| [Friday brain and styles PRs ready](#friday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Mondays ~8:48 AM, with a reminder at the top of the morning recap to review and merge | ✅ | ⬜ |
+| [Monday brain and styles PRs ready](#monday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Mondays ~8:48 AM, with a reminder at the top of the morning recap to review and merge | ✅ | ⬜ |
 | [Merge watcher](#merge-watcher) (one-shot) | Orchestrator | GitHub `pr-merged` / `pr-closed` | ✅ | ⬜ |
 
-**Work schedules:** the work times above follow the morning cadence in [Routine cadence](BRAIN.md#routines-worth-copying). The prompt copies below for routines that moved to the morning are re-synced from the live text in a later daily brain run, so their prompts and schedule lines can still show the earlier times.
 
 **Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Done-notes filing, Daily vault audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff. Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (end-of-day recap, accomplishments, feedback, velocity, usage snapshot, session summaries, or the daily and Friday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
 
@@ -40,20 +40,57 @@ Each routine's saved prompt, word for word except where its copy note says a par
 ### Morning nudge
 
 - **Owner:** Orchestrator
-- **Schedule:** `30 8 * * 1-5` in your time zone (weekdays ~8:30 AM), flexible ±15 min
+- **Schedule:** `50 8 * * 1-5` in your time zone (weekdays ~8:50 AM), flexible: up to 5 min late, never early
+- **Copy:** the live prompt, saved as "Morning recap and open questions"; generalized: the time zone, the Mac's name, the Jira site, project, board and ticket keys, a parked decision, and the vault's folder and name.
 - **Prompt:**
 
 ```text
-Each weekday morning, remind Justin about questions he still hasn't answered.
-  Find the "Waiting on Justin" items from my most recent end-of-day recap in this chat (the previous workday's, or Friday's on a Monday), plus any question, widget or approval request that I or his bots (via their transcripts) sent him after that recap.
-  Check my conversation with him and the bots' transcripts since then, and drop anything he has already answered or that's no longer relevant.
+Each weekday morning, give Justin a calm, easy-to-read start to his day: a short recap of the previous workday (his local day, in his time zone; Friday plus any weekend activity on Mondays), then what's waiting on him.
+  On 2026-12-09 he folded the old 3:15 PM end-of-day recap into this, and asked that the morning messages arrive in an order that makes sense, worded so they aren't overwhelming but still get the points across, and spread out a touch.
 
-If any items are still open, send him one short message listing each in a line, with the decision needed and a link where there is one.
-  Ask the questions so he can answer in a word, and point to the original message or ticket when that helps.
-  Don't nag about parked items he explicitly put on hold, such as paused work; mention them at most once a week, on Mondays, in a single line.
-  Don't take any action or message anyone else.
+Wait for the morning prep first.
+  Between 8:30 and 8:50 AM these run and feed this message: the Slack open-loop sweep (8:30), Historian's daily accomplishments rollup and vault audit (about 8:30), done-notes filing via Historian (8:35), the brain and styles README PRs (8:40 and 8:45), and on Mondays the brain and styles PRs-ready step (8:48).
+  Several need Justin's Mac and wait up to an hour for it.
+  Check whether the sweep and the rollup (and on Mondays the PRs-ready step) have finished today: the routines' latest runs, and Historian's message to me or its transcript.
+  If they haven't, wait in this run, re-checking about every 5 minutes for up to 60 minutes.
+  Then send with what you have, and if something didn't run, say so in one plain line (for example, "Your Mac was off, so the rollup and Slack sweep didn't run yet").
+
+Verify before sending (Justin's rule, 2026-11-25): every claim about current state must be re-checked live in this run against its source of truth (Jira, GitHub, vault, Slack), not copied from an earlier message or a bot's report.
+  Drop anything already resolved, and leave out anything you can't verify.
+
+Jira hygiene check (do this before writing): in [your company]'s Jira ([the Jira site], project <KEY>, [its board]), find <KEY> tickets updated since the last run by Justin's account (the account the bots act through) that are either not assigned to Justin or not in the board's current active sprint, closed tickets included.
+  Fix each one by assigning it to Justin and adding it to the active sprint, then re-read it to confirm.
+  Exceptions, never fix or flag: tickets Justin explicitly told us to leave unassigned or off-sprint, including [tickets migrated off the board] and the Blocked tickets he unassigned ([specific <KEY> tickets]), and tickets he only re-ranked himself.
+  This assignee and sprint fix is the only Jira change this run may make.
+
+Sources: Historian's rollup for the deliverables (don't redo its work), my own conversation with Justin, my journal memory and open tasks, the previous workday's transcripts from his active bots (Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Historian, Feedback Steward), any filing result Historian reported this morning, any blocker or decision the brain or styles runs left this morning, and the Open Loops note at `[vault folder]/projects/general/Open Loops.md` in his [your company] vault.
+  Ask a bot directly only if its transcript can't be read.
+
+Deliver it as up to three short messages in this order, with about a minute between them.
+  Skip any message that would be empty.
+1. Yesterday: three to six plain sentences or bullets.
+  Start with the deliverables in one or two compact lines with links, then the in-between that matters (decisions, process and bot changes, new rules, notes filed, findings), then what's still in progress and who owns it.
+  End with one short Jira hygiene line: what was fixed, or "Jira looked clean", or that Jira couldn't be reached.
+  If there was truly no activity, make it one line, still with the Jira line.
+2. Needs you: on Mondays, start with the reminder that this week's rolling brain and styles PRs are ready to review and merge, with links and a one-line summary of each, and that the memory sync starts as soon as he merges them.
+  Then questions, widgets, approvals and drafts that I or his bots sent him and he hasn't answered, plus blockers from this morning's runs.
+  Most important first.
+  One line each, asked so he can answer in a word, with a link where there is one.
+  If there are more than about six, list the top six and say how many more are waiting.
+3. Slack: loops waiting on someone else for 3 or more business days with no substantive reply, each with who, what, how long and the permalink, plus a short proposed follow-up in his casual voice that he can ask me to turn into a draft.
+  Also Slack questions waiting on Justin that he hasn't answered.
+  Re-check each thread live first.
+  Never send or post a follow-up yourself.
+  Drafts happen only when he asks, in chat.
+
+Wording: write like a friendly teammate, in plain words, with no headers beyond a short bold lead-in per message, no filler, and no repeated items across messages.
+  Don't invent anything a source didn't show.
+
+Never list [a specific parked decision] (it waits until he raises it), or the assignee or sprint of the Blocked <KEY> tickets he unassigned ([specific <KEY> tickets]).
+  Don't nag about parked items he explicitly put on hold, such as paused work.
+  Mention them at most once a week, on Mondays, in a single line in "Needs you".
+  Apart from the Jira assignee and sprint fixes, don't message anyone else and don't take any action.
   Deliver it to Justin in this Grok Bot chat.
-  If nothing is open, send nothing.
 ```
 
 - **Personal schedule:** weekdays ~6:00 PM, weekends ~9:00 AM (America/Denver), flexible ±15 min. The personal account runs this as an evening (weekday) and morning (weekend) nudge.
@@ -66,37 +103,76 @@ Evening nudge for Justin (personal account; runs weekday evenings and weekend mo
   If nothing is waiting, send nothing at all.
 ```
 
+### Slack open-loop sweep
+
+- **Owner:** Orchestrator
+- **Schedule:** `30 8 * * 1-5` in your time zone (weekdays ~8:30 AM), flexible: up to 5 min late, never early
+- **Copy:** the live prompt, generalized: the company, the Slack user id, a colleague's name, the Mac's name, the vault's folder and name, the private brain doc's name and a bot id.
+- **Prompt:**
+
+```text
+Each weekday morning, reconcile Justin Hammond's Slack activity ([your company] workspace, his Slack user [user id]) with his ongoing efforts, so no suggestion or question falls through the cracks.
+  Read only in Slack.
+  Never post, react or send anything in Slack or anywhere else.
+
+0. The vault lives on Justin's Mac.
+  Before writing to it, check that the Mac is reachable.
+  If it isn't, wait in this run, re-checking about every 5 minutes for up to 60 minutes.
+  If it's still offline after that, end quietly; the morning recap will note that the sweep didn't run.
+
+1. Read what's new in Slack since this routine's last successful run (on the first run, look back 14 days): Justin's own messages in DMs, group DMs, channels and threads, replies in threads he's part of, and messages that mention him or DM him.
+  Use the Slack connector's search and thread reads.
+
+2. Find open loops.
+  A loop is either:
+ - Waiting on someone else: Justin asked a question, made a suggestion or proposal, or asked for something, and that person hasn't given a substantive reply.
+   Example: his DM to [a colleague] about chatting on a single source of truth between marketing and docs pages.
+ - Waiting on Justin: someone asked him a question or for something, and he hasn't answered.
+ Skip small talk, FYIs, thanks, and anything already resolved in the thread.
+   A loop closes when the other side replies substantively, when it's clearly resolved, or when Justin said to drop it.
+
+3. Keep the Open Loops note up to date.
+  It lives in Justin's [your company] Obsidian vault at `[vault folder]/projects/general/Open Loops.md`.
+  Orchestrator owns it.
+  Load the vault-write skill and follow it, including its sha change-guard.
+  List each open loop under `## Open`, one line each, in exactly this format:
+ `- **Waiting on:** <who/what> · <description> · started YYYY-MM-DD · [Slack](<permalink>) · [[<initiative note>]]`
+ Remove closed loops from this note.
+   Also re-check every loop already on the note against Slack and close the ones that got answered.
+
+4. Link loops to initiatives.
+  Match each loop to an existing initiative or project note in the vault (never an index page).
+  In that note, append to the `## Slack threads` section at the end of the note, creating it there if it's missing, one line per thread in exactly this format:
+ `- YYYY-MM-DD · [Slack](<permalink>) · <one-line outcome>`
+ Keep closed threads there as history.
+   You may write directly only to the Open Loops note and to the `## Slack threads` section of initiative or project notes, touching nothing else in those notes.
+   Anything else goes through Historian by message: any new note, index-page links, and changes to AGENTS.md, [the private brain doc], Bot Team.md or Feedback.md.
+   If a loop matches no initiative, leave its initiative link off the Open Loops line and ask Historian to add a short inbox/ note proposing it as a possible new initiative for Justin to decide on.
+   Never create a note or project folder yourself.
+
+5. Don't message Justin directly.
+  The Morning recap and open questions routine (around 8:50 AM) waits for this run and reads the Open Loops note.
+  Only if this run fails on an error, for example a Slack or vault auth error, call WakeParent with what failed, so the recap can mention it.
+  Otherwise end quietly, with nothing sent to anyone except any needed requests to Historian.
+```
+
 ### Done-notes filing
 
 - **Owner:** Orchestrator, with Historian doing the filing
-- **Schedule:** `30 14 * * 1-5` in your time zone (weekdays ~2:30 PM), flexible ±15 min
+- **Schedule:** `35 8 * * 1-5` in your time zone (weekdays ~8:35 AM), flexible: up to 5 min late, never early
+- **Copy:** the live prompt, saved as "File done in-progress notes"; generalized: the Mac's name.
 - **Prompt:**
 
 ```text
 Justin asked for his notes vault's in-progress notes to be checked regularly and filed away once they're marked done.
-  Each run hands this to Historian (Grok Bot teammate) as a priority message.
-  The message should say:
-- Look at every note in the vault's in-progress folder on Justin's Mac.
-  If the Mac or vault isn't reachable, do nothing and don't report.
-- Only notes whose frontmatter has `status: done` are candidates.
-  Never move a note that is `approved`, `draft`, `needs-review`, or `blocked`.
-  Approved means it's still being worked on.
-  Blocked means an outside decision paused the work, so the note stays where it is and is never flagged.
-- For each done note, confirm it really is finished.
-  Use recent GitHub and Jira activity where the note links PRs or tickets: are the PRs merged or closed and the tickets resolved?
-  Use your own access, or ask the Researcher bot, which now handles read-only GitHub and Jira lookups.
-  If the evidence says it isn't finished (for example a PR is still open), leave the note where it is and flag it.
-- File each confirmed done note in the most appropriate place, following the Vault layout rules in the Justintime50/brain BRAIN.md (the vault's AGENTS.md is only a pointer to it).
-  Done notes go to their project folder, `projects/<repo>/`, named `<date> <repo> <topic>.md`, using the note's `created` date.
-  Use the note's `repo:`/`project:` fields and its content to pick the folder.
-  There is no done/ folder, and archive/ is only for superseded or abandoned notes.
-  Keep the content unchanged except for fixing links that the move breaks, and verify each move afterward.
-- When something was moved or flagged, send Orchestrator a short summary that gives each note's old path, new path, and the evidence used.
-  Anything flagged comes with the reason.
-  If nothing was moved or flagged, send nothing.
+  Since 2026-12-09 this runs in the morning, so his Mac needn't stay on at end of day.
+Each run hands this to Historian (Grok Bot teammate) as a priority message: run the done-notes-filing skill on the vault's in-progress folder on Justin's Mac, checking GitHub and Jira for the PRs and tickets each note links.
+  If his Mac isn't reachable yet, Historian waits for it, re-checking about every 5 minutes for up to 60 minutes, then skips if it's still offline.
 This run does not message Justin.
-  Historian reports to Orchestrator in Grok Bot only when it moved or flagged a note, and Orchestrator then tells Justin in this chat.
-  If nothing changed, nobody hears anything.
+Historian reports to Orchestrator in Grok Bot only when it moved or flagged a note.
+  Orchestrator doesn't relay that as its own message.
+  The Morning recap and open questions message (around 8:50 AM) includes it in one line.
+If nothing changed, nobody hears anything.
 ```
 
 - **Personal owner:** Historian
@@ -140,54 +216,35 @@ Weekly filing of finished notes in Justin's personal Obsidian vault, obsidian-pe
   Nothing from this run goes to Justin directly.
 ```
 
-### End-of-day recap
+### End-of-day recap (retired)
 
-- **Owner:** Orchestrator
-- **Schedule:** `15 15 * * 1-5` in your time zone (weekdays ~3:15 PM), flexible: up to 15 min late, never early
-- **Prompt:**
-
-```text
-Give Justin a brief end-of-day recap of today's work (his local day, in his time zone).
-  Historian runs its daily accomplishments update before this recap and logs the solid deliverables (tickets, PRs, docs written) to his accomplishments notes, then runs a daily vault audit.
-  Use Historian's list for the deliverables: read its latest message to me or today's Historian transcript, and keep that part to one or two compact lines with links.
-  Don't redo Historian's work.
-  My job is the in-between detail that Historian doesn't capture, plus any flags from the vault audit.
-
-Sources: my own conversation with Justin today, my journal memory and open todos, and today's transcripts from his active bots (Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Historian, Feedback Steward).
-  Ask a bot directly only if its transcript can't be read.
-
-Cover these short sections, a few bullets each at most:
-1. Deliverables (from Historian): a compact list with links.
-  If Historian hasn't run or skipped sources because his Mac was off, say so.
-2. The in-between: what we talked about and decided, process and bot setup changes, new rules or preferences, routines added or changed, notes filed, messages sent, and investigations and their findings.
-  Include any vault-audit flags (missing or stale notes, or decisions that need him).
-3. Still in progress: what a bot or I is still working on, and who owns it.
-4. Waiting on Justin: questions or widgets I or a bot asked him that he hasn't answered, and drafts or approvals still waiting on him.
-
-Keep it skimmable, with no filler, and don't invent anything a source didn't show.
-  If a section is empty, say "none".
-  Don't message anyone else and don't take any action; this is read-only.
-  Deliver it to Justin in this Grok Bot chat.
-  If there was truly no activity today, send one line saying so.
-```
+Retired on 2026-12-09: the [morning recap](#morning-nudge) replaced it and now covers the previous workday.
 
 ### Daily accomplishments update
 
 Historian also appends a velocity report every four weeks when Orchestrator's [velocity report](#velocity-report) routine asks, and writes a [weekly usage snapshot](#weekly-usage-snapshot).
 
 - **Owner:** Historian
-- **Schedule:** `0 15 * * 1-5` in your time zone (weekdays ~3:00 PM), flexible: up to 10 min late, never early
-- **Copy:** generalized: employer hostnames.
+- **Schedule:** `30 8 * * 1-5` in your time zone (weekdays ~8:30 AM), flexible: up to 5 min late, never early
+- **Copy:** the live prompt, saved as "Daily [your company] accomplishments rollup"; generalized: employer names and hostnames, and the Mac's name and id.
 - **Prompt:**
 
 ```text
 Daily (weekday) update of Justin's work accomplishments, done exactly the way we did the full backfill (see memory for all the formatting and counting rules).
-  Justin moved this from weekly to daily on Oct 29, 2026, and on Nov 11, 2026 picked 3:00 PM in his time zone as its run time (relayed by Orchestrator), so this run starts around 3:00–3:10 PM; keep the run lean so Orchestrator gets the deliverables quickly.
+  Justin moved this from weekly to daily on Oct 29, 2026.
+  On Nov 11, 2026 he picked 3:00 PM; on Dec 9, 2026 he moved all scheduled morning work into the 8:30–9 AM window (relayed by Orchestrator), so his laptop needn't stay on at end of day.
+  This run starts around 8:30–8:35 AM in his time zone and covers the previous workday (Friday's work on Mondays).
+  Report to Orchestrator by about 8:50 AM, because Orchestrator's 8:50 morning recap waits for this rollup, so keep the run lean.
+  Never message Justin directly from this run.
   As of his Oct 29 bot reorg, the old single-tool bots are retired, so pull sources directly instead of asking them.
   Focus on solid deliverables: tickets, PRs and docs written.
   Justin doesn't read this chat (Nov 2, 2026): any question for him goes to Orchestrator, never here.
 
-1. Window: from the end of the last covered date or time (saved in journal memory) through now.
+0. Mac wait (Justin, Dec 9, 2026): first check that his Mac answers a trivial Shell command.
+  If it doesn't, do the Jira part right away, then wait in the run, re-checking about every 5 minutes (use AwaitShell to wait, never shell sleep) for up to 60 minutes.
+  If it's still unreachable at about 8:48 AM, send Orchestrator (priority true) the Jira-only deliverables and say the Mac sources are pending; when the Mac comes back within the 60 minutes, finish the Mac steps and send a short follow-up.
+  After 60 minutes, skip the Mac steps and tell Orchestrator what's pending (the next run picks them up).
+1. Window: from the end of the last covered date or time (saved in journal memory) through now, which covers the previous workday (and anything since).
   Note the start time so you can report how long the run took.
 2. Gather the window's data yourself and save scratch files on the box (one file per source per month; update the month's file rather than making duplicates):
    - Jira: use the Atlassian connector directly (read-only; your company's Jira site, mainly its main project).
@@ -199,13 +256,11 @@ Daily (weekday) update of Justin's work accomplishments, done exactly the way we
      Authored PRs (merged, open, closed unmerged) count in their merge or close month.
      Reviewed PRs count once, in the month of his first review (comment-only PRs aren't counted).
      Include issues he authored, which go on the PRs authored line.
-     If the Mac is offline, ask Client Libs Engineer for the read-only counts, priority true.
    - KB: read your company's knowledge-base repo the same way (gh on the Mac), and count articles he created, updated or deleted.
      If KB returns zero, just report 0; don't drop the line.
    - Code-review tool: pull it yourself with your company's code-review tool's CLI on the same Mac, following its usage notes in a handoff file.
      Count diffs reviewed, diffs authored and repo edits in the month of his first action, plus tasks he closed himself, counted in the month they closed.
      Expect it to be empty most days (a few projects still live there), so record 0 when there's nothing.
-     If the Mac is offline, skip the code-review-tool step and note that it was skipped instead of failing the run.
 3. Link the window's PRs to their Jira tickets.
   Justin asked for this on Oct 26, 2026, and on Oct 29 he said I do the retitles myself.
   Take the Jira tickets Justin resolved or worked during the window, plus any open tickets he's assigned that have this window's PRs.
@@ -218,55 +273,58 @@ Daily (weekday) update of Justin's work accomplishments, done exactly the way we
   Standing rule (Nov 2, 2026): if a match isn't confident, leave the PR as it is and don't raise it as a question to anyone; at most note the count of unmatched PRs.
   Never touch tickets belonging to others or unassigned tickets.
   Never add Jira Web links.
-  Never route retitles through Client Libs Engineer: if the Mac is offline, skip the retitles and say so (the next run picks them up).
+  Never route retitles through another bot.
 4. Merge the window into the current month's entry in that year's note in the accomplishments folder on the box (start a new month section or a new year note when needed).
   Use the newer 2024–2026 format: Headlines, theme sections, Code review and mentorship, extra sections after that, then Caveats last.
   By the numbers is a bullet list with the standard lines.
   Never count anything twice across days or months: update the existing month's totals instead of appending duplicates.
   Recompute the month, the "<year> by the numbers" block, the overview's year entry, the overview's All-time by the numbers, and the overview's "By role" section (the current role absorbs new months).
-  Keep the rules: no blank line after the frontmatter, never write "Justin" in the body, the data runs through the run date, and Headlines change only if the work warrants it.
+  Keep the rules: no blank line after the frontmatter, never write "Justin" in the body, the data runs through the end of the covered workday, and Headlines change only if the work warrants it.
   Back up the files first.
   Then check that the monthly sums equal the year block, the year block matches the overview, and the all-time totals and By role totals are consistent.
   If nothing new came in, skip steps 4–5 (but still do step 4b on Fridays).
 4b. Weekly lines-of-code refresh (Justin's standing ask, Nov 2, 2026): on Fridays (or the last weekday run of the week if Friday is skipped), refresh the overview's lifetime lines-changed line.
   Add his merged PRs in your company's GitHub orgs since the last LoC refresh to the lines-of-code dataset on the box using its refresh script/README (gh on the Mac; cassettes and lockfiles excluded, generated docs included), rerun the summary script, and update that one line (totals, PR count, date range).
   Don't touch it on other days.
-  If the Mac is offline, skip it and note that.
 5. Write the accomplishments notes yourself, with a sha guard (see the vault-write skill and the Vault layout rules in the Justintime50/brain BRAIN.md).
   Read each target file and record its sha256, re-check just before writing, and if Justin or another bot edited it, keep that edit and merge on top of it.
   Write to the exact vault path, read it back, and log the write.
   Never commit by hand.
 6. Save the new vault shas, the covered-through date/time, and (on Fridays) the LoC covered-through date to journal memory.
-7. Send Orchestrator a SendToAgent message, priority true so it lands before its 3:15 PM recap.
-  It should be a short list of the deliverables logged today, with links: Jira tickets resolved, PRs merged or opened, docs and KB articles written, code-review-tool diffs, PRs retitled, and on Fridays the refreshed lines-changed figure.
-  Also note any skipped sources.
-  If nothing was logged, say so in one line.
+7. Send Orchestrator a SendToAgent message, priority true, by about 8:50 AM for its morning recap.
+  It should be a short list of the deliverables logged for the covered workday, with links: Jira tickets resolved, PRs merged or opened, docs and KB articles written, code-review-tool diffs, PRs retitled, and on Fridays the refreshed lines-changed figure; plus what changed in the notes and how long the run took.
+  Note any skipped or pending sources (Mac unreachable, code-review-tool pull, retitles, LoC refresh).
+  If nothing was logged, say in one line that the notes are current.
 
-Also send Orchestrator a brief result (SendToAgent): the day's deliverables and numbers, what changed in the notes, every PR retitled, and how long the run took.
-  If a source or the Mac was unreachable (including a skipped code-review-tool pull, retitles or the LoC refresh), say what's still pending.
-  If nothing happened that day, a one-line note saying the notes are current is enough.
+Results go only to Orchestrator in Grok Bot; post nothing in this chat and never message Justin directly.
 ```
 
 ### Daily vault audit
 
 - **Owner:** Historian
-- **Schedule:** weekdays ~3:00 PM in your time zone, after the daily accomplishments update, flexible: never early, up to 5 min late
-- **Copy:** the live prompt.
+- **Schedule:** `30 8 * * 1-5` in your time zone (weekdays ~8:30 AM), flexible: up to 5 min late, never early
+- **Copy:** the live prompt, generalized: the time zone and the Mac's name and id.
 - **Prompt:**
 
 ```text
-Each weekday, after the daily accomplishments update (~3:00 PM), audit that day's vault changes.
+Each weekday morning (~8:30 AM in his time zone; Justin moved all scheduled morning work into the 8:30–9 AM window on Dec 9, 2026), audit the previous workday's vault changes (Friday's on Mondays; in practice everything since the last audit run).
+  Send flags in time for Orchestrator's 8:50 AM morning recap when you can.
+  Never message Justin directly from this run.
+
+Mac wait (Justin, Dec 9, 2026): the vault is on his Mac.
+  First check it answers a trivial Shell command.
+  If it doesn't, wait in the run, re-checking about every 5 minutes (use AwaitShell to wait, never shell sleep) for up to 60 minutes, then skip and tell Orchestrator the audit was skipped (the next run covers it).
 
 Where notes go (Justin, Dec 7, 2026; wins over any older BRAIN.md wording): inbox/ is only for decisions, plans and projects not done yet; a note documenting finished work goes straight to projects/<repo>/ (or projects/general/) with status: done; working rules and bot process never become vault notes (they live only in the brain).
 
-1. Review the day's vault commits against the Vault layout rules in the Justintime50/brain BRAIN.md and the rule above: required frontmatter, filenames and folders.
-  `Bot Team/` is an approved root folder.
+1. Review the vault commits since the last audit against the Vault layout rules in the Justintime50/brain BRAIN.md and the rule above: required frontmatter, filenames and folders.
+  `Bot Team/` and `Feedback/` are approved root folders.
 2. Fix small slips (frontmatter, names, filing), including moving a finished-work note out of inbox/ to projects/<repo>/ as done once its linked PRs and tickets check out.
 3. Link new notes into the right project index pages (those pages are keeper-only), and check that `Bot Team/Bot Team.md` links every note in `Bot Team/`.
-4. Flag decisions, missing notes for active work, or stale notes to Orchestrator for the 3:15 PM recap.
+4. Flag decisions, missing notes for active work, or stale notes to Orchestrator for the morning recap.
   Also flag active work that has no note or a stale one, and any working-rules note that slipped into the vault.
-5. Don't message the human directly; Orchestrator includes flags in the recap.
-  If nothing needs a flag, send nothing.
+5. Results go only to Orchestrator in Grok Bot; Orchestrator includes flags in the recap.
+  If nothing needs a flag (and the audit wasn't skipped), send nothing.
 ```
 
 - **Personal schedule:** `CRON_TZ=America/Denver 30 20 * * *`, every day around 8:30 PM (flexible, 15 min early or late)
@@ -490,43 +548,60 @@ Steps 8-10 (including 9a and 9b) run every week even when nothing new was found.
 ### Velocity report
 
 - **Owner:** Orchestrator, with Historian computing and appending the note
-- **Schedule:** `0 9 * * 1` in your time zone (Mondays ~9:00 AM), flexible ±15 min. The report itself runs only when at least 28 days have passed since the last period ended; otherwise the run stops silently. The first run after the baseline is Monday Dec 7, 2026, covering Nov 10–Dec 6.
-- **Copy:** generalized: employer note paths (the Velocity note).
+- **Schedule:** `15 9 * * 1` in your time zone (Mondays ~9:15 AM), flexible: up to 10 min late, never early. The report itself runs only when at least 28 days have passed since the last period ended; otherwise the run stops silently.
+- **Copy:** the live prompt, saved as "Velocity report every 4 weeks"; generalized: the box velocity folder (shown as `<velocity>`), the employer note path and a bot id.
 - **Prompt:**
 
 ```text
-Every 4 weeks, Justin wants a velocity report appended to his Velocity note by Historian.
-  The baseline (pre-Grok Bot Sep 23–Oct 20 plus a 12-week window, and the first period Oct 21–Nov 9, 2026) was filed around Nov 10, 2026.
+Every 4 weeks, Justin wants a velocity row added to his Velocity report by Historian.
+  The report is <velocity>/Velocity.md, mirrored to the vault note [accomplishments folder]/Velocity.md, and the rerun queries are in <velocity>/README.md.
   Bot output counts as Justin's.
 
 This fires every Monday.
-  Check when the last velocity period ended: look at the Velocity note, or at memory.
-  Go ahead only if at least 28 days have passed since then; the first run after the baseline is Mon Dec 7, 2026, covering Nov 10–Dec 6.
-  Otherwise, stop silently.
+  Check the end date of the last period row in <velocity>/Velocity.md.
+  Go ahead only if at least 28 days have passed since it ended.
+  Periods run every 28 days: the 2026-11-10 to 2026-12-07 row was added Dec 7, so the next is 2026-12-08 to 2027-01-04, due Mon Jan 4, 2027.
+  If it isn't due, or this period's row is already there, stop and send nothing.
 
-When it's due, ask Historian in Grok Bot to compute the latest 4-week period with the same metrics, queries and definitions saved in the note, and to append it to the Velocity note (Historian writes that note directly).
-  Wait for Historian's report, then send Justin in this chat a 2-3 line summary of the headline changes against the baseline and the previous period, with the note path.
-  If it isn't due, send nothing.
+When it's due, ask Historian to add the period's row with the same metrics, queries and definitions, mirror it to the vault note, and report the headline numbers.
+  Then send Justin in this chat a short summary of the headline changes compared with the previous period and with baseline B, plus the note path, and any judgment call Historian raised along with my recommendation on it.
 ```
 
 ### Weekly usage snapshot
 
 - **Owner:** Historian
-- **Schedule:** `0 20 * * 0` in your time zone (Sundays ~8:00 PM), flexible ±15 min. This is a deliberate exception to the weekday-hours cadence: it's a cheap weekly snapshot and shouldn't wait until Monday.
-- **Copy:** drafted from the routine's described behavior, with no dollar amounts or plan-limit fields.
+- **Schedule:** `30 8 * * 1` in your time zone (Mondays ~8:30 AM), flexible: up to 15 min late, never early
+- **Copy:** the live prompt, saved as "Weekly Grok Bot usage log"; generalized: the time zone, the Mac's name and id, the vault path, the handoff folder (shown as `<handoff>`), the accomplishments folder, a bot id and the plan's name.
 - **Prompt:**
 
 ```text
-Once a week, append one row to the usage note in the vault's `Bot Team/` folder (`Bot Team/Grok Bot usage.md`) so usage sits next to output: the 4-week Velocity report links here.
-  Keep this note separate from the accomplishments notes.
+Weekly Grok Bot usage log for Justin (he asked on Nov 16, 2026, relayed by Orchestrator: "have historian keep track of weekly bot usage on a new note").
+  On Dec 9, 2026 he moved all scheduled morning work into the 8:30–9 AM window, so this runs Monday around 8:30 AM in his time zone (was Sunday 8 PM) and covers the prior week.
+  Never message Justin directly from this run.
+  Keep this lean; it should use very little usage itself.
 
-1. Read the current usage note and the last 7 days of team usage from the product's usage view.
-2. Append one row covering that 7-day window: the window dates, top bots and their share, top routines and their share, the billing-cycle end if the plan shows one, and a short notable-change note.
-  If the plan has no weekly usage limit, don't invent a percent-of-limit column value; record what the usage view actually shows.
-3. Write the note directly with a sha guard (see the vault-write skill).
-  If the Velocity note should link here and doesn't, add the link (Historian owns both).
-4. Don't message the human unless something is blocked.
-  A one-line note in this chat is enough when the row is written.
+0. Mac wait (Justin, Dec 9, 2026): the note lives on his Mac.
+  Read the usage report first, then check the Mac answers a trivial Shell command.
+  If it doesn't, wait in the run, re-checking about every 5 minutes (use AwaitShell to wait, never shell sleep) for up to 60 minutes.
+  If it's still unreachable, save the row to <handoff>/grok-bot-usage-pending-<date>.md and tell Orchestrator it's pending (next week's run adds it).
+1. Read Grok Bot usage for the prior week twice: once grouped by bot and once grouped by routine, top 5 each (the rest summed).
+  Follow the usage-review skill's rules for wording and numbers: use only the report's figures.
+  Justin's plan is [an enterprise plan], so the report has no weekly limit or percent used and falls back to the last 7 days with a dollar spend; record "n/a (Enterprise)" for % used and on-demand unless the report starts showing them, and record the 7-day spend and the billing-cycle end as the reset date.
+2. Append one row for the week to the vault note `Bot Team/Grok Bot usage.md` (moved into the root Bot Team folder on Nov 18, 2026 at Justin's ask; full path on his Mac [vault path]/Bot Team/Grok Bot usage.md).
+  If it isn't there, search the vault for `Grok Bot usage.md` and use where it actually lives, then tell Orchestrator.
+  Always start from the current vault version, not an old box copy: read it on the Mac, record its sha256, and refresh the box copy at <handoff>/grok-bot-usage.md from it before editing.
+  Columns: Week (the report's date range, labeled like "YYYY-MM-DD to YYYY-MM-DD (full week, last 7 days)"), % of weekly limit, On-demand, Grok Bot spend (7 days), Resets, Top bots (share), Top routines (share, plus the "not from a routine" share), and a one-line notable change compared with the previous row (biggest mover in bot or routine shares, or spend).
+  Never duplicate a week already in the table (the date range shifts by a day after the Sunday-to-Monday move; that's expected, note it once in the row's notable-change cell).
+  If a pending row is waiting in <handoff>/grok-bot-usage-pending-*.md, add it first (if not already in the table) and delete the pending file after.
+  Bump `updated` in the frontmatter.
+  Keep this note separate from the accomplishments notes.
+3. As keeper of the vault (Justin, Nov 16, 2026), write it directly following the vault-write skill: re-check the sha right before writing and merge on top if Justin or another bot edited it, copy the file into place on the Mac (CopyFromBox lands in ~/, so move it), read it back and confirm the sha, leave commits to Obsidian Git, and log the write in <handoff>/rollup-direct-write-pilot.md.
+  Save the new sha to journal memory.
+4. If the 4-week Velocity report ([accomplishments folder]/Velocity.md) ever loses its link to [[Grok Bot usage]], restore it the same way.
+  Keep the note linked from the Bot Team index `Bot Team/Bot Team.md`.
+
+Result: send Orchestrator in Grok Bot a short non-priority message with the week's row (spend, top bot, notable change).
+  Post nothing in this chat unless a step failed; if the usage report or the Mac couldn't be reached, tell Orchestrator what's pending instead.
 ```
 
 ### Monday weekly bot summaries request
@@ -695,8 +770,8 @@ If nothing is new, send one line saying so.
 ### Daily brain README PR
 
 - **Owner:** Orchestrator, with DevEnv Engineer committing
-- **Schedule:** weekdays ~3:00 PM in your time zone (your end of day), flexible
-- **Copy:** generalized: the retired vault folder, the private brain doc's name and vault, box folder paths, the pending styles list's path and the time zone.
+- **Schedule:** `40 8 * * 1-5` in your time zone (weekdays ~8:40 AM), flexible: up to 5 min late, never early
+- **Copy:** generalized: the private brain doc's name and vault, box folder paths, the pending styles list's path, the Mac's name and the time zone.
 - **Prompt:**
 
 ```text
@@ -709,7 +784,10 @@ Justin's words (2026-11-10): "Collect things daily and update the PRs.
   On Friday afternoon, mark the PRs as ready for review and tell me they're ready, I'll review and merge so the brain and styles are always up to date."
   Also: "Regardless of which grok account is in use, they can both commit to brain and styles (in the case of a work and personal grok account being setup), since they'll both share them.
   So both (or however many) accounts will be contributing to the rolling weekly PRs to update brain and styles."
-  Runs at 3 PM in his time zone, his end of day.
+  On 2026-12-09 he moved this from 3 PM in his time zone into the 8:30–9 AM morning window (this runs around 8:40 AM in his time zone) so his laptop needn't stay on at end of day, and moved the ready-and-merge step from Friday afternoon to Monday morning.
+  Each run covers changes through the previous workday, so Monday's run picks up Friday's changes just before the PRs are marked ready.
+
+If any step needs his Mac and it isn't reachable, wait in this run, re-checking about every 5 minutes for up to 60 minutes, then skip quietly if it's still offline.
 
 Each weekday run:
 1. Find the open rolling brain PR (e.g. brain#1, or a later `brain_updates_*` draft), whichever Grok account or bot team opened it.
@@ -722,7 +800,7 @@ Each weekday run:
    - shared and own memory facts learned since then
    - recent transcripts of every bot: new or changed routines, standing rules, connectors and machines, and bots added or removed
    Sort what you find.
-     Generic process and team-setup items go to the brain files: rules to BRAIN.md, bots to TEAM.md, routines to ROUTINES.md and skills to `.agents/skills`; keep the Work/Personal checkbox columns current for this account.
+     Generic items go to their brain file: rules and process in BRAIN.md, bots and profiles in TEAM.md, routines and prompts in ROUTINES.md, skills in .agents/skills; keep the Work/Personal checkbox columns current for this account.
      Work-specific private details go to the private brain doc: hand those edits to Historian in Grok Bot, since it owns that private doc and the shared vault pages.
      Code-style items go to the pending styles list for the styles routine.
      Skip anything another account already added.
@@ -740,21 +818,22 @@ Each weekday run:
    - No secrets, and no employer-specific details in the public brain repo.
    - Commit as Justintime50 with no trailers.
      Never merge, and force-push only with `--force-with-lease` to rebase a behind PR.
-     Open any new PR as a draft, and leave an existing PR's draft or ready state alone (the Friday routine marks it ready).
+     Open any new PR as a draft, and leave an existing PR's draft or ready state alone (the Monday PRs-ready routine marks it ready).
      DevEnv deletes its clone afterward.
    Use Adversarial Reviewer only for large, nuanced or uncertain changes, once, at the end.
-5. Don't message Justin on daily runs unless something is blocked or needs his decision.
-  The Friday routine tells him the PRs are ready.
+5. Don't message Justin on daily runs.
+  If something is blocked or needs his decision, leave it for the Morning recap and open questions message (around 8:50 AM), which lists it under what's waiting on him.
+  On Mondays that recap also reminds him the PRs are ready.
 
 Who hears about it: DevEnv Engineer and Historian, plus Adversarial Reviewer when warranted, get the work in Grok Bot.
-  Justin, in this chat, hears only about blockers or decisions.
-  If nothing changed, or his Mac is offline, stay quiet and try again next run.
+  Justin hears about blockers or decisions only through the morning recap.
+  If nothing changed, stay quiet and try again next run.
 ```
 
 ### Daily styles README PR
 
 - **Owner:** Orchestrator
-- **Schedule:** weekdays ~3:00 PM in your time zone (your end of day), flexible
+- **Schedule:** `45 8 * * 1-5` in your time zone (weekdays ~8:45 AM), flexible: up to 5 min late, never early
 - **Copy:** generalized: the Mac's name, handoff folder paths and the time zone.
 - **Prompt:**
 
@@ -764,11 +843,12 @@ Justin asked (Nov 3, 2026): "Weekly, check back on what we discussed and if ther
   On Friday afternoon, mark the PRs as ready for review and tell me they're ready, I'll review and merge so the brain and styles are always up to date."
   Also: "Regardless of which grok account is in use, they can both commit to brain and styles (in the case of a work and personal grok account being setup), since they'll both share them.
   So both (or however many) accounts will be contributing to the rolling weekly PRs to update brain and styles."
-  Runs at 3 PM in his time zone, his end of day.
+  On Dec 9, 2026 he moved this from 3 PM in his time zone into the 8:30–9 AM morning window (this runs around 8:45 AM in his time zone) so his laptop needn't stay on at end of day, and moved the ready-and-merge step from Friday afternoon to Monday morning.
+  It runs after the morning brain routine, which may add items to the pending styles list, and each run covers decisions through the previous workday, so Monday's run picks up Friday's decisions just before the PR is marked ready.
 
 Each weekday run:
 1. Check that Justin's Mac is reachable.
-  If it isn't, skip quietly.
+  If it isn't, wait in this run, re-checking about every 5 minutes for up to 60 minutes, then skip quietly if it's still offline.
 2. Read the current README of Justintime50/styles (https://github.com/Justintime50/styles).
   Find the open rolling styles PR, whichever Grok account or bot team opened it.
   Pull its latest head first, since other accounts' bots may also push to it, and never open a second rolling PR while one is open.
@@ -782,61 +862,60 @@ Each weekday run:
 6. Otherwise, on Justin's Mac, using his personal GitHub account:
    - If a rolling PR is open, add one commit on top of its latest head and update the PR description list.
    - If none is open, create an underscore-only branch (e.g. `style_updates_2026_11_12`) off the latest default branch, make one commit in the existing README style, push it, and open a DRAFT PR whose description lists each change with its source (date and Justin's quote).
-   - Never push to or merge the default branch, never touch git config (use `-c` flags), never force-push, and don't mark it ready (the Friday routine does that).
+   - Never push to or merge the default branch, never touch git config (use `-c` flags), never force-push, and don't mark it ready (the Monday PRs-ready routine does that).
 7. Clear the pending styles list of the entries included.
 
-Who hears about it: no one on daily runs, unless something is blocked or needs Justin's decision, in which case tell Justin in this Grok Bot chat.
-  The Friday routine tells him the PR is ready.
+Who hears about it: no one on daily runs.
+  If something is blocked or needs Justin's decision, leave it for the Morning recap and open questions message (around 8:50 AM), which lists it under what's waiting on him.
+  On Mondays that recap also reminds him the PR is ready.
 ```
 
-### Friday brain and styles PRs ready
+### Monday brain and styles PRs ready
 
 - **Owner:** Orchestrator
-- **Schedule:** Fridays ~3:15 PM in your time zone, after the daily runs, up to 15 min late
-- **Copy:** generalized: the time zone is dropped.
+- **Schedule:** `48 8 * * 1` in your time zone (Mondays ~8:48 AM), after the daily runs, flexible: up to 2 min late, never early
+- **Copy:** generalized: the Mac's name and the time zone.
 - **Prompt:**
 
 ```text
 Justin's words (2026-11-10): "On Friday afternoon, mark the PRs as ready for review and tell me they're ready, I'll review and merge so the brain and styles are always up to date."
+  On 2026-12-09 he moved this to Monday mornings: "that doesn't need to remain for friday, I'll review and merge monday mornings if reminded", so the memory sync can start right after he merges, from a fresh, clean state.
   Several of Justin's Grok accounts (e.g. work and personal) may contribute to the same rolling PRs.
-  This runs after the 3 PM daily brain and styles runs.
+  This runs around 8:48 AM in his time zone on Mondays, after that morning's daily brain (8:40) and styles (8:45) runs, which pick up Friday's changes.
 
-Each Friday:
+Each Monday:
 1. Find the open rolling draft PR on Justintime50/brain and the one on Justintime50/styles, whichever Grok account opened them.
-2. Make sure today's daily updates from this team have landed.
-  If one is still in progress, wait for it or note it.
-3. If a PR is already marked ready (another account may have done it), leave it.
+2. Make sure this morning's daily updates from this team have landed.
+  If one is still in progress, wait for it, re-checking about every 5 minutes for up to 30 minutes, or note it.
+  If a step needs his Mac and it's offline, mark the PRs ready through GitHub instead.
+3. If a PR is already marked ready (Justin or another account may have done it), leave it.
   Otherwise mark each open draft ready for review, on Justin's Mac with his personal GitHub account or through GitHub.
   Never merge, approve or force-push.
-4. Tell Justin in this Grok Bot chat, in one short message, which PRs are ready, with links and a one-line summary of what each holds.
-  If another account already told him, still send a brief one-liner, but don't repeat the details.
-If neither repo has an open PR with changes, send nothing.
+4. Don't message Justin yourself.
+  The Morning recap and open questions message (around 8:50 AM) puts these PRs first under "Needs you" as a reminder to review and merge them, with links and a one-line summary of each.
+If neither repo has an open PR with changes, do nothing.
+  Nothing from this run goes to anyone directly.
 ```
 
 ### Weekly brain memory audit
 
 - **Owner:** Orchestrator
-- **Schedule:** `0 9 * * 1-5` in your time zone (weekdays ~9:00 AM), flexible ±15 min. The sync itself runs once a week, after last week's rolling PR merges.
-- **Copy:** generalized: the handoff folder path, shown as `<handoff>`.
+- **Trigger:** a group of GitHub listeners: `pr-merged` in Justintime50/brain and Justintime50/styles, allowlisted to Justintime50. The sync runs once a week, after the rolling brain and styles PRs merge.
+- **Copy:** the live prompt, saved as "Brain memory sync after merge"; generalized: the handoff folder path, shown as `<handoff>`.
 - **Prompt:**
 
 ```text
-Each weekday morning, sync the bot team's memory with brain main by diff, at most once a week (Monday, or the first weekday after last week's rolling brain PR merges).
+Sync the bot team's memory with brain main by diff, right after Justin merges the week's rolling PRs, so it starts from a fresh, clean state.
+  On 2026-12-09 he moved the review-and-merge step to Monday mornings and asked for the sync to start right after.
 
-1. Read <handoff>/brain-audit-state.md: the ISO week of the last sync and the brain and styles main shas it synced to.
-  If this week's sync is done, stop quietly.
-2. If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open, tell Justin in one line in this chat, with its link, to merge it so the sync can run, then stop.
-  Re-check on later weekday mornings and sync once it merges.
-3. Fetch both repos.
-  Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles.
-  If both are empty, record the week and stop quietly.
-4. Add, update or forget my own memory facts to match every changed hunk (or the full read).
-  Flag any process rule in my memory that the brain files don't carry and the rolling PR doesn't queue for the next daily brain PR update; employer-specific items go to the private brain doc through Historian.
-5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, report any memory rule the brain files don't carry, and save the new shas.
-  A bot with no recorded sha reads those four paths and the styles README in full once, then saves both main shas.
-6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
-7. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
+This wakes when a PR merges in Justintime50/brain or Justintime50/styles.
+  Go ahead only for a rolling PR (branch `brain_updates_*` or `style_updates_*`); ignore any other merge quietly.
+  If the other repo's rolling PR is still open, stop quietly, because its merge will wake this routine again.
+  Once neither rolling PR is still open, run the sync, but at most once per merged pair (check <handoff>/brain-audit-state.md for the last range synced, and skip quietly if this merge is already covered).
 
+Follow the brain-memory-sync skill's coordinator run, with the sync state file at <handoff>/brain-audit-state.md.
+Send the per-bot sync message to every bot.
+At the end, tell Justin in this Grok Bot chat, in one short message, the ranges synced and what changed, or one line that nothing changed.
 Never merge, force-push or approve anything.
 ```
 

@@ -236,7 +236,7 @@ The routine list and every routine's prompt are in [ROUTINES.md](ROUTINES.md).
 **One rolling PR per repo.** Brain and styles each get one rolling draft PR a week, shared by every Grok Bot account the owner runs. Whichever account has notes first opens it; the others pull its latest head, commit on top and never open a second. Where accounts differ, this file describes both. Mid-week refinements stay in memory until the daily run, and the default branch is the source of truth once the PR merges.
 
 - **Weekly brain sync.** After last week's rolling PR merges, each bot syncs memory from the diff of `BRAIN.md TEAM.md ROUTINES.md .agents/skills` (and the styles README) since the brain and styles shas it last saved (adding, updating or forgetting facts to match every hunk), never a full re-read; a bot with no saved sha reads both in full once. The steps are in [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md), which the [Weekly brain memory audit](ROUTINES.md#weekly-brain-memory-audit) routine runs. Bots only pull; brain changes go through the daily brain PR update.
-- **An open PR at sync time is a nudge.** If last week's rolling brain or styles PR (the one marked ready Monday morning) is still open when the sync is due, the coordinator prompts the owner to merge it so the sync can run, re-checks daily, and syncs once it merges.
+- **An open PR at sync time is a nudge.** The memory sync fires when the week's rolling brain and styles PRs merge, with no daily re-check; until then, the coordinator's Monday morning recap reminds the owner to review and merge them.
 
 ## Account-specific setup
 
