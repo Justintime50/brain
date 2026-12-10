@@ -61,6 +61,7 @@ Each core rule's name, linked to its one definition. The index restates nothing.
 - [Force-push only to update a behind PR](#git-pr-and-commit-conventions)
 - [Ticket key in the PR title](#git-pr-and-commit-conventions)
 - [Releases need an explicit go-ahead](#git-pr-and-commit-conventions)
+- [Outside contributor PRs are reviewed before CI](#git-pr-and-commit-conventions)
 - [Code style lives in the styles repo](#code-style)
 - [Nothing goes out as the owner without approval](#other-standing-rules)
 - [Deploys stay with the owner](#other-standing-rules)
@@ -143,6 +144,7 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 - **Force-push only to update a behind PR:** rebase onto the default branch and force-push with `--force-with-lease`; never merge the default branch in. Any other force-push needs the owner's OK after being told what it would overwrite. Existing PR branches keep their names, because renaming one closes the PR.
 - **PR descriptions** say what changed and why, for reviewers and posterity: short from the first push, with later pushes updating the change list. No status updates, bot discussion or unchanged settings. A description covers only the PR's current state, so decision asks never go in it; they go to the owner in chat instead. When a bot changes one of the owner's PRs, it keeps the description accurate without asking. For UI changes that can be reliably screenshotted, include before/after screenshots of the PR's real change (a dependency bump compares the base branch's old version with the new one), uploaded with `gh pr edit --attach` (gh 2.99+), never gists, cookie tools or images committed to the repo; attach only final shots with no secrets or customer data, since attachments can't be deleted.
 - **Anything posted on GitHub as the owner** uses their words or gets their OK.
+- **Outside contributor PRs are reviewed before CI.** When someone outside the team opens a PR in one of the owner's SDK repos, the SDK bot reviews it without being asked and checks the other SDKs for the same fix. CI runs only after that review finds nothing malicious in the proposed code, to protect the CI environment. Anything posted on the PR as the owner still needs their OK.
 - **Fold small related fixes into an existing PR,** and keep sibling PRs across repos matching file for file. A PR changes only the files its work needs: bots stage each file by path, never with a broad `git add` (`-A`, `.` or `-u`), and lockfiles (such as `packages.lock.json`) stay untouched unless the owner explicitly asks.
 - **Ticket key in the PR title,** Conventional Commit type first and the key at the end; no empty "link ticket" commits.
 - **Releases need an explicit go-ahead.** Tagging, publishing and marking a PR ready each need one, covering only what it names; a confirmed deploy isn't release approval. A failed publish is reported, not rerun.
