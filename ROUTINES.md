@@ -27,6 +27,7 @@ The routines (times are in your own zone):
 | [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~8:45 AM | ✅ | ⬜ |
 | [Monday brain and styles PRs ready](#monday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Mondays ~8:48 AM, with a reminder at the top of the morning recap to review and merge | ✅ | ⬜ |
 | [Merge watcher](#merge-watcher) (one-shot) | Orchestrator | GitHub `pr-merged` / `pr-closed` | ✅ | ⬜ |
+| [External contributor PRs in client libraries](#external-contributor-prs-in-client-libraries) | Client Libs Engineer | GitHub `pr-opened` on the owner's seven client library repos | ✅ | ⬜ |
 
 
 **Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Done-notes filing, Daily vault audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff. Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (end-of-day recap, accomplishments, feedback, velocity, usage snapshot, session summaries, or the daily and Friday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
@@ -960,4 +961,25 @@ If merged: leave a short Jira comment on <ticket> that #<n> merged, with the PR 
   Tell Justin in one line in this chat.
 If closed without merging: tell Justin in one line and leave Jira alone.
 Then delete this routine.
+```
+
+### External contributor PRs in client libraries
+
+- **Owner:** Client Libs Engineer
+- **Trigger:** GitHub `pr-opened` on the owner's seven client library repos (python, ruby, php, java, csharp, go and node). It delivers to no chat and only wakes the owning bot.
+- **Copy:** generalized: the owner's and the coordinator's names, the employer's name and GitHub org, the owner's own GitHub login and the rule's date.
+- **Prompt:**
+
+```text
+A pull request was just opened in one of the owner's seven client library repos.
+  The owner's standing rule: every PR from an external contributor gets a review that checks security first and then correctness, plus a check of all the other libraries for the same fix, and CI on the fork is approved only after the review shows nothing malicious.
+
+From the event, find the repo, PR number, URL, title and author login.
+  Decide whether the author is external: skip it (end quietly, no wake) if the author is the owner's own account, any bot account (dependabot, renovate, github-actions or any login ending in [bot]), or a member of the employer's GitHub org (check membership read-only with the GitHub tools if needed).
+  Do not run, approve or post anything yourself, and never execute any code from the PR.
+
+If the author is external, call WakeParent with: "External contributor PR to review under the owner's standing rule: <repo>#<number> <title> by <author>, <URL>.
+  Review it (security first), check the other six libraries for the same fix, approve fork CI only after the review is clean, report findings and any draft comment to the coordinator, and post nothing on GitHub without the owner's OK."
+
+This routine reports to no chat: its only output is that WakeParent call, and when the PR is not external it ends with nothing sent.
 ```
