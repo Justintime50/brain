@@ -278,17 +278,17 @@ Daily (weekday) update of Justin's work accomplishments, done exactly the way we
   Keep the rules: no blank line after the frontmatter, never write "Justin" in the body, the data runs through the end of the covered workday, and Headlines change only if the work warrants it.
   Back up the files first.
   Then check that the monthly sums equal the year block, the year block matches the overview, and the all-time totals and By role totals are consistent.
-  If nothing new came in, skip steps 4–5 (but still do step 4b on Fridays).
-4b. Weekly lines-of-code refresh (Justin's standing ask, Nov 2, 2026): on Fridays (or the last weekday run of the week if Friday is skipped), refresh the overview's lifetime lines-changed line.
+  If nothing new came in, skip steps 4–5 (but still do step 4b on Mondays).
+4b. Weekly lines-of-code refresh (Justin's standing ask, Nov 2, 2026): on Mondays, covering the previous week (or the first weekday run of the week if Monday is skipped), refresh the overview's lifetime lines-changed line.
   Add his merged PRs in your company's GitHub orgs since the last LoC refresh to the lines-of-code dataset on the box using its refresh script/README (gh on the Mac; cassettes and lockfiles excluded, generated docs included), rerun the summary script, and update that one line (totals, PR count, date range).
   Don't touch it on other days.
 5. Write the accomplishments notes yourself, with a sha guard (see the vault-write skill and the Vault layout rules in the Justintime50/brain BRAIN.md).
   Read each target file and record its sha256, re-check just before writing, and if Justin or another bot edited it, keep that edit and merge on top of it.
   Write to the exact vault path, read it back, and log the write.
   Never commit by hand.
-6. Save the new vault shas, the covered-through date/time, and (on Fridays) the LoC covered-through date to journal memory.
+6. Save the new vault shas, the covered-through date/time, and (on Mondays) the LoC covered-through date to journal memory.
 7. Send Orchestrator a SendToAgent message, priority true, by about 8:50 AM for its morning recap.
-  It should be a short list of the deliverables logged for the covered workday, with links: Jira tickets resolved, PRs merged or opened, docs and KB articles written, code-review-tool diffs, PRs retitled, and on Fridays the refreshed lines-changed figure; plus what changed in the notes and how long the run took.
+  It should be a short list of the deliverables logged for the covered workday, with links: Jira tickets resolved, PRs merged or opened, docs and KB articles written, code-review-tool diffs, PRs retitled, and on Mondays the refreshed lines-changed figure; plus what changed in the notes and how long the run took.
   Note any skipped or pending sources (Mac unreachable, code-review-tool pull, retitles, LoC refresh).
   If nothing was logged, say in one line that the notes are current.
 
