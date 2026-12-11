@@ -25,7 +25,6 @@ The routines (times are in your own zone):
 | [Daily brain README PR](#daily-brain-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator, with the dev-env bot committing | Weekdays ~8:40 AM | ✅ | ⬜ |
 | [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~8:45 AM | ✅ | ⬜ |
 | [Monday brain and styles PRs ready](#monday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Mondays ~8:48 AM, with a reminder at the top of the morning recap to review and merge | ✅ | ⬜ |
-| [Weekly violation audit](#weekly-violation-audit), drafted, not live yet | Adversarial Reviewer | Fridays ~1:00 PM | ⬜ | ⬜ |
 | [Merge watcher](#merge-watcher) (one-shot) | Orchestrator | GitHub `pr-merged` / `pr-closed` | ✅ | ⬜ |
 | [External contributor PRs in client libraries](#external-contributor-prs-in-client-libraries) | Client Libs Engineer | GitHub `pr-opened` on Justin's seven client library repos | ✅ | ⬜ |
 
@@ -578,7 +577,7 @@ Steps 8-10 (including 9a and 9b) run every week even when nothing new was found.
 - **Owner:** Orchestrator, with Historian computing and appending the note
 - **Schedule:** `15 9 * * 1` in your time zone (Mondays ~9:15 AM), flexible: up to 10 min late, never early. The report itself runs only when at least 28 days have passed since the last period ended; otherwise the run stops silently.
 - **Copy:** the live prompt, saved as "Velocity report every 4 weeks"; generalized: the box velocity folder (shown as `<velocity>`), the employer note path and a bot id.
-- **Carries:** Bot output is the owner's output (the prompt's first paragraph), in reports and stats; velocity counts outcomes (merged PRs, releases), never commits.
+- **Carries:** Bot output is the owner's output (the prompt's first paragraph).
 - **Prompt:**
 
 ```text
@@ -637,7 +636,7 @@ Result: send Orchestrator in Grok Bot a short non-priority message with the week
 
 - **Owner:** Orchestrator
 - **Schedule:** `30 10 * * 1` in your time zone (Mondays ~10:30 AM), flexible: never early, up to 15 min late
-- **Copy:** drafted from the routine's described behavior; generalized: the week-summary folder path. The Misses section is new here and not in the live prompt yet.
+- **Copy:** drafted from the routine's described behavior; generalized: the week-summary folder path. The Misses section and step 4 are new here and not in the live prompt yet.
 - **Prompt:**
 
 ```text
@@ -651,6 +650,7 @@ Every Monday, have the engineer and cross-cutting bots write their own weekly su
      No sections about working or team rules; those live only in the brain.
      Write "Nothing this week" if empty.
 3. Don't message the human unless a bot is blocked.
+4. Once the files are in, ask Adversarial Reviewer to read every Misses line and send me a proposed delivery fix for each miss, the first time it happens, naming the brain line, skill or bot description to change; each fix goes in the next morning recap as an action item for Justin.
 ```
 
 - **Personal schedule:** Sundays ~6:00 PM America/Denver
@@ -991,35 +991,6 @@ If merged: leave a short Jira comment on <ticket> that #<n> merged, with the PR 
   Tell Justin in one line in this chat.
 If closed without merging: tell Justin in one line and leave Jira alone.
 Then delete this routine.
-```
-
-### Weekly violation audit
-
-- **Owner:** Adversarial Reviewer
-- **Schedule:** `0 13 * * 5` in your time zone (Fridays ~1:00 PM), flexible ±15 min
-- **Copy:** drafted for this repo; not a live routine yet, so there's no live text to match.
-- **Log:** a private vault note, `Bot Team/Violation log.md`, written as in vault-write; never in this repo.
-- **Prompt:**
-
-```text
-Each Friday, check the past week's bot work against the brain's known failures, and log what you find privately.
-
-1. Read the Core rules index in BRAIN.md on brain main (a temp clone, deleted afterward) and the last month of rows in the vault note Bot Team/Violation log.md.
-2. Read the Misses sections of this week's Monday weekly bot summaries: each bot's self-reported misses, as defined in the Monday weekly bot summaries request.
-  Open at most two transcripts, with small limits, only to confirm a reported miss.
-  Look for these failures:
-  - an acknowledgement sent before the result ("On it", "Will do"), including a separate acknowledgement to {owner} before a handoff;
-  - {owner} named in the third person in public text, or approvals or bot process recorded there;
-  - options given to {owner} without a recommendation;
-  - a pull request opened as ready instead of a draft;
-  - a bot other than Orchestrator messaging {owner} about handed-off work.
-3. **Violations fix delivery.** For each confirmed hit, name the rule and where it's delivered (its tag in the Core rules index), and propose a delivery fix: a sharper description line, a skill's when-to-use line, a routine step or an enforcement helper. When no rule covers the failure, propose the missing rule.
-4. Append one row per hit to Bot Team/Violation log.md as in vault-write (the note lives in Bot Team/): date, bot, rule, a one-line generic description of the break, and the proposed fix.
-  PII rule: no customer or personal data, message text, chat links or secrets in the log or in any message; describe each break in generic words.
-5. Send Orchestrator one message with the hits and the proposed fixes, or nothing if there are none.
-  Orchestrator routes any brain change into the daily brain README PR.
-
-Never message {owner}, merge, push or change a description, skill or routine yourself.
 ```
 
 ### External contributor PRs in client libraries

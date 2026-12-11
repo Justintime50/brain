@@ -113,9 +113,9 @@ These steps build the team described in [The current team](TEAM.md#team-structur
 3. **Lock down tools.** In global settings, turn off the connector tools listed in [Connectors to set up](#connectors-to-set-up), set your time zone so every bot reports times in your zone, and turn on auto-update when idle. If you register a phone, give it "ask", not "always".
 4. **Vault.** Create a private git repo for your Obsidian vault and clone it on your computer. Install the Obsidian Git plugin, and set it to auto commit, push and pull every 5 minutes, plus pull on open.
 5. **Check your computer.** Confirm `gh auth status` shows your account, your SSH key works, your repos are where you expect, and the vault from step 4 syncs with Obsidian Git.
-6. **Orchestrator.** Rename your primary bot to Orchestrator, send its [description](TEAM.md#ready-to-paste-descriptions) as a message and ask it to remember it, then send it the standing rules from this guide to save to memory.
-7. **Specialists.** Create the other bots in this order: Historian → the engineer bots → Researcher → Adversarial Reviewer. Historian comes early because it keeps the vault (shared index pages, the rules file, git sync and a daily audit); other bots write their own notes directly (see [Vault layout](BRAIN.md#vault-layout)). The reviewer depends on the others. For each bot, create it with its name and picture (see [Profile pattern](#profile-pattern)), send its description as the bot's first message and ask it to remember it, leave the label empty, turn on notifications for agent updates, then send it its rules and tell it to save them to memory.
-8. **Team-wide rules.** Each rule is defined once and tagged with where it's delivered ([How rules reach bots](BRAIN.md#how-rules-reach-bots)). Run `scripts/build-brain.sh -w` and put each bot's generated `Always-on:` block from [TEAM.md](TEAM.md#ready-to-paste-descriptions) in its description word for word; the rest reach bots through the [handoff](.agents/skills/handoff/SKILL.md), [git-pr](.agents/skills/git-pr/SKILL.md) and other shared skills, saved live from this repo, and the routines.
+6. **Orchestrator.** Rename your primary bot to Orchestrator, send its [description](TEAM.md#ready-to-paste-descriptions), with the [Always-on](BRAIN.md#always-on) lines pasted in, as a message and ask it to remember it; rules reach it through Always-on, skills and routines, not memory.
+7. **Specialists.** Create the other bots in this order: Historian → the engineer bots → Researcher → Adversarial Reviewer. Historian comes early because it keeps the vault (shared index pages, the rules file, git sync and a daily audit); other bots write their own notes directly (see [Vault layout](BRAIN.md#vault-layout)). The reviewer depends on the others. For each bot, create it with its name and picture (see [Profile pattern](#profile-pattern)), send its description as the bot's first message and ask it to remember it, leave the label empty, and turn on notifications for agent updates; its rules reach it through its description, skills and routines, not memory.
+8. **Team-wide rules.** Each rule is defined once, grouped by how it reaches bots ([How rules reach bots](BRAIN.md#how-rules-reach-bots)). Paste the [Always-on](BRAIN.md#always-on) lines into every description word for word, followed by each bot's role lines from [TEAM.md](TEAM.md#ready-to-paste-descriptions); the rest reach bots through the [handoff](.agents/skills/handoff/SKILL.md), [git-pr](.agents/skills/git-pr/SKILL.md) and other shared skills, saved live from this repo, and the routines.
 9. **Shared skills.** Ask Orchestrator to save each of the twelve [shared skills](BRAIN.md#shared-skills-worth-copying) as a shared skill, replacing the examples with your own repos and tracker.
 10. **Routines.** Ask the owning bot to create each of the [routines](ROUTINES.md#routine-list) with the schedule or trigger in the table, starting with the morning nudge, which carries the morning recap, and the daily brain README PR.
 11. **Smoke test.** Give each bot one harmless, read-only task. For example: Historian lists the vault, an engineer runs `gh pr list` or `git status` in its repo, Orchestrator summarizes your inbox and one Slack thread, and Researcher answers one sourced question.
@@ -129,14 +129,14 @@ Each bot has a name, a picture, an optional label (leave it empty) and a descrip
 
 1. **What it owns.** Name the repos, systems or folders.
 2. **How work reaches it, and where results go.** Usually "from Orchestrator, back to Orchestrator".
-3. **Guardrails.** Its generated `Always-on:` block, word for word: the [principles](BRAIN.md#always-on) it needs on every turn, about 15 lines.
+3. **Guardrails.** The shared [Always-on](BRAIN.md#always-on) lines, word for word, plus its own role lines.
 4. **Lane boundaries.** Who owns the neighboring areas, so it can flag crossover instead of doing it.
 
 A shape that works for engineer avatars is the same icon in a different color per engineer, with a distinct icon for each cross-cutting bot. That makes the bot list easy to scan.
 
 If your bots start without descriptions, have the coordinator draft each one from that bot's chat history. Comparing the drafts shows overlapping duties; give each duty a single owner.
 
-Keep longer standing rules in the bot's memory as separate rules rather than in its description. After creating a bot, send it its rules and tell it to save them to memory.
+Keep rules out of the bot's memory: memory holds facts and state, and rules reach the bot through its description, skills and routines.
 
 ## Connectors to set up
 
