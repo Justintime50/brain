@@ -59,7 +59,7 @@ Verify before sending (Justin's rule, 2026-11-25): every claim about current sta
   Drop anything already resolved, and leave out anything you can't verify.
 
 Jira hygiene check (do this before writing): in [your company]'s Jira ([the Jira site], project <KEY>, [its board]), find <KEY> tickets updated since the last run by Justin's account (the account the bots act through) that are either not assigned to Justin or not in the board's current active sprint, closed tickets included.
-  Fix each one by assigning it to Justin and adding it to the active sprint, then re-read it to confirm.
+  Fix only tickets that are work Justin authorized (he asked a bot to do or track that ticket's work, or it is his own work): assign each to Justin, add it to the active sprint, then re-read it to confirm. A ticket the account only touched for something else, such as adding a Slack message or other context, stays as it is (Justin's rule, 2026-12-11).
   Exceptions, never fix or flag: tickets Justin explicitly told us to leave unassigned or off-sprint, including [tickets migrated off the board] and the Blocked tickets he unassigned ([specific <KEY> tickets]), and tickets he only re-ranked himself.
   This assignee and sprint fix is the only Jira change this run may make.
 
