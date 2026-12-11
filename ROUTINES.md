@@ -637,7 +637,7 @@ Result: send Orchestrator in Grok Bot a short non-priority message with the week
 
 - **Owner:** Orchestrator
 - **Schedule:** `30 10 * * 1` in your time zone (Mondays ~10:30 AM), flexible: never early, up to 15 min late
-- **Copy:** drafted from the routine's described behavior; generalized: the week-summary folder path. The Misses section and step 4 are new here and not in the live prompt yet.
+- **Copy:** drafted from the routine's described behavior; generalized: the week-summary folder path.
 - **Prompt:**
 
 ```text
