@@ -36,7 +36,7 @@ This repo does three jobs at once:
 
 ## Results
 
-These figures compare two periods with the bot team against the 12 and 4 weeks before it, as weekly averages: prior 12 weeks Jul 29 to Oct 20, prior 4 weeks Sep 23 to Oct 20, first 20 days Oct 21 to Nov 9, and latest 4 weeks Nov 10 to Dec 7, 2026.
+These figures (measured from GitHub across every org and personal repo, bot work counted as mine) compare two periods with the bot team against the 12 and 4 weeks before it, as weekly averages: prior 12 weeks Jul 29 to Oct 20, prior 4 weeks Sep 23 to Oct 20, first 20 days Oct 21 to Nov 9, and latest 4 weeks Nov 10 to Dec 7, 2026.
 
 | Metric | Prior 12 weeks | Prior 4 weeks | First 20 days | Latest 4 weeks |
 | --- | --- | --- | --- | --- |

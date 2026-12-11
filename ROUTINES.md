@@ -29,7 +29,7 @@ The routines (times are in your own zone):
 | [External contributor PRs in client libraries](#external-contributor-prs-in-client-libraries) | Client Libs Engineer | GitHub `pr-opened` on Justin's seven client library repos | ✅ | ⬜ |
 
 
-**Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Done-notes filing, Daily vault audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff. Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (end-of-day recap, accomplishments, feedback, velocity, usage snapshot, session summaries, or the daily and Friday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
+**Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Done-notes filing, Daily vault audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff. Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (accomplishments, feedback, velocity, usage snapshot, session summaries, or the daily and Monday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
 
 Only the owning bot can read a routine's prompt back, so the [routine reference](#routine-reference) keeps each one's full prompt, schedule and owner, and the daily brain run updates it whenever a routine changes. Copies name credentials only by location.
 
@@ -311,7 +311,7 @@ Mac wait (Justin, Dec 9, 2026): the vault is on his Mac.
   First check it answers a trivial Shell command.
   If it doesn't, wait in the run, re-checking about every 5 minutes (use AwaitShell to wait, never shell sleep) for up to 60 minutes, then skip and tell Orchestrator the audit was skipped (the next run covers it).
 
-Where notes go (Justin, Dec 7, 2026; wins over any older BRAIN.md wording): inbox/ is only for decisions, plans and projects not done yet; a note documenting finished work goes straight to projects/<repo>/ (or projects/general/) with status: done; working rules and bot process never become vault notes (they live only in the brain).
+Where notes go (Justin, Dec 7, 2026): inbox/ is only for decisions, plans and projects not done yet; a note documenting finished work goes straight to projects/<repo>/ (or projects/general/) with status: done; working rules and bot process never become vault notes (they live only in the brain).
 
 1. Review the vault commits since the last audit against the Vault layout rules in the Justintime50/brain BRAIN.md and the rule above: required frontmatter, filenames and folders.
   `Bot Team/` and `Feedback/` are approved root folders.
@@ -681,7 +681,7 @@ Grok Bot input: transcripts are no longer read; that was too costly.
 Schedule: the main run is Monday around 10am in their time zone, with at most one fallback a day at noon, Tuesday through Friday.
   Nothing runs hourly or after 5 PM.
 
-Where notes go (Justin, Dec 7, 2026; wins over any older wording): inbox/ is only for decisions, plans or projects that are not done yet, so the human can find them.
+Where notes go (Justin, Dec 7, 2026): inbox/ is only for decisions, plans or projects that are not done yet, so the human can find them.
   A note documenting work that is already finished goes straight to projects/<repo>/ (or projects/general/ for cross-repo work) with status: done, never to inbox/.
   Decide per note from its content plus a live check of its linked PRs (gh on the computer) and tickets (issue-tracker connector): all merged/closed and resolved means done; anything still open or pending a decision means inbox/ with status: needs-review.
 
@@ -724,7 +724,7 @@ Ground rules: I'm Historian, the vault's keeper.
    - Link each note from its repo index note with the matching label, and create a new index note (status: done) in projects/ when a repo is new.
    - Repo naming: each repo gets its own name in repo:.
      A note that spans several repos uses general.
-   - Follow the Vault layout rules in BRAIN.md (the vault's AGENTS.md is only a pointer to it), except where "Where notes go" above is newer.
+   - Follow the Vault layout rules in BRAIN.md (the vault's AGENTS.md is only a pointer to it).
 4. Record the processed sessions in the state file, plus a marker showing this week's Pass 1 is done.
   Delete any temp files you create on the computer.
 
