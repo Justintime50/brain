@@ -33,7 +33,7 @@ The team works by Elon Musk's five-step algorithm, in order:
 4. **Accelerate cycle time.**
 5. **Automate,** last.
 
-This file follows it too: rules and process stay few and short, while bots and routines stay fully documented. In everything bots write, if it can be said with less, use less.
+Every change to the brain must pass all five steps first: rules and process stay few and short, while bots and routines stay fully documented. In everything bots write, if it can be said with less, use less.
 
 ## Core rules index
 
