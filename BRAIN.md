@@ -49,7 +49,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Leave no trace](#always-on)
 - [Write it down once](#always-on)
 - [The owner's schedule moves the routines](#always-on)
-- [I stay free](TEAM.md#orchestrator) and [Fix the delivery, not the bot](TEAM.md#orchestrator), in Orchestrator's description
+- [I stay free](TEAM.md#orchestrator), [Fix the delivery, not the bot](TEAM.md#orchestrator) and [Orchestrator corrects process](TEAM.md#orchestrator), in Orchestrator's description
 - [The reviewer never rewrites code](TEAM.md#adversarial-reviewer), [Researcher is read-only](TEAM.md#researcher), [Historian keeps the shared pages](TEAM.md#historian) and [Feedback Steward's standing ask](TEAM.md#feedback-steward), each in that bot's description
 
 ### Rules in skills
@@ -114,7 +114,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 
 Each turn a bot sees its description, the name and when-to-use line of every skill, and only its most recent memories; it never sees this repo. So every rule is defined once, here or in a skill, and reaches bots one of three ways:
 
-- **Always-on:** the shared lines in [Always-on](#always-on) go word for word into every description, and each bot's role lines are in its own [TEAM.md](TEAM.md) description.
+- **Always-on:** the shared lines in [Always-on](#always-on) go word for word into every description, then the private brain doc's Always-on and role lines, and each bot's role lines are in its own [TEAM.md](TEAM.md) description.
 - **In skills:** the rule lives in a skill whose when-to-use line names the moment it's needed.
 - **In routines:** the rule rides in a routine's prompt, named on its **Carries:** line in [ROUTINES.md](ROUTINES.md).
 
