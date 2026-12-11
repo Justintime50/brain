@@ -26,7 +26,7 @@ The coordinator's message gives both ranges (`<old>..<new>`). Run steps 1–5 fr
 ## The coordinator's run
 
 1. Read the sync state file: the ISO week of the last sync and the brain and styles main shas it synced to. If this week's sync is done, stop quietly.
-2. If last week's rolling brain or styles PR (the one marked ready) is still open, tell the owner in one line, with its link, to merge it so the sync can run, then stop. Re-check on later runs and sync once it merges.
+2. If last week's rolling brain or styles PR (the one marked ready) is still open, stop quietly: its merge starts the sync, and the coordinator's Monday morning recap carries the merge reminder.
 3. Run steps 1–4 for your own memory. If both diffs are empty, record the week and stop quietly.
 4. Send every bot one sync message with both ranges, asking each to run this skill's steps from its own last-synced shas.
 5. Record this ISO week and the new shas in the sync state file.

@@ -1,9 +1,9 @@
 ---
-name: ticket-implement
+name: jira-ticket-implement
 description: 'Load it before any ticket write by any bot or helper (create, transition, assign, comment, link, close, triage or audit fixes), not only when implementing a ticket.'
 ---
 
-# ticket-implement
+# jira-ticket-implement
 
 **Every ticket write**, for any ticket a bot touches, including obsolete, inactionable and audit closes and tickets the human created:
 
@@ -11,7 +11,7 @@ description: 'Load it before any ticket write by any bot or helper (create, tran
 2. **Sprint.** Put the ticket in the board's current active sprint, found from the board's open sprint, and cite its name or id. Closed tickets too.
 3. **Write.** Make the change (transition, comment or link). Comments are brief and written as the human.
 4. **Read back.** Re-fetch the ticket and confirm the assignee and the current active sprint. Report the check per ticket, and fix either one before reporting if it's wrong.
-5. **Handoffs.** Any brief that hands ticket work to another bot or helper says "load ticket-implement before any ticket write" and pastes steps 1–4, because helpers don't see the sender's memory.
+5. **Handoffs.** Any brief that hands ticket work to another bot or helper says "load jira-ticket-implement before any ticket write" and pastes steps 1–4, because helpers don't see the sender's memory.
 
 If the tracker has no "Won't Do" transition, close as Done with a comment saying why.
 

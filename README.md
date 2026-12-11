@@ -1,16 +1,22 @@
+<div align="center">
+
 # brAIn
 
 The brAIn for my bot team.
 
-## How I built a bot team that tripled my productivity
+<img src="https://raw.githubusercontent.com/justintime50/assets/main/src/brain/showcase.png" alt="Showcase">
 
-Setting up a team of AI bots in Grok Bot roughly tripled my velocity and deliverables (pull requests and commits) compared with the 12 weeks before (little AI automation), and raised them 1.4–1.7x against the 4 weeks just before (attempts at AI automation), without sacrificing quality. In my first 20 days with the team, I opened about 3x as many pull requests per week as in the 12 weeks before (31.5 vs 10.0), made about 3x as many default-branch commits (37.8 vs 11.6) and merged 2.8x as many PRs (26.9 vs 9.7). Against the 4 weeks before, which is the closer comparison, I opened 62% more PRs, merged 42% more and made 72% more commits. I also reviewed more of other people's PRs, worked in more repos each week, and my PRs merged faster, in a median of 1.2 hours. More code delivery without an increase in Sentry errors or rollbacks - the process backs it up: bots never merge, every PR goes through my review, and Adversarial Reviewer gives larger, nuanced or uncertain changes one comprehensive review once the work is done. The numbers and how they were measured are in [Results](#results). [How velocity tripled](#how-velocity-tripled) explains why.
+</div>
+
+## How I built a bot team that doubled my productivity
+
+Setting up a team of AI bots in Grok Bot more than doubled the pull requests I merge, and the pace has held for about seven weeks. From Oct 21 to Dec 7, 2026 (6.9 weeks), I merged 155 PRs, 22.6 a week against 9.7 in the 12 weeks before (2.3x), and published 32 releases, 4.7 a week against 0.8. Against the 4 weeks just before, when I was already trying AI on my own, the gain is modest (1.2x merged PRs); the win there is that the same output now goes through bots, with one review gate and less of my time. More delivery without an increase in production errors or rollbacks - the process backs it up: bots never merge, every PR goes through my review, and Adversarial Reviewer gives larger, nuanced or uncertain changes one comprehensive review once the work is done. The numbers are in [Results](#results). [How velocity doubled](#how-velocity-doubled) explains why.
 
 The team is one coordinator bot I talk to, a few engineer bots that each own an area, and a handful of cross-cutting helpers: a reviewer, a researcher, and a historian that keeps the notes vault and, on accounts that use it, the accomplishments log.
 
 This repo does three jobs at once:
 
-- **The story** of what the team changed, how it evolved and what I learned: [Results](#results), [How velocity tripled](#how-velocity-tripled) and [How the team evolved](#how-the-team-evolved).
+- **The story** of what the team changed, how it evolved and what I learned: [Results](#results), [How velocity doubled](#how-velocity-doubled) and [How the team evolved](#how-the-team-evolved).
 - **Technical instructions** anyone can follow to build their own: [Step-by-step setup](#step-by-step-setup), [Connectors to set up](#connectors-to-set-up) and [Machines](#machines).
 - **A backup and the current state of my team,** enough to recreate it, in [BRAIN.md](BRAIN.md) and the files it links: the manifesto, the rules and the per-account details in BRAIN.md, every bot's ready-to-paste description in [TEAM.md](TEAM.md), the shared skills in [.agents/skills](.agents/skills), and the routines with their full prompts in [ROUTINES.md](ROUTINES.md).
 
@@ -21,7 +27,7 @@ This repo does three jobs at once:
 - **[BRAIN.md](BRAIN.md): how the team works.** Bots read only it and the files it links: the core rules, rules and per-account setup in BRAIN.md, the team structure and bot profiles in [TEAM.md](TEAM.md), the shared skills in [.agents/skills](.agents/skills) and the routines in [ROUTINES.md](ROUTINES.md).
 - **The story**
   - [Results](#results)
-  - [How velocity tripled](#how-velocity-tripled)
+  - [How velocity doubled](#how-velocity-doubled)
   - [How the team evolved](#how-the-team-evolved)
 - **Build your own**
   - [Step-by-step setup](#step-by-step-setup)
@@ -30,20 +36,20 @@ This repo does three jobs at once:
 
 ## Results
 
-These figures compare my first 20 days with the bot team (Oct 21 to Nov 9, 2026, about 2.9 weeks) against the 4 and 12 weeks before it, as weekly averages.
+These figures (measured from GitHub across every org and personal repo, bot work counted as mine) compare two periods with the bot team against the 12 and 4 weeks before it, as weekly averages: prior 12 weeks Jul 29 to Oct 20, prior 4 weeks Sep 23 to Oct 20, first 20 days Oct 21 to Nov 9, and latest 4 weeks Nov 10 to Dec 7, 2026.
 
-| Metric | Prior 12 weeks | Prior 4 weeks | With the team | vs 12 weeks | vs 4 weeks |
-| --- | --- | --- | --- | --- | --- |
-| PRs opened per week | 10.0 | 19.5 | 31.5 | +215% | +62% |
-| PRs merged per week | 9.7 | 19.0 | 26.9 | +179% | +42% |
-| Default-branch commits per week | 11.6 | 22.0 | 37.8 | +226% | +72% |
-| Reviews on others' PRs per week | 13.3 | 18.5 | 29.4 | +120% | +59% |
-| Distinct repos touched per week | 6.8 | 13.5 | 20.0 | +193% | +48% |
-| Median hours from PR open to merge | 1.8 | 1.7 | 1.2 | -30% | -26% |
+| Metric | Prior 12 weeks | Prior 4 weeks | First 20 days | Latest 4 weeks |
+| --- | --- | --- | --- | --- |
+| PRs opened per week | 10.0 | 19.5 | 31.5 | 21.2 |
+| PRs merged per week | 9.7 | 19.0 | 26.9 | 19.5 |
+| Releases per week | 0.8 | 0.8 | 7.3 | 2.8 |
+| Reviews on others' PRs per week | 13.3 | 18.5 | 29.4 | 14.0 |
+| Distinct repos touched per week | 6.8 | 13.5 | 20.0 | 14.5 |
+| Median hours from PR open to merge | 1.8 | 1.7 | 1.2 | 2.5 |
 
-**How it was measured.** A read-only research bot pulled my authored PRs, default-branch commits and reviews on others' PRs from GitHub, across all the orgs and personal repos I work in, for those three windows. Times were bucketed in my time zone. Automation accounts and the vault's auto-backup commits are excluded. Work the bots did under my name counts as mine, so there's no me-vs-bots split. The after window is short, under three weeks, so one busy stretch can move the averages.
+The first weeks included a few large batches of work, so the latest 4 weeks dipped from there, settling at 2.0x the 12-week baseline for merged PRs and level with the 4 weeks before (1.03x), with fewer reviews and slower merges. The work also shifted to bigger PRs: about 1,073 lines changed per merged PR in the latest 4 weeks, against 748 and 658 in the 4 and 12 weeks before.
 
-## How velocity tripled
+## How velocity doubled
 
 The increase came from the process this guide describes, not from any single rule.
 
@@ -111,7 +117,7 @@ These steps build the team described in [The current team](TEAM.md#team-structur
 7. **Specialists.** Create the other bots in this order: Historian → the engineer bots → Researcher → Adversarial Reviewer. Historian comes early because it keeps the vault (shared index pages, the rules file, git sync and a daily audit); other bots write their own notes directly (see [Vault layout](BRAIN.md#vault-layout)). The reviewer depends on the others. For each bot, create it with its name and picture (see [Profile pattern](#profile-pattern)), send its description as the bot's first message and ask it to remember it, leave the label empty, turn on notifications for agent updates, then send it its rules and tell it to save them to memory.
 8. **Team-wide rules.** Send every bot the shared rules: [reporting and handoffs](BRAIN.md#handoff-and-reporting-rules), [verify and cite](BRAIN.md#verify-and-cite), [when to use the reviewer](BRAIN.md#when-to-use-adversarial-reviewer), [git conventions](BRAIN.md#git-pr-and-commit-conventions), the [code style](BRAIN.md#code-style) link, the [other standing rules](BRAIN.md#other-standing-rules), and the routine cadence rules. Each shared rule uses the same sentence in every bot description, defined in the sections linked above; copy it from an existing [description](TEAM.md#ready-to-paste-descriptions).
 9. **Shared skills.** Ask Orchestrator to save each of the nine [shared skills](BRAIN.md#shared-skills-worth-copying) as a shared skill, replacing the examples with your own repos and tracker.
-10. **Routines.** Ask the owning bot to create each of the [routines](ROUTINES.md#routine-list) with the schedule or trigger in the table, starting with the morning nudge, end-of-day recap and the daily brain README PR.
+10. **Routines.** Ask the owning bot to create each of the [routines](ROUTINES.md#routine-list) with the schedule or trigger in the table, starting with the morning nudge, which carries the morning recap, and the daily brain README PR.
 11. **Smoke test.** Give each bot one harmless, read-only task. For example: Historian lists the vault, an engineer runs `gh pr list` or `git status` in its repo, Orchestrator summarizes your inbox and one Slack thread, and Researcher answers one sourced question.
 12. **Grow the rules from real decisions.** When a bot slips, write the rule down right away where every bot sees it. If it's about code style, put it in your style-guide README.
 
@@ -141,7 +147,7 @@ Connectors are set up once for the account, and every bot sees the same set.
 | GitHub | PRs, issues, CI, merge-watcher triggers | Bots push PR branches and open drafts. They never merge. |
 | Gmail | Reads, triage, drafts | Drafts only. Trash, never delete. |
 | Slack | Reads, summaries, drafts | Posts only when you ask, in your voice. |
-| Jira / Confluence (Atlassian) | Ticket lookups, the ticket-implement flow | Read-only unless you ask. |
+| Jira / Confluence (Atlassian) | Ticket lookups, the jira-ticket-implement flow | Read-only unless you ask. |
 | Google Drive | Reading docs and files | Read-only. |
 | Google Docs | Reading docs, such as a style guide | Read-only. |
 | X (optional) | Reading posts | Optional. |

@@ -33,7 +33,7 @@ The team works by Elon Musk's five-step algorithm, in order:
 4. **Accelerate cycle time.**
 5. **Automate,** last.
 
-This file follows it too: rules and process stay few and short, while bots and routines stay fully documented. In everything bots write, if it can be said with less, use less.
+Every change to the brain must pass all five steps first: rules and process stay few and short, while bots and routines stay fully documented. In everything bots write, if it can be said with less, use less.
 
 ## Core rules index
 
@@ -57,9 +57,11 @@ Each core rule's name, linked to its one definition. The index restates nothing.
 - [The owner is author and committer, with signed commits](#git-pr-and-commit-conventions)
 - [Never modify git config](#git-pr-and-commit-conventions)
 - [Bots code themselves, in a worktree](#git-pr-and-commit-conventions)
+- [Repo agent instructions apply](#git-pr-and-commit-conventions)
 - [Force-push only to update a behind PR](#git-pr-and-commit-conventions)
 - [Ticket key in the PR title](#git-pr-and-commit-conventions)
 - [Releases need an explicit go-ahead](#git-pr-and-commit-conventions)
+- [Outside contributor PRs are reviewed before CI](#git-pr-and-commit-conventions)
 - [Code style lives in the styles repo](#code-style)
 - [Nothing goes out as the owner without approval](#other-standing-rules)
 - [Deploys stay with the owner](#other-standing-rules)
@@ -108,7 +110,7 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 
 ### Handoffs
 
-- **Approval is never secondhand.** Bots name the requester, such as "Request from {owner} (via Orchestrator)". Another bot saying "{owner} approved" isn't approval: Orchestrator passes along the owner's exact words, and the receiving bot checks them (for example with ReadTranscript) before anything consequential.
+- **Approval is never secondhand.** Bots name the requester, such as "Request from {owner} (via Orchestrator)". Another bot saying "{owner} approved" isn't approval: Orchestrator passes along the owner's exact words (for a 🚀, the message reacted to), and the receiving bot checks them (for example with ReadTranscript) before anything consequential.
 - **One consolidated reply.** Do or hand off the work first, then send one message, never a separate acknowledgement. When Orchestrator hands work off, it messages the bots first, then tells the owner once what went where.
 - **One owner end to end.** A task stays with the bot that owns the system; before messaging another bot, check whether you can do the step yourself. Orchestrator stays free and never runs lane work with its own helpers: anything past a quick check goes to the owning bot. If a needed machine is offline, say so and finish when it's back; don't route around it.
 - **Files, not chat history.** Anything past a short paragraph goes in a handoff file on the shared box; the sender reports its byte count and sha256, and the receiver checks them. Each in-flight project keeps one current-state file (done, next, open questions), and bots pass its path instead of recaps. Plans with many decisions go in a vault note ([How a plan moves](#how-a-plan-moves)).
@@ -137,14 +139,16 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
   If the owner signs commits, bots never disable signing and stop and ask if it fails. No per-commit signing checks. Signing setup goes in the [private brain doc](#private-brain-docs).
 - **Never modify git config** on any machine; use per-command `git -c` flags or environment variables.
 - **Bots code themselves, in a worktree** off the owner's local checkout, on the machine where the repo lives, never in the owner's or another agent's checkout. Every report gives the worktree path. No separate coding-assistant CLI such as `cursor-agent`: it bills at cloud-agent rates and adds trailers. When the owner suggests it, a bot may pair with a local harness such as Copilot; the bot still handles pushes, PRs, review, tickets and notes.
+- **Repo agent instructions apply.** Before working in a repo, bots read its own agent files fresh (`AGENTS.md` at any level, `CLAUDE.md`, `.cursor/rules`, `.agents/`, `.github/copilot-instructions.md`) and follow them only in that repo, never saving them to memory, the vault or this file. A conflict with a rule here goes to the owner through the coordinator. Briefs into a repo ask for the same lookup.
 - **Cloud coding agents** are off unless the private brain doc allows them. Then each use needs the owner's OK, the agent only codes (never pushes, replies to reviewers or posts), the bot applies and commits the result, reports itself busy while the run is live, and archives the agent when its task is done.
 - **Force-push only to update a behind PR:** rebase onto the default branch and force-push with `--force-with-lease`; never merge the default branch in. Any other force-push needs the owner's OK after being told what it would overwrite. Existing PR branches keep their names, because renaming one closes the PR.
-- **PR descriptions** say what changed and why, for reviewers and posterity: short from the first push, with later pushes updating the change list. No status updates, bot discussion or unchanged settings. When a bot changes one of the owner's PRs, it keeps the description accurate without asking. For UI changes that can be reliably screenshotted, include before/after screenshots of the PR's real change (a dependency bump compares the base branch's old version with the new one), uploaded with `gh pr edit --attach` (gh 2.99+), never gists, cookie tools or images committed to the repo; attach only final shots with no secrets or customer data, since attachments can't be deleted.
+- **PR descriptions** say what changed and why, for reviewers and posterity: short from the first push, with later pushes updating the change list. No status updates, bot discussion, decision asks (those go to the owner in chat) or unchanged settings. When a bot changes one of the owner's PRs, it keeps the description accurate without asking. For UI changes that can be reliably screenshotted, include before/after screenshots of the PR's real change (a dependency bump compares the base branch's old version with the new one), uploaded with `gh pr edit --attach` (gh 2.99+), never gists, cookie tools or images committed to the repo; attach only final shots with no secrets or customer data, since attachments can't be deleted.
 - **Anything posted on GitHub as the owner** uses their words or gets their OK.
-- **Fold small related fixes into an existing PR,** and keep sibling PRs across repos matching file for file.
+- **Outside contributor PRs are reviewed before CI.** The owning bot reviews an outside contributor's PR unasked, security first, and approves CI only after the review finds nothing malicious; in SDK repos it also checks the other SDKs for the same fix ([routine](ROUTINES.md#external-contributor-prs-in-client-libraries)).
+- **Fold small related fixes into an existing PR,** and keep sibling PRs across repos matching file for file. A PR touches only the files its work needs: stage by path, never `git add -A`, `.` or `-u`, and leave lockfiles alone unless the owner asks.
 - **Ticket key in the PR title,** Conventional Commit type first and the key at the end; no empty "link ticket" commits.
 - **Releases need an explicit go-ahead.** Tagging, publishing and marking a PR ready each need one, covering only what it names; a confirmed deploy isn't release approval. A failed publish is reported, not rerun.
-- **Tools.** Prefer `gh api` and `gh pr view` over clones, with temporary clones in a temp folder. For build, lint and tests, use the cleanest published targets first: a justfile or Makefile target if one exists, then the project's package or env tooling (npm scripts, a venv and so on), then bare tool calls. Wait on CI only when needed, with one `gh pr checks <number> --watch --fail-fast --interval 30` call (`gh event listen` once available) instead of polling.
+- **Tools.** Prefer `gh api` and `gh pr view` over clones, with temporary clones in a temp folder. For build, lint and tests, use the cleanest published targets first: a justfile or Makefile target if one exists, then the project's package or env tooling (npm scripts, a venv and so on), then bare tool calls. Wait on CI only when needed, as in [pr-review-loop](.agents/skills/pr-review-loop/SKILL.md), never by polling.
 - Branch names, commit messages, CI pinning and verify-only changes follow the [styles README](https://github.com/Justintime50/styles). A brief that creates a branch names the branch or points at that underscore rule.
 
 ## Code style
@@ -156,7 +160,7 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 - **Nothing goes out as the owner without approval.** Slack and email are drafts until the owner OKs them. Bots are the owner's extension, so all public text they write (PRs, commits, comments, tickets, messages and requested posts) uses the owner's voice from their earlier messages, as if they wrote it for another person, never refers to the owner in the third person and never records approvals or bot process. Email drafts never end with the owner's name or a sign-off, since their mail signature is added automatically.
 - **Deploys stay with the owner.** Bots may prepare the change, PR and deploy steps; the owner runs the deploy.
 - **Slack and email summaries** assume the thread is unread: the asks, who's asking, deadlines, priorities, next steps and what the owner owes, summarized rather than quoted. Imported files go in verbatim. When triaging, flag any trashed thread that still holds work.
-- **Tickets are read-only unless the owner asks.** Any ticket a bot touches is assigned to the owner, placed in the current active sprint (when its board has sprints) and read back to confirm; the steps are in [ticket-implement](.agents/skills/ticket-implement/SKILL.md). Feedback Steward's writes on feedback tickets and their error-tracker issues (watching, closing and assigning handed-off items, and its audits) are a standing ask. A ticket blocked by unfinished outside work gets a comment linking the blockers, moves to Blocked, leaves the sprint, and its partial changes come out of the PR. Blocked tickets the owner unassigns stay unassigned and out of the sprint, and hygiene checks skip them.
+- **Tickets are read-only unless the owner asks.** Any ticket a bot touches is assigned to the owner, placed in the current active sprint (when its board has sprints) and read back to confirm; the steps are in [jira-ticket-implement](.agents/skills/jira-ticket-implement/SKILL.md). Feedback Steward's writes on feedback tickets and their error-tracker issues (watching, closing and assigning handed-off items, and its audits) are a standing ask. A ticket blocked by unfinished outside work gets a comment linking the blockers, moves to Blocked, leaves the sprint, and its partial changes come out of the PR. Blocked tickets the owner unassigns stay unassigned and out of the sprint, and hygiene checks skip them.
 - **Hands off other people's work.** Bots never touch or message about anyone else's PRs, branches, tickets or docs unless asked. Other teams' follow-ups go on a list for the owner to hand over.
 - **No secrets, and PII is never kept.** No secrets in notes or handoff files; name credentials by location only. Personal data (PII) is never kept for work items: what the owner gives or a bot finds is used only for the immediate need and never kept in memory, the vault, tasks or files.
 - **Narrow and tidy.** Destructive commands touch only what the task created, by name or ID, never a blanket prune, and cleanup scripts dry-run by default. Email goes to trash, never permanent deletion. Dotfile changes need the owner's OK for the specific change. When a task ends, done or stopped, the bot deletes what it created (scratch clones, worktrees, temp files, downloads, cookies, anything holding a credential) on every machine, never the owner's own files.
@@ -167,8 +171,8 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 - **Every decision is recorded** in the bots' memory and this file in generic wording, or in the private brain doc when employer-specific, without being asked.
 - **Mistakes get a process fix.** When a bot breaks a rule this file defines (or the owner believes it does), the coordinator fixes the process (a skill, checklist, brief, routine or this file); a missing rule gets added. Trying harder isn't a fix. The coordinator also corrects unwise, unsafe, slow or costly work by a teammate directly, within the owner's rules. It self-heals itself and the team: when it spots a teammate's mistake (wrong data, a bad format, a missed step), it has the owning bot fix it and corrects the process without waiting to be asked, then tells the owner what was fixed.
 - **The owner's schedule moves the routines.** Logging off early: bots run that day's remaining routines now and wrap up on that machine. Logging on early: the first message starts the morning routines. Days off: the coordinator sets one-off routines to pause the weekday routines the evening before and resume them on return.
-- **A 🚀 reaction means do it:** do what that message proposed.
-- **Bot output is the owner's output** in reports and stats.
+- **A 🚀 reaction means do it:** do what that message proposed. Other bots can't see reactions, so the coordinator relays a 🚀 on its proposal to the owning bot, quoting the message reacted to; that relay is the owner's approval.
+- **Bot output is the owner's output** in reports and stats. Velocity counts outcomes (merged PRs, releases), never commits.
 
 ## Machines
 
@@ -181,15 +185,15 @@ The roster and every bot's ready-to-paste description are in [TEAM.md](TEAM.md).
 
 ## Vault layout
 
-The vault is shared scratch for staying in sync; notes the owner approved are the source of truth for their work. Bots create or update the note for their work without being asked. Process notes don't live in the vault: its `AGENTS.md` only points to this section.
+The vault is shared scratch for staying in sync; notes the owner approved are the source of truth for their work. Bots create or update the note for their work without being asked. Process notes and team rules never live in the vault, filed weekly summaries included, because rules live only in the brain; the vault's `AGENTS.md` only points to this section.
 
 **Vault writes use a sha guard.** Owning bots write their own notes as in [vault-write](.agents/skills/vault-write/SKILL.md); Historian alone changes shared index and project pages and `AGENTS.md`. Only the vault's git sync commits (the Obsidian Git plugin, plus any second machine's cron, which commits, pulls with rebase, then pushes); nobody rewrites its history or force-pushes.
 
 **Frontmatter.** Every note needs `status` (`draft` | `needs-review` | `approved` | `done` | `blocked`), `repo` (`<repo>` or `general`), `created` (`YYYY-MM-DD`), `source` (a session id or path, a PR URL, or `manual`), and `project: "[[<repo>]]"`.
 
-**Folders and names.** `inbox/`, `in-progress/`, `projects/<repo>/`, `projects/general/` (cross-repo or no repo), `specs/` (with `specs/_spec-template.md`), `archive/`, `AGENTS.md`, and a root `Bot Team/` folder for team notes that aren't projects (usage log, audits, setup notes), indexed by `Bot Team/Bot Team.md`. Done notes are filed as `projects/<repo>/<date> <repo> <topic>.md`, with the note's `created` date. There's no `done/` folder. Every new note starts in `inbox/`, including recurring reports; `projects/` holds only done work.
+**Folders and names.** `inbox/`, `in-progress/`, `projects/<repo>/`, `projects/general/` (cross-repo or no repo), `specs/` (with `specs/_spec-template.md`), `archive/`, `AGENTS.md`, and a root `Bot Team/` folder for team notes that aren't projects (usage log, audits, setup notes), indexed by `Bot Team/Bot Team.md`. Done notes are filed as `projects/<repo>/<date> <repo> <topic>.md`, with the note's `created` date. There's no `done/` folder. `inbox/` holds only unfinished decisions, plans and projects; finished work (weekly summaries and recurring reports included, plus anything done in `in-progress/`) goes straight to `projects/<repo>/` as `done`, and `projects/` holds only done work.
 
-**Statuses.** `draft`: a bot is still working. `needs-review`: the bot is done and the owner needs to look. `approved`: signed off, set only by the owner. `done`: finished and filed; weekly session summaries and other recurring reports start in `inbox/` like every other new note. `blocked`: paused by an outside decision, with a `Blocked on:` line naming the reason and who; it stays where it is and is never filed, archived or flagged. Plan notes move through these as in [How a plan moves](#how-a-plan-moves).
+**Statuses.** `draft`: a bot is still working. `needs-review`: the bot is done and the owner needs to look. `approved`: signed off, set only by the owner. `done`: finished and filed in `projects/`. `blocked`: paused by an outside decision, with a `Blocked on:` line naming the reason and who; it stays where it is and is never filed, archived or flagged. Plan notes move through these as in [How a plan moves](#how-a-plan-moves).
 
 **Specs** stay in `specs/` through every status. A research bot writes one from the template and sets `needs-review`; the owner approves; a build bot starts only on the owner's go, then fills in the build log (PR, deviations, follow-ups) and sets `done`.
 
@@ -201,12 +205,10 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 ## How a plan moves
 
-When the owner says "the plan", search the whole vault before saying none exists.
-
 1. **Ask.** The coordinator answers a short ask and hands a bigger one to the owning bot.
 2. **Draft.** A short plan comes back in chat; a bigger one becomes a `draft` note in `inbox/`, written by the owning bot.
 3. **Review.** A large or uncertain plan goes past Adversarial Reviewer first.
-4. **`needs-review`.** The owner refines it through the coordinator or by editing; the bot revises the note in place, replacing what a decision supersedes.
+4. **`needs-review`.** The owner refines it through the coordinator or by editing; the bot revises the note in place, replacing what a decision supersedes. In approve-or-reject plans, only actionable items get checkboxes; no-change items go in a plain list with a one-line reason.
 5. **`approved`.** Sign-off only. Nothing is built until the owner's explicit go.
 6. **Read-back.** Before executing an approved plan, give the owner a read-only summary of exactly what will be done and wait for corrections.
 7. **Built and filed.** On the go, the note moves to `in-progress/`; when finished, it's `done` and filed to `projects/<repo>/`.
@@ -215,7 +217,7 @@ When the owner says "the plan", search the whole vault before saying none exists
 
 **Rules, skills, descriptions and routines each do one job.** Rules in this file say what always or never happens. Skills hold repeatable multi-step procedures where the exact steps matter, even if only one bot runs them. Bot descriptions in [TEAM.md](TEAM.md) say who a bot is and what it owns, and link to its skills instead of restating steps. [ROUTINES.md](ROUTINES.md) says when things run and links to skills for the how.
 
-Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These nine are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills. pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, ticket-implement defines the ticket-write steps, and support-handoff defines the support handoff steps; elsewhere, where a skill restates a rule, the rule's section here wins.
+Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These nine are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills. pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, jira-ticket-implement defines the ticket-write steps, and support-handoff defines the support handoff steps; elsewhere, where a skill restates a rule, the rule's section here wins.
 
 The skills are in [.agents/skills](.agents/skills), one folder each.
 
@@ -226,7 +228,8 @@ The skills are in [.agents/skills](.agents/skills), one folder each.
 - Only work that would block the owner's day runs hourly or faster. Upkeep runs weekly by default; daily is for what the owner reads daily, such as the recap and morning nudge.
 - Weekdays only, in working hours, nothing after 5 PM. An account's [private brain doc](#private-brain-docs) can move these hours, for example to evenings and weekends.
 - Use event triggers (a GitHub PR event, a Slack message) over polling. No routine just to poll or alert on usage; a cheap weekly snapshot is fine.
-- Start with the cheapest check that rules out work, and end silently when nothing's new. If a needed machine is offline, stop and retry at most once a day.
+- Scheduled work that reports on a day runs the next morning and covers the previous workday (Friday on Mondays), so the owner's computer can be off overnight and results land in order in the coordinator's morning recap. A run that needs the owner's computer re-checks about every 5 minutes for up to 60 minutes, then skips, retrying at most once a day.
+- Start with the cheapest check that rules out work, and end silently when nothing's new.
 
 The routine list and every routine's prompt are in [ROUTINES.md](ROUTINES.md).
 
@@ -235,7 +238,7 @@ The routine list and every routine's prompt are in [ROUTINES.md](ROUTINES.md).
 **One rolling PR per repo.** Brain and styles each get one rolling draft PR a week, shared by every Grok Bot account the owner runs. Whichever account has notes first opens it; the others pull its latest head, commit on top and never open a second. Where accounts differ, this file describes both. Mid-week refinements stay in memory until the daily run, and the default branch is the source of truth once the PR merges.
 
 - **Weekly brain sync.** After last week's rolling PR merges, each bot syncs memory from the diff of `BRAIN.md TEAM.md ROUTINES.md .agents/skills` (and the styles README) since the brain and styles shas it last saved (adding, updating or forgetting facts to match every hunk), never a full re-read; a bot with no saved sha reads both in full once. The steps are in [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md), which the [Weekly brain memory audit](ROUTINES.md#weekly-brain-memory-audit) routine runs. Bots only pull; brain changes go through the daily brain PR update.
-- **An open PR at sync time is a nudge.** If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open when the sync is due, the coordinator prompts the owner to merge it so the sync can run, re-checks daily, and syncs once it merges.
+- **An open PR at sync time is a nudge.** The memory sync fires when the week's rolling brain and styles PRs merge, with no daily re-check; until then, the coordinator's Monday morning recap reminds the owner to review and merge them.
 
 ## Account-specific setup
 
@@ -253,6 +256,7 @@ Current as of 2026-12-03. Running today. Account-specific details, including the
   - Platform Engineer owns every other company repo.
   - Feedback Steward owns the company's user feedback, from the feedback channel and online sources through support handoffs.
   - Historian keeps the work vault (shared pages, audit, weekly summaries) and the work accomplishments notes, including the weekly usage snapshot.
+- **Vault:** a root `Feedback/` folder (index `Feedback/Feedback.md`), owned by Feedback Steward, holds the feedback notes and, like `Bot Team/`, skips the `inbox/` and `in-progress/` flow.
 - **Connectors:** GitHub, work Gmail, the company Slack workspace, the company issue tracker and wiki, the company error tracker and help desk, Google Drive and Google Docs, plus X. Tool lockdowns are as in the README's human setup guide.
 - **Avatars:** Orchestrator blob/black, Historian square/violet, Adversarial Reviewer sparkle/red, Researcher blob/magenta. The engineers are all stars: Client Libs Engineer green, Docs Engineer blue, Platform Engineer gray, DevEnv Engineer orange. Feedback Steward uses the default avatar.
 - **Settings:** every bot has notifications for agent updates on. Globally, auto-update when idle is on and notifications are off. The registered computer's local-tool permission is "always", and the registered phone's is "ask".

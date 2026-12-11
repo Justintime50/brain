@@ -1,6 +1,6 @@
 ---
 name: client-library-release
-description: 'Use when a library needs a version bump, changelog entry and release, for one library or several.'
+description: 'Use when a library needs a version bump, changelog entry and release, for one library or several, including thanking external contributors once it ships.'
 ---
 
 # client-library-release
@@ -12,3 +12,4 @@ description: 'Use when a library needs a version bump, changelog entry and relea
 5. Send it through the review loop, and get the human's words before it's marked ready or merged.
 6. Tagging, the GitHub release and publishing need the human's explicit go-ahead. Report release links and registry versions afterward. Report odd registry dist-tags rather than changing them.
 7. Before releasing: on the default branch, CI green, the tag doesn't exist yet, and every version location is correct. Create the GitHub release under your account, with a `v` tag, the changelog entry as the body, marked latest, and never as a draft or prerelease. Let CI publish. You handle registry auth and dist-tags. Releases for several libraries can run in parallel once these checks pass.
+8. After the release publishes, draft one short thank-you in the owner's voice for each external contributor's issue or PR (anyone outside the owner and the bot team) that the changelog entry, the release's PRs or recent related issues link, saying it shipped in [vX.Y.Z](<release link>) and updating picks it up. Send the drafts for the owner's OK before posting.
