@@ -12,7 +12,6 @@ The routines (times are in your own zone):
 | [Weekly brain memory audit](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Orchestrator | On the merge of the rolling brain and styles PRs (work); daily ~6:00 PM, runs once a week (personal) | ✅ | ✅ |
 | [Slack open-loop sweep](#slack-open-loop-sweep) | Orchestrator | Weekdays ~8:30 AM, before the recap | ✅ | ⬜ |
 | [Done-notes filing](#done-notes-filing) ([done-notes-filing](.agents/skills/done-notes-filing/SKILL.md)) | Orchestrator, with Historian filing (work); Historian (personal) | Weekdays ~8:35 AM (work); Saturdays ~2:00 PM (personal) | ✅ | ✅ |
-| [End-of-day recap (retired)](#end-of-day-recap-retired) | Orchestrator | Retired 2026-12-09, replaced by the morning recap | ⬜ | ⬜ |
 | [Daily accomplishments update](#daily-accomplishments-update) | Historian | Weekdays ~8:30 AM, covering the previous workday, before the recap | ✅ | ⬜ |
 | [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~8:30 AM, covering the previous workday (work); every day ~8:30 PM (personal) | ✅ | ✅ |
 | [Weekly brain sync, each bot](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Every bot | On the coordinator's sync message | ✅ | ✅ |
@@ -216,10 +215,6 @@ Weekly filing of finished notes in Justin's personal Obsidian vault, obsidian-pe
   If nothing was filed or skipped, end quietly.
   Nothing from this run goes to Justin directly.
 ```
-
-### End-of-day recap (retired)
-
-Retired on 2026-12-09: the [morning recap](#morning-nudge) replaced it and now covers the previous workday.
 
 ### Daily accomplishments update
 
