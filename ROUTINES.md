@@ -577,13 +577,14 @@ Steps 8-10 (including 9a and 9b) run every week even when nothing new was found.
 - **Owner:** Orchestrator, with Historian computing and appending the note
 - **Schedule:** `15 9 * * 1` in your time zone (Mondays ~9:15 AM), flexible: up to 10 min late, never early. The report itself runs only when at least 28 days have passed since the last period ended; otherwise the run stops silently.
 - **Copy:** the live prompt, saved as "Velocity report every 4 weeks"; generalized: the box velocity folder (shown as `<velocity>`), the employer note path and a bot id.
-- **Carries:** Bot output is the owner's output (the prompt's first paragraph).
+- **Carries:** Bot output is the owner's output, and velocity counts outcomes (merged PRs, releases), never commits (the prompt's first paragraph).
 - **Prompt:**
 
 ```text
 Every 4 weeks, Justin wants a velocity row added to his Velocity report by Historian.
   The report is <velocity>/Velocity.md, mirrored to the vault note [accomplishments folder]/Velocity.md, and the rerun queries are in <velocity>/README.md.
   Bot output counts as Justin's.
+  Velocity counts outcomes (merged PRs, releases), never commits.
 
 This fires every Monday.
   Check the end date of the last period row in <velocity>/Velocity.md.
