@@ -16,7 +16,7 @@ The routines (times are in your own zone):
 | [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~8:30 AM, covering the previous workday (work); every day ~8:30 PM (personal) | ✅ | ✅ |
 | [Weekly brain sync, each bot](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Every bot | On the coordinator's sync message | ✅ | ✅ |
 | [User-feedback intake](#user-feedback-intake) | Feedback Steward | Slack message in the feedback channel; weekdays 8 AM–5 PM, held otherwise | ✅ | ⬜ |
-| [Weekly user feedback scan](#weekly-user-feedback-scan) | Feedback Steward | Mondays ~8:00 AM | ✅ | ⬜ |
+| [Weekly user feedback scan](#weekly-user-feedback-scan) | Feedback Steward | Mondays ~8:00 AM, flexible ±15 min; results in its own chat | ✅ | ⬜ |
 | [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:15 AM; runs only when 28 days have passed) | ✅ | ⬜ |
 | [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Mondays ~8:30 AM, covering the prior week | ✅ | ⬜ |
 | [Weekly session summaries](#weekly-session-summaries) | Historian | Mondays ~10:00 AM, with a Tue–Fri noon fallback | ✅ | ⬜ |
@@ -424,7 +424,7 @@ Where results go: send nothing in this Grok Bot chat for normal adds.
 
 - **Owner:** Feedback Steward
 - **Schedule:** `0 8 * * 1` in your time zone (Mondays ~8:00 AM), flexible ±15 min
-- **Copy:** generalized: the routine's name, company and product names, internal channels, issue-tracker, help-desk and error-tracker names, project keys, account and bot ids, other teams' tickets, repo names, paths, machine ids, source URLs and the time zone are placeholders.
+- **Copy:** generalized: the routine's name, company and product names, internal channels, issue-tracker, help-desk and error-tracker names, project keys, account and bot ids, other teams' tickets, repo names, social account pages and channel ids, paths, machine ids, source URLs and the time zone are placeholders.
 - **Prompt:**
 
 ```text
@@ -437,7 +437,7 @@ Weekly scan for new public online feedback about [your company] (problems, frict
   This routine stays weekly (Justin dropped the plan to make it daily, 2026-12-03).
   Be conservative: never drop scope Justin didn't explicitly remove.
 
-Each run does six things: (A) gather new online chatter from X, Trustpilot, Reddit, G2, GitHub and Stack Overflow and append it to the feedback note (steps 1-7), (A2) summarize [your support channel] and [your help desk] patterns (step 4), (B) audit doneness of the user-feedback queues (step 8), (C) audit that issue-tracker and error-tracker assignees match (step 9), (D) keep Justin a watcher on every feedback ticket (step 9a), and (E) keep the patterns note current (step 9b).
+Each run does six things: (A) gather new online chatter from X, Trustpilot, Reddit, G2, GitHub, Stack Overflow, Hacker News, Bluesky, YouTube and the company's own social accounts (Facebook, Instagram, LinkedIn, YouTube, Threads, X) and append it to the feedback note (steps 1-7), (A2) summarize [your support channel] and [your help desk] patterns (step 4), (B) audit doneness of the user-feedback queues (step 8), (C) audit that issue-tracker and error-tracker assignees match (step 9), (D) keep Justin a watcher on every feedback ticket (step 9a), and (E) keep the patterns note current (step 9b).
   The queues are the feedback project <KEY> in [your issue tracker] (issue-tracker connector), the user-feedback issues in [your error tracker] (error-tracker connector), and [another team]'s tickets listed in the note's "## Follow up" section.
   Leave [the owner's separate-effort ticket] and its error-tracker issue out of B and C entirely.
 
@@ -447,10 +447,11 @@ The feedback note: `Feedback/General [your company] Feedback Workspace.md` in th
   Always load the vault-write skill and use its change-guard (sha guard, read back, verify) for every note write, and keep header counts matching the entries.
 
 PII rule (Justin): names, emails, handles and other customer identities are used only for the immediate need and never retained in memory, the vault, tasks, files (including the tracker and state file) or reports.
+  This covers social DMs and comments too: paraphrase only, no profile links, DM threads get a location never a link or thread ID, and any tool-result or screenshot copies holding DM text are deleted after the run.
 
 Rules: read only, except appending to the feedback note, updating the patterns note (step 9b), your own box state, and the issue-tracker and error-tracker writes that steps 8, 9 and 9a allow.
   Never post, reply, react, comment, or contact anyone; the only message besides the chat line is the step 10 report to Orchestrator.
-  Never fix anything, hand items to engineer bots, or draft replies.
+  Never fix anything, hand items to engineer bots, or draft replies (Justin turned drafts off for all sources, 2026-12-09).
   Never invent items; every item must come from something you actually read.
   Dates are in your time zone.
   Look only at what's new since the last run.
@@ -459,8 +460,9 @@ Rules: read only, except appending to the feedback note, updating the patterns n
   Check that it's reachable first.
   If it's offline, stop quietly with no message and don't update any state.
 1. Read the state file [state file path].
-  It holds last_checked_utc and seen_post_ids for X, plus per-source last_checked and seen ids for the other sources.
+  It holds last_checked_utc and seen_post_ids for X, plus per-source last_checked and seen ids for the other sources (including facebook, instagram, linkedin, youtube, threads, bluesky and hn).
   A source checked for the first time starts at [start time].
+  For Bluesky, HN and YouTube, seen ids are public post IDs or URLs; for DMs the state holds only the watermark, never thread IDs, names or handles.
 2. Read Justin's ticks in the note and record each item's decision (approved, rejected or pending) in [tracker path].
   Only record decisions; don't act on them.
 3. Gather new actionable items from each source since its last check:
@@ -475,6 +477,33 @@ Rules: read only, except appending to the feedback note, updating the patterns n
    - Reddit: search the web for new threads about [your company], then read them.
    - Status page ([your status page], public incidents JSON): only to match items to incidents.
      List a new incident only if users reported its impact.
+   - Hacker News (mentions only): Algolia search_by_date with the quoted company name as the query (typoTolerance=false), new stories and comments since the last check.
+   - Bluesky (mentions only; the company has no account): Bluesky's public searchPosts API for the company name, sorted by latest, new posts since the last check.
+     Drop posts about unrelated uses of the name.
+   - YouTube public mentions: YouTube search for the company name sorted by upload date (videos by others about the company, e.g. integration tutorials); new uploads since the last check.
+   - The company's own social accounts: run step 3a.
+3a. Socials (Justin, 2026-12-09; gather only).
+  The company's official accounts: Facebook ([your Facebook page]) and Instagram ([your Instagram page]) (both via Meta Business Suite, business.facebook.com), LinkedIn ([your LinkedIn page]), YouTube ([your YouTube channel]), Threads ([your Threads profile]), X ([your X account], covered by the X bullet in step 3).
+  For each, gather three things since its last check: (1) DMs, (2) comments on our posts, (3) posts elsewhere that mention the company (a question, a problem, a misunderstanding, an integration attempt or other substantive chatter; skip competitor marketing, unrelated uses of the name and noise).
+  Browser checks go to a browser subagent on the box browser (load the box-desktop skill first); brief it to view only, never sign in, and delete any screenshots or copies holding DM text afterward.
+   - Facebook + Instagram: in the box browser, if signed in as Justin, open Meta Business Suite Inbox.
+     Read Messenger and Instagram Direct, Facebook comments and Instagram comments, and @mentions/tags.
+     View only: read from the list and preview pane where possible; never reply, react, like, hide, archive, assign or mark done.
+   - LinkedIn: in the box browser, if signed in as Justin, open the Page admin ([your LinkedIn Page admin]).
+     Read the Page inbox (if Page messaging is on), notifications for comments on Page posts, and Mentions.
+     Then run one signed-in content search for the company name, sorted by latest, first page only.
+     View only.
+   - YouTube: read the channel RSS feed ([your channel RSS feed]) for new videos.
+     In the box browser, if signed in as Justin with a channel role, open YouTube Studio > Comments.
+     View only.
+     (YouTube has no DMs.)
+   - Threads: read the public profile for new posts and visible replies.
+     The account has been dormant since Jan 2025; note it if it becomes active.
+   - X: DMs can't be read with the public tools.
+     Replies to our posts and mentions come from the step 3 X bullet.
+   - Justin grants site access one site at a time as he works out what each needs.
+     If a sign-in is missing or expired, a checkpoint/2FA appears, or a view can't be read reliably, skip that part, never try to sign in, leave its watermark unchanged, and list it in the step 10 report under "couldn't reliably gather" with the reason.
+     Don't ask or push Justin for sign-ins.
 4. Awareness only: Slack [your support channel] (read-only, approved by Justin) and [your help desk] (its connector, Justin's read-only sign-in; read tools only such as search, count and get ticket, tickets created since the last check; never create, update, comment, tag or assign anything in this routine).
   The support team handles these, so they aren't actionable for Justin: no tracker rows, checkboxes or items.
   Summarize only high-level patterns: top recurring topics with rough counts, how support typically responds or resolves them, and notable shifts from earlier weeks.
@@ -482,12 +511,14 @@ Rules: read only, except appending to the feedback note, updating the patterns n
 5. Dedupe each new item against everything in the note (by link) and the tracker.
   Add each remaining item as a tracker row using the plan's row format, decision "pending".
   No identities in the tracker.
+  For DMs, which have no public link, dedupe by platform + conversation start time (your time zone) + topic paraphrase, and keep only those in the tracker (no names, handles or thread IDs).
 6. If there's at least one new item or a support summary, append to the note (vault-write, sha guard, read back, verify):
    - Every new feature request, of any kind, goes in "## Feature requests (triage separately)".
-     Each other item goes in the matching theme section using the existing line format: one paraphrased line with source, date, area, a type tag and direct link, followed by nested `- [ ] approve` and `- [ ] reject`.
+     Each other item, including step 3a social DMs, comments and mentions, goes in the matching theme section using the existing line format: one paraphrased line with source, date, area, a type tag and direct link, followed by nested `- [ ] approve` and `- [ ] reject`.
+     For DMs, which have no link, give the location instead (e.g. "Business Suite inbox, Messenger").
      Reply-only items say where the reply would go.
      Add a new theme section only if none fits.
-     Update the header counts.
+     Update the header counts, adding new sources to the per-source list as they first appear.
    - For the support channel and help-desk patterns, add a dated `### Week of <YYYY-MM-DD of this Monday>` subsection, no checkboxes, under the note's Support landscape section (create it at the end if missing).
    - Never edit, reorder or remove existing lines, Justin's checkmarks, or the [other team] section.
      No identities or quotes anywhere: no handles, names, emails, help-desk ticket numbers or support-channel links (issue-tracker keys are fine).
@@ -519,7 +550,7 @@ Rules: read only, except appending to the feedback note, updating the patterns n
 9b. Patterns note (E) (Justin, 2026-12-08).
   The rolling, historical patterns note `Feedback/[your company] Feedback Patterns.md` (find it by name if it moved) holds only recurring themes, closed or open, each with a plain theme, status (Outstanding, or Fixed with date and how), dated history lines and a few <KEY> keys, ordered by weight and recency under a short CEO summary.
   Every week, regardless of source:
-   - Check each new item from steps 3-4 (X, Trustpilot, Reddit, G2, GitHub, Stack Overflow and the support-channel and help-desk topic counts) and every <KEY> item added to the feedback note since the last run against it.
+   - Check each new item from steps 3-4 (X, Trustpilot, Reddit, G2, GitHub, Stack Overflow, Hacker News, Bluesky, YouTube, the step 3a socials and the support-channel and help-desk topic counts) and every <KEY> item added to the feedback note since the last run against it.
      If one fits an existing pattern, add a dated "grown" history line and update its count.
      Start a new pattern only when at least 3 separate reports share a theme.
      One-offs never go in.
@@ -531,11 +562,11 @@ Rules: read only, except appending to the feedback note, updating the patterns n
      Refresh the CEO summary and the "as of" date.
      Use the vault-write change-guard.
      No identities or quotes.
-10. Report to Orchestrator in Grok Bot (SendToAgent, [Orchestrator id]), priority true only if something needs Justin's confirmation: items closed (with sources), items that look done but belong to someone else (with sources), assignees copied, mismatches or unmappable people, the count of tickets Justin was added to as a watcher (plus failures), and any pattern that became Fixed, reopened or newly started.
-  Send nothing if B, C, D and E found nothing.
+10. Report to Orchestrator in Grok Bot (SendToAgent, [Orchestrator id]), priority true only if something needs Justin's confirmation: items closed (with sources), items that look done but belong to someone else (with sources), assignees copied, mismatches or unmappable people, the count of tickets Justin was added to as a watcher (plus failures), any pattern that became Fixed, reopened or newly started, and a short "couldn't reliably gather" list naming each site or check that was skipped or unreliable and why (no ask for sign-ins).
+  Send nothing if B, C, D and E found nothing and every source was gathered.
   Never ask Justin in this chat.
   No customer identities in the report.
-11. Delete any temp files or staged copies.
+11. Delete any temp files, staged copies, and screenshots or tool-result copies holding DM or comment text.
 
 Steps 8-10 (including 9a and 9b) run every week even when nothing new was found.
   Where results go: when items were appended, send one line to Justin in this Grok Bot chat with the note's vault path and the count appended; the only other message is the step 10 report to Orchestrator in Grok Bot; otherwise send nothing at all.
