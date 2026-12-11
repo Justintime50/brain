@@ -20,7 +20,7 @@ This repo does three jobs at once:
 - **Technical instructions** anyone can follow to build their own: [Step-by-step setup](#step-by-step-setup), [Connectors to set up](#connectors-to-set-up) and [Machines](#machines).
 - **A backup and the current state of my team,** enough to recreate it, in [BRAIN.md](BRAIN.md) and the files it links: the manifesto, the rules and the per-account details in BRAIN.md, every bot's ready-to-paste description in [TEAM.md](TEAM.md), the shared skills in [.agents/skills](.agents/skills), and the routines with their full prompts in [ROUTINES.md](ROUTINES.md).
 
-[BRAIN.md](BRAIN.md) is the single source of truth for the team's process and setup, and its backup and rebuild record. Bots read only it and the files it links, so routine reads and team syncs skip this README. Nothing outside its [Account-specific setup](BRAIN.md#account-specific-setup) is tied to one employer; wherever my setup points at a company system, it uses a placeholder such as "your company's docs repo". Code style lives in my [styles repo](https://github.com/Justintime50/styles). To change either file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
+[BRAIN.md](BRAIN.md) is the single source of truth for the team's process and setup, and its backup and rebuild record. Bots read only it and the files it links, so routine reads and team syncs skip this README. Each rule reaches bots where they act: a short Always-on block every bot description carries, the skill for the moment it's needed, or the routine that runs it. After each brain merge, a sync re-pastes changed descriptions and installs changed skills, so bots don't drop rules. Nothing outside its [Account-specific setup](BRAIN.md#account-specific-setup) is tied to one employer; wherever my setup points at a company system, it uses a placeholder such as "your company's docs repo". Code style lives in my [styles repo](https://github.com/Justintime50/styles). To change either file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
 
 ## Contents
 
@@ -72,6 +72,7 @@ The team took about three weeks to settle. The short version:
 7. **One voice, fewer gates.** Bots report everything about handed-off work to the coordinator, which distills it for you. Only engineer bots keep a one-line log in their own chats. The reviewer stopped gating everything: small, certain work skips it, and bigger work gets one review when it's done. Every claim needs a source.
 8. **One keeper, direct writes.** The vault-owner role and the accomplishments log merged into one **Historian** bot. Owning bots write their own vault notes directly; the keeper owns shared index pages and the vault's rules file, and audits the vault daily.
 9. **Bots code themselves.** An audit of how the engineers wrote code found cloud coding agents cost about twice as much per token as the bots' own work, left most of their commits unverified, and made busy engineers look idle while runs continued in the background. One docs restructure became a day-long serial relay of cloud runs for what one scripted pass could have done. Engineer bots now write, test and commit in their own worktrees, script bulk edits, request one review once the work is done and check in at a budget limit.
+10. **Rules where bots act.** Bots see only their description, skill names and recent memories, so rules kept in memory or a long doc got dropped. Rules now ride where bots act: a short Always-on block pasted into every description, skills for the moment a rule is needed, and routine prompts. A sync after each brain merge re-pastes changed descriptions and installs changed skills, and a weekly Misses audit fixes the delivery of each broken rule the first time it happens.
 
 Lessons from that path:
 
@@ -87,7 +88,7 @@ Lessons from that path:
 - Give the notes vault a keeper for shared pages and a daily audit; owning bots write their own notes directly with a sha guard (see [Vault layout](BRAIN.md#vault-layout)).
 - Give the human one inbox and one voice: every bot's questions and reports go through the coordinator.
 - Run routines only as often as someone will act on them.
-- Write rules down right after whatever prompted them, in a place every bot reads.
+- Write rules down right after whatever prompted them, where bots act on them: the Always-on block, a skill or a routine, not memory. Simplify before automating: my first version of this built a generator and a validator to keep long copies in sync, and the smaller rebuild needed neither.
 - Let bots coordinate and code themselves in a worktree you can open; script bulk mechanical edits instead of hand-editing or relaying them to cloud runs.
 - A shared read-only researcher keeps owners shipping, as long as quick checks stay with the owner.
 - Let a merge trigger finish the ticket side; status that waits on a human to remember drifts.
