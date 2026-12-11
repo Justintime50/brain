@@ -73,7 +73,7 @@ Deliver it as up to three short messages in this order, with about a minute betw
   End with one short Jira hygiene line: what was fixed, or "Jira looked clean", or that Jira couldn't be reached.
   If there was truly no activity, make it one line, still with the Jira line.
 2. Needs you: on Mondays, start with the reminder that this week's rolling brain and styles PRs are ready to review and merge, with links and a one-line summary of each, and that the memory sync starts as soon as he merges them.
-  Then questions, widgets, approvals and drafts that I or his bots sent him and he hasn't answered, plus blockers from this morning's runs.
+  Then questions, widgets, approvals and drafts that I or his bots sent him and he hasn't answered, plus blockers from this morning's runs, plus any delivery fixes Adversarial Reviewer proposed for last week's misses, one line each.
   Most important first.
   One line each, asked so he can answer in a word, with a link where there is one.
   If there are more than about six, list the top six and say how many more are waiting.
@@ -966,15 +966,9 @@ Sync the personal bot team's memory with Justintime50/brain main by diff, at mos
   Say it once per PR; on later runs stay quiet until it merges.
   Other open PRs don't block the sync.
   If it's not Monday and no rolling PR merged since the last sync, stop quietly.
-3. Fetch both repos.
-  Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles.
-  If both are empty, record the week and stop quietly.
-   Skip anything the brain's Work and Personal checkbox columns (TEAM.md, ROUTINES.md, .agents/skills/README.md) or its Work account section mark as not applicable to the personal account, and treat text that moved between the four paths as unchanged, never as deleted.
-4. Hand the diff to Orchestrator (WakeParent) to add, update or forget its own memory facts to match every changed hunk, applying only what fits the personal account (private-brain.md wins for its own specifics), and to flag any process rule in memory that the brain files don't carry; personal specifics go to private-brain.md through Historian.
-5. Ask Orchestrator to send Historian, Software Engineer, Researcher, Adversarial Reviewer and Network Admin one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, report any memory rule the brain files don't carry, save the new shas, and reply to Orchestrator in one line.
-  A bot with no recorded sha reads those four paths and the styles README in full once (skipping Work-only items), then saves both main shas.
-6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
-7. Orchestrator tells Justin in one short message the ranges synced and what changed.
+3. Follow the brain-memory-sync skill's coordinator run.
+4. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
+5. Orchestrator tells Justin in one short message the ranges synced and what changed.
 
 Never merge, force-push or approve anything.
 ```

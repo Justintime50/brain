@@ -108,7 +108,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 
 - [Weekly brain sync](#rolling-readme-prs)
 - [An open PR at sync time is a nudge](#rolling-readme-prs)
-- [Bot output is the owner's output](ROUTINES.md#velocity-report)
+- [Bot output is the owner's output](TEAM.md#historian) ([velocity report](ROUTINES.md#velocity-report))
 
 ## How rules reach bots
 
