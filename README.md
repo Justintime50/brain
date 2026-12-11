@@ -82,7 +82,7 @@ Lessons from that path:
 - Fan-out spends more per task. Each parallel worker reads the spec, so a four-repo change costs more than doing it serially, but it finishes in about the time of one repo. Use it for multi-repo changes, not small edits.
 - Most usage comes from interactive work and bot-to-bot hops, not routines. Routines are only a few percent, so cutting hops saves more than trimming schedules. Idle bots are free.
 - Measure a team change. Compare usage and hop counts about two weeks after a reorg, and split a lane only if one area is clearly a bottleneck.
-- Keep one human approval gate. Nothing ships or posts without the human's OK; only fixes for review findings on a bot's own draft PR go straight on.
+- Keep one human approval gate. Nothing ships or posts without the human's OK; only fixes for review findings on a bot's own PR, draft or ready, go straight on.
 - A clean-context reviewer bot is worth having. Ask it what would break, not for polish.
 - Give the notes vault a keeper for shared pages and a daily audit; owning bots write their own notes directly with a sha guard (see [Vault layout](BRAIN.md#vault-layout)).
 - Give the human one inbox and one voice: every bot's questions and reports go through the coordinator.
