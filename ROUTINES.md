@@ -22,9 +22,9 @@ The routines (times are in your own zone):
 | [Weekly session summaries](#weekly-session-summaries) | Historian | Mondays ~10:00 AM, with a Tue–Fri noon fallback | ✅ | ⬜ |
 | [Monday weekly bot summaries request](#monday-weekly-bot-summaries-request) | Orchestrator | Mondays ~10:30 AM (work); Sundays ~6:00 PM (personal) | ✅ | ✅ |
 | [Monday weekly bot summaries handoff](#monday-weekly-bot-summaries-handoff) | Orchestrator | Mondays ~12:00 PM (work); Sundays ~9:00 PM (personal) | ✅ | ✅ |
-| [Daily brain README PR](#daily-brain-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator, with the dev-env bot committing | Weekdays ~3:00 PM | ✅ | ⬜ |
-| [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~3:00 PM | ✅ | ⬜ |
-| [Friday brain and styles PRs ready](#friday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Fridays ~3:15 PM | ✅ | ⬜ |
+| [Daily brain README PR](#daily-brain-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator, with the dev-env bot committing | Weekdays ~8:40 AM | ✅ | ⬜ |
+| [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~8:45 AM | ✅ | ⬜ |
+| [Monday brain and styles PRs ready](#monday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Mondays ~8:48 AM, with a reminder at the top of the morning recap to review and merge | ✅ | ⬜ |
 | [Weekly violation audit](#weekly-violation-audit), drafted, not live yet | Adversarial Reviewer | Fridays ~1:00 PM | ⬜ | ⬜ |
 | [Merge watcher](#merge-watcher) (one-shot) | Orchestrator | GitHub `pr-merged` / `pr-closed` | ✅ | ⬜ |
 | [External contributor PRs in client libraries](#external-contributor-prs-in-client-libraries) | Client Libs Engineer | GitHub `pr-opened` on Justin's seven client library repos | ✅ | ⬜ |
@@ -576,9 +576,9 @@ Steps 8-10 (including 9a and 9b) run every week even when nothing new was found.
 ### Velocity report
 
 - **Owner:** Orchestrator, with Historian computing and appending the note
-- **Schedule:** `0 9 * * 1` in your time zone (Mondays ~9:00 AM), flexible ±15 min. The report itself runs only when at least 28 days have passed since the last period ended; otherwise the run stops silently. The first run after the baseline is Monday Dec 7, 2026, covering Nov 10–Dec 6.
-- **Copy:** generalized: employer note paths (the Velocity note).
-- **Carries:** Bot output is the owner's output (the prompt's first paragraph).
+- **Schedule:** `15 9 * * 1` in your time zone (Mondays ~9:15 AM), flexible: up to 10 min late, never early. The report itself runs only when at least 28 days have passed since the last period ended; otherwise the run stops silently.
+- **Copy:** the live prompt, saved as "Velocity report every 4 weeks"; generalized: the box velocity folder (shown as `<velocity>`), the employer note path and a bot id.
+- **Carries:** Bot output is the owner's output (the prompt's first paragraph), in reports and stats; velocity counts outcomes (merged PRs, releases), never commits.
 - **Prompt:**
 
 ```text
@@ -930,34 +930,19 @@ If neither repo has an open PR with changes, do nothing.
 ### Weekly brain memory audit
 
 - **Owner:** Orchestrator
-- **Schedule:** `0 9 * * 1-5` in your time zone (weekdays ~9:00 AM), flexible ±15 min. The sync itself runs once a week, after last week's rolling PR merges.
-- **Copy:** generalized: the handoff folder path, shown as `<handoff>`.
-- **Carries:** Weekly brain sync (steps 3–7) and An open PR at sync time is a nudge (step 2).
+- **Trigger:** a group of GitHub listeners: `pr-merged` in Justintime50/brain and Justintime50/styles, allowlisted to Justintime50. The sync runs once a week, after the rolling brain and styles PRs merge.
+- **Copy:** the live prompt, saved as "Brain memory sync after merge"; generalized: the handoff folder path, shown as `<handoff>`.
+- **Carries:** Weekly brain sync and An open PR at sync time is a nudge, through the brain-memory-sync coordinator run the prompt follows.
 - **Prompt:**
 
 ```text
 Sync the bot team's memory with brain main by diff, right after Justin merges the week's rolling PRs, so it starts from a fresh, clean state.
   On 2026-12-09 he moved the review-and-merge step to Monday mornings and asked for the sync to start right after.
 
-1. Read <handoff>/brain-audit-state.md: the ISO week of the last sync and the brain and styles main shas it synced to.
-  If this week's sync is done, stop quietly.
-2. If last week's rolling brain or styles PR (the one the Friday routine marked ready) is still open, tell Justin in one line in this chat, with its link, to merge it so the sync can run, then stop.
-  Re-check on later weekday mornings and sync once it merges.
-3. Fetch both repos.
-  Update every live shared skill named by a trigger: tag in the BRAIN.md Core rules index, and every skill the diff changed, from the brain main copy: use the account's live name for it, back up the current live skill to <handoff>/<skill>-live-<date>.md, apply the account's substitutions, rewrite every repo-relative ../ link to the linked skill's live name or the file and section on brain main, save it, read it back, confirm no ../ link is left and note which are confirmed live (brain-memory-sync coordinator step 3).
-  Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles.
-  If both are empty, record the week and stop quietly.
-4. Add, update or forget my own memory facts to match every changed hunk (or the full read).
-  Flag any process rule in my memory that the brain files don't carry and the rolling PR doesn't queue for the next daily brain PR update; employer-specific items go to the private brain doc through Historian.
-  Back up my description to a handoff file, rewrite its Always-on block from my generated block in TEAM.md, remove other description lines it restates and read it back (brain-memory-sync step 4), then write my memory candidates to a handoff file without deleting anything (step 5).
-5. Send every bot one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, back up your description, then rewrite and read back its Always-on block from your generated block in TEAM.md and remove other description lines it restates (brain-memory-sync step 4), write your memory candidates to a handoff file and delete nothing yet (step 5, counting only the live skills listed here), report any memory rule the brain files don't carry, save the new shas, and reply in one line with whether lines outside your block changed (with a handoff file of the new description if so) and your candidates file's path, byte count and sha256.
-  Include the list of confirmed live skills in the message.
-  A bot with no recorded sha reads those four paths and the styles README in full once, then does brain-memory-sync steps 4–5 and saves both main shas.
-6. Once the bots reply, check each handoff file's byte count and sha256, then send Justin one decision with every bot's memory candidates, mine included.
-  Relay his approval item by item to each bot; nothing is deleted without it.
-7. Re-copy each description that changed outside its Always-on block, from its handoff file, into TEAM.md through this week's rolling brain PR, then confirm scripts/build-brain.sh reports TEAM.md current.
-8. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
-9. Tell Justin in one short message the ranges synced and what changed, or one line that nothing changed.
+This wakes when a PR merges in Justintime50/brain or Justintime50/styles.
+  Go ahead only for a rolling PR (branch `brain_updates_*` or `style_updates_*`); ignore any other merge quietly.
+  If the other repo's rolling PR is still open, stop quietly, because its merge will wake this routine again.
+  Once neither rolling PR is still open, run the sync, but at most once per merged pair (check <handoff>/brain-audit-state.md for the last range synced, and skip quietly if this merge is already covered).
 
 Follow the brain-memory-sync skill's coordinator run, with the sync state file at <handoff>/brain-audit-state.md.
 Send the per-bot sync message to every bot.
@@ -1035,4 +1020,25 @@ Each Friday, check the past week's bot work against the brain's known failures, 
   Orchestrator routes any brain change into the daily brain README PR.
 
 Never message {owner}, merge, push or change a description, skill or routine yourself.
+```
+
+### External contributor PRs in client libraries
+
+- **Owner:** Client Libs Engineer
+- **Trigger:** GitHub `pr-opened` on Justin's seven client library repos (python, ruby, php, java, csharp, go and node). It delivers to no chat and only wakes the owning bot.
+- **Copy:** generalized: the employer's name and GitHub org, Justin's own GitHub login and the rule's date.
+- **Prompt:**
+
+```text
+A pull request was just opened in one of Justin's seven client library repos.
+  Justin's standing rule: every PR from an external contributor gets a review that checks security first and then correctness, plus a check of all the other libraries for the same fix, and CI on the fork is approved only after the review shows nothing malicious.
+
+From the event, find the repo, PR number, URL, title and author login.
+  Decide whether the author is external: skip it (end quietly, no wake) if the author is Justin's own account, any bot account (dependabot, renovate, github-actions or any login ending in [bot]), or a member of the employer's GitHub org (check membership read-only with the GitHub tools if needed).
+  Do not run, approve or post anything yourself, and never execute any code from the PR.
+
+If the author is external, call WakeParent with: "External contributor PR to review under Justin's standing rule: <repo>#<number> <title> by <author>, <URL>.
+  Review it (security first), check the other six libraries for the same fix, approve fork CI only after the review is clean, report findings and any draft comment to Orchestrator, and post nothing on GitHub without Justin's OK."
+
+This routine reports to no chat: its only output is that WakeParent call, and when the PR is not external it ends with nothing sent.
 ```

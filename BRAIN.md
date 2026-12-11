@@ -70,12 +70,14 @@ Every rule's name, linked to its one definition, with exactly one delivery tag (
 - [The owner is author and committer, with signed commits](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [Never modify git config](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [Bots code themselves, in a worktree](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
+- [Repo agent instructions apply](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [Cloud coding agents](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [Force-push only to update a behind PR](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [PR descriptions](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [Fold small related fixes into an existing PR](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [Ticket key in the PR title](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [Releases need an explicit go-ahead](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
+- [Outside contributor PRs are reviewed before CI](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [Deploys stay with the owner](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [Pull before investigating](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
 - [Tools](.agents/skills/git-pr/SKILL.md) <!-- deliver: trigger:git-pr -->
@@ -84,7 +86,7 @@ Every rule's name, linked to its one definition, with exactly one delivery tag (
 - [Work where the repo lives](#machines) <!-- deliver: trigger:git-pr -->
 - [SSH](#machines) <!-- deliver: trigger:git-pr -->
 - [Review once, when it matters](.agents/skills/pr-review-loop/SKILL.md) <!-- deliver: trigger:pr-review-loop -->
-- [Tickets are read-only unless the owner asks](.agents/skills/ticket-implement/SKILL.md) <!-- deliver: trigger:ticket-implement -->
+- [Tickets are read-only unless the owner asks](.agents/skills/jira-ticket-implement/SKILL.md) <!-- deliver: trigger:jira-ticket-implement -->
 - [Vault writes use a sha guard](#vault-layout) <!-- deliver: trigger:vault-write -->
 - [Access inventory](#vault-layout) <!-- deliver: trigger:vault-write -->
 - [Frontmatter](#vault-layout) <!-- deliver: trigger:vault-write -->
@@ -195,7 +197,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 **Rules, skills, descriptions and routines each do one job.** Rules in this file say what always or never happens. Skills hold repeatable multi-step procedures where the exact steps matter, even if only one bot runs them. Bot descriptions in [TEAM.md](TEAM.md) say who a bot is and what it owns, then carry its generated `Always-on:` block ([How rules reach bots](#how-rules-reach-bots)), and link to its skills instead of restating steps. Skill when-to-use lines name the moment the skill is needed, since that line is always in view. [ROUTINES.md](ROUTINES.md) says when things run and links to skills for the how.
 
-Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These twelve are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills, and the weekly sync installs or updates the live skills from them before bots rely on them ([brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)). handoff defines handoffs and briefs, git-pr defines coding, commit, PR and release rules, pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, ticket-implement defines the ticket-write steps, support-handoff defines the support handoff steps, and slack-email-summaries defines how summaries read. Each rule is defined in one place; a skill that needs a rule defined elsewhere links to it.
+Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These twelve are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills, and the weekly sync installs or updates the live skills from them before bots rely on them ([brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)). handoff defines handoffs and briefs, git-pr defines coding, commit, PR and release rules, pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, jira-ticket-implement defines the ticket-write steps, support-handoff defines the support handoff steps, and slack-email-summaries defines how summaries read. Each rule is defined in one place; a skill that needs a rule defined elsewhere links to it.
 
 The skills are in [.agents/skills](.agents/skills), one folder each.
 

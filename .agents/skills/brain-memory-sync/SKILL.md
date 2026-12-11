@@ -35,7 +35,7 @@ The coordinator's message gives both ranges (`<old>..<new>`) and the skills now 
 ## The coordinator's run
 
 1. Read the sync state file: the ISO week of the last sync and the brain and styles main shas it synced to. If this week's sync is done, stop quietly.
-2. If last week's rolling brain or styles PR (the one marked ready) is still open, tell the owner in one line, with its link, to merge it so the sync can run, then stop. Re-check on later runs and sync once it merges.
+2. If last week's rolling brain or styles PR (the one marked ready) is still open, stop quietly: its merge starts the sync, and the coordinator's Monday morning recap carries the merge reminder.
 3. **Live skills first.** For every skill named by a `trigger:` tag in the Core rules index, and every skill the diff changed, skipping skills the account's Work or Personal column marks as unused, update the live shared skill from the brain main copy (a temp clone, as in step 1):
    - **Map the name.** Use the account's live name for the skill when it differs from the repo name (the private brain doc lists any renames), and never create a second skill under the repo name.
    - **Back it up.** Save the current live skill, frontmatter and body word for word, to `<handoff>/<skill>-live-<date>.md` before changing it.
