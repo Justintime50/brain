@@ -5,12 +5,14 @@ description: 'Load it before any ticket write by any bot or helper (create, tran
 
 # jira-ticket-implement
 
+**Tickets are read-only unless the owner asks.** A ticket that is the work the owner authorized, such as a feature ticket whose plan the owner said to execute, is assigned to the owner, placed in the current active sprint (when its board has sprints) and read back to confirm, as below. Touching a ticket for something else, such as adding a Slack message to it as context, doesn't assign it. Feedback Steward's standing ask is in [its description](../../../TEAM.md#feedback-steward). A ticket blocked by unfinished outside work gets a comment linking the blockers, moves to Blocked, leaves the sprint, and its partial changes come out of the PR. Blocked tickets the owner unassigns stay unassigned and out of the sprint, and hygiene checks skip them.
+
 **Every ticket write**, for any ticket a bot touches, including obsolete, inactionable and audit closes and tickets the human created:
 
-1. **Assignee.** Assign the ticket to the human. Look up their account id; don't guess.
+1. **Assignee.** Assign the ticket to the human when it's work the owner authorized (above); otherwise skip steps 1–2. Look up their account id; don't guess.
 2. **Sprint.** Put the ticket in the board's current active sprint, found from the board's open sprint, and cite its name or id. Closed tickets too.
 3. **Write.** Make the change (transition, comment or link). Comments are brief and written as the human.
-4. **Read back.** Re-fetch the ticket and confirm the assignee and the current active sprint. Report the check per ticket, and fix either one before reporting if it's wrong.
+4. **Read back.** Re-fetch the ticket and confirm the assignee and the current active sprint where steps 1–2 applied. Report the check per ticket, and fix either one before reporting if it's wrong.
 5. **Handoffs.** Any brief that hands ticket work to another bot or helper says "load jira-ticket-implement before any ticket write" and pastes steps 1–4, because helpers don't see the sender's memory.
 
 If the tracker has no "Won't Do" transition, close as Done with a comment saying why.

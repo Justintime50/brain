@@ -20,7 +20,7 @@ This repo does three jobs at once:
 - **Technical instructions** anyone can follow to build their own: [Step-by-step setup](#step-by-step-setup), [Connectors to set up](#connectors-to-set-up) and [Machines](#machines).
 - **A backup and the current state of my team,** enough to recreate it, in [BRAIN.md](BRAIN.md) and the files it links: the manifesto, the rules and the per-account details in BRAIN.md, every bot's ready-to-paste description in [TEAM.md](TEAM.md), the shared skills in [.agents/skills](.agents/skills), and the routines with their full prompts in [ROUTINES.md](ROUTINES.md).
 
-[BRAIN.md](BRAIN.md) is the single source of truth for the team's process and setup, and its backup and rebuild record. Bots read only it and the files it links, so routine reads and team syncs skip this README. Nothing outside its [Account-specific setup](BRAIN.md#account-specific-setup) is tied to one employer; wherever my setup points at a company system, it uses a placeholder such as "your company's docs repo". Code style lives in my [styles repo](https://github.com/Justintime50/styles). To change either file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
+[BRAIN.md](BRAIN.md) is the single source of truth for the team's process and setup, and its backup and rebuild record. Bots read only it and the files it links, so routine reads and team syncs skip this README. Each rule reaches bots where they act: a short Always-on block every bot description carries, the skill for the moment it's needed, or the routine that runs it. After each brain merge, a sync re-pastes changed descriptions and installs changed skills, so bots don't drop rules. Nothing outside its [Account-specific setup](BRAIN.md#account-specific-setup) is tied to one employer; wherever my setup points at a company system, it uses a placeholder such as "your company's docs repo". Code style lives in my [styles repo](https://github.com/Justintime50/styles). To change either file, see [the update skill](.agents/skills/update-brain-readme/SKILL.md).
 
 ## Contents
 
@@ -72,6 +72,7 @@ The team took about three weeks to settle. The short version:
 7. **One voice, fewer gates.** Bots report everything about handed-off work to the coordinator, which distills it for you. Only engineer bots keep a one-line log in their own chats. The reviewer stopped gating everything: small, certain work skips it, and bigger work gets one review when it's done. Every claim needs a source.
 8. **One keeper, direct writes.** The vault-owner role and the accomplishments log merged into one **Historian** bot. Owning bots write their own vault notes directly; the keeper owns shared index pages and the vault's rules file, and audits the vault daily.
 9. **Bots code themselves.** An audit of how the engineers wrote code found cloud coding agents cost about twice as much per token as the bots' own work, left most of their commits unverified, and made busy engineers look idle while runs continued in the background. One docs restructure became a day-long serial relay of cloud runs for what one scripted pass could have done. Engineer bots now write, test and commit in their own worktrees, script bulk edits, request one review once the work is done and check in at a budget limit.
+10. **Rules where bots act.** Bots see only their description, skill names and recent memories, so rules kept in memory or a long doc got dropped. Rules now ride where bots act: a short Always-on block pasted into every description, skills for the moment a rule is needed, and routine prompts. A sync after each brain merge re-pastes changed descriptions and installs changed skills, and a weekly Misses audit fixes the delivery of each broken rule the first time it happens.
 
 Lessons from that path:
 
@@ -82,12 +83,12 @@ Lessons from that path:
 - Fan-out spends more per task. Each parallel worker reads the spec, so a four-repo change costs more than doing it serially, but it finishes in about the time of one repo. Use it for multi-repo changes, not small edits.
 - Most usage comes from interactive work and bot-to-bot hops, not routines. Routines are only a few percent, so cutting hops saves more than trimming schedules. Idle bots are free.
 - Measure a team change. Compare usage and hop counts about two weeks after a reorg, and split a lane only if one area is clearly a bottleneck.
-- Keep one human approval gate. Nothing ships or posts without the human's OK; only fixes for review findings on a bot's own draft PR go straight on.
+- Keep one human approval gate. Nothing ships or posts without the human's OK; only fixes for review findings on a bot's own PR, draft or ready, go straight on.
 - A clean-context reviewer bot is worth having. Ask it what would break, not for polish.
 - Give the notes vault a keeper for shared pages and a daily audit; owning bots write their own notes directly with a sha guard (see [Vault layout](BRAIN.md#vault-layout)).
 - Give the human one inbox and one voice: every bot's questions and reports go through the coordinator.
 - Run routines only as often as someone will act on them.
-- Write rules down right after whatever prompted them, in a place every bot reads.
+- Write rules down right after whatever prompted them, where bots act on them: the Always-on block, a skill or a routine, not memory. Simplify before automating: my first version of this built a generator and a validator to keep long copies in sync, and the smaller rebuild needed neither.
 - Let bots coordinate and code themselves in a worktree you can open; script bulk mechanical edits instead of hand-editing or relaying them to cloud runs.
 - A shared read-only researcher keeps owners shipping, as long as quick checks stay with the owner.
 - Let a merge trigger finish the ticket side; status that waits on a human to remember drifts.
@@ -113,10 +114,10 @@ These steps build the team described in [The current team](TEAM.md#team-structur
 3. **Lock down tools.** In global settings, turn off the connector tools listed in [Connectors to set up](#connectors-to-set-up), set your time zone so every bot reports times in your zone, and turn on auto-update when idle. If you register a phone, give it "ask", not "always".
 4. **Vault.** Create a private git repo for your Obsidian vault and clone it on your computer. Install the Obsidian Git plugin, and set it to auto commit, push and pull every 5 minutes, plus pull on open.
 5. **Check your computer.** Confirm `gh auth status` shows your account, your SSH key works, your repos are where you expect, and the vault from step 4 syncs with Obsidian Git.
-6. **Orchestrator.** Rename your primary bot to Orchestrator, send its [description](TEAM.md#ready-to-paste-descriptions) as a message and ask it to remember it, then send it the standing rules from this guide to save to memory.
-7. **Specialists.** Create the other bots in this order: Historian → the engineer bots → Researcher → Adversarial Reviewer. Historian comes early because it keeps the vault (shared index pages, the rules file, git sync and a daily audit); other bots write their own notes directly (see [Vault layout](BRAIN.md#vault-layout)). The reviewer depends on the others. For each bot, create it with its name and picture (see [Profile pattern](#profile-pattern)), send its description as the bot's first message and ask it to remember it, leave the label empty, turn on notifications for agent updates, then send it its rules and tell it to save them to memory.
-8. **Team-wide rules.** Send every bot the shared rules: [reporting and handoffs](BRAIN.md#handoff-and-reporting-rules), [verify and cite](BRAIN.md#verify-and-cite), [when to use the reviewer](BRAIN.md#when-to-use-adversarial-reviewer), [git conventions](BRAIN.md#git-pr-and-commit-conventions), the [code style](BRAIN.md#code-style) link, the [other standing rules](BRAIN.md#other-standing-rules), and the routine cadence rules. Each shared rule uses the same sentence in every bot description, defined in the sections linked above; copy it from an existing [description](TEAM.md#ready-to-paste-descriptions).
-9. **Shared skills.** Ask Orchestrator to save each of the nine [shared skills](BRAIN.md#shared-skills-worth-copying) as a shared skill, replacing the examples with your own repos and tracker.
+6. **Orchestrator.** Rename your primary bot to Orchestrator, send its [description](TEAM.md#ready-to-paste-descriptions), with the [Always-on](BRAIN.md#always-on) lines pasted in, as a message and ask it to remember it; rules reach it through Always-on, skills and routines, not memory.
+7. **Specialists.** Create the other bots in this order: Historian → the engineer bots → Researcher → Adversarial Reviewer. Historian comes early because it keeps the vault (shared index pages, the rules file, git sync and a daily audit); other bots write their own notes directly (see [Vault layout](BRAIN.md#vault-layout)). The reviewer depends on the others. For each bot, create it with its name and picture (see [Profile pattern](#profile-pattern)), send its description as the bot's first message and ask it to remember it, leave the label empty, and turn on notifications for agent updates; its rules reach it through its description, skills and routines, not memory.
+8. **Team-wide rules.** Each rule is defined once, grouped by how it reaches bots ([How rules reach bots](BRAIN.md#how-rules-reach-bots)). Paste the [Always-on](BRAIN.md#always-on) lines into every description word for word, followed by each bot's role lines from [TEAM.md](TEAM.md#ready-to-paste-descriptions); the rest reach bots through the [handoff](.agents/skills/handoff/SKILL.md), [git-pr](.agents/skills/git-pr/SKILL.md) and other shared skills, saved live from this repo, and the routines.
+9. **Shared skills.** Ask Orchestrator to save each of the twelve [shared skills](BRAIN.md#shared-skills-worth-copying) as a shared skill, replacing the examples with your own repos and tracker.
 10. **Routines.** Ask the owning bot to create each of the [routines](ROUTINES.md#routine-list) with the schedule or trigger in the table, starting with the morning nudge, which carries the morning recap, and the daily brain README PR.
 11. **Smoke test.** Give each bot one harmless, read-only task. For example: Historian lists the vault, an engineer runs `gh pr list` or `git status` in its repo, Orchestrator summarizes your inbox and one Slack thread, and Researcher answers one sourced question.
 12. **Grow the rules from real decisions.** When a bot slips, write the rule down right away where every bot sees it. If it's about code style, put it in your style-guide README.
@@ -129,14 +130,14 @@ Each bot has a name, a picture, an optional label (leave it empty) and a descrip
 
 1. **What it owns.** Name the repos, systems or folders.
 2. **How work reaches it, and where results go.** Usually "from Orchestrator, back to Orchestrator".
-3. **Guardrails.** The few rules it must never break.
+3. **Guardrails.** The shared [Always-on](BRAIN.md#always-on) lines, word for word, plus its own role lines.
 4. **Lane boundaries.** Who owns the neighboring areas, so it can flag crossover instead of doing it.
 
 A shape that works for engineer avatars is the same icon in a different color per engineer, with a distinct icon for each cross-cutting bot. That makes the bot list easy to scan.
 
 If your bots start without descriptions, have the coordinator draft each one from that bot's chat history. Comparing the drafts shows overlapping duties; give each duty a single owner.
 
-Keep longer standing rules in the bot's memory as separate rules rather than in its description. After creating a bot, send it its rules and tell it to save them to memory.
+Keep rules out of the bot's memory: memory holds facts and state, and rules reach the bot through its description, skills and routines.
 
 ## Connectors to set up
 

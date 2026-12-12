@@ -59,7 +59,7 @@ Verify before sending (Justin's rule, 2026-11-25): every claim about current sta
   Drop anything already resolved, and leave out anything you can't verify.
 
 Jira hygiene check (do this before writing): in [your company]'s Jira ([the Jira site], project <KEY>, [its board]), find <KEY> tickets updated since the last run by Justin's account (the account the bots act through) that are either not assigned to Justin or not in the board's current active sprint, closed tickets included.
-  Fix each one by assigning it to Justin and adding it to the active sprint, then re-read it to confirm.
+  Fix only tickets that are work Justin authorized (he asked a bot to do or track that ticket's work, or it is his own work): assign each to Justin, add it to the active sprint, then re-read it to confirm. A ticket the account only touched for something else, such as adding a Slack message or other context, stays as it is (Justin's rule, 2026-12-11).
   Exceptions, never fix or flag: tickets Justin explicitly told us to leave unassigned or off-sprint, including [tickets migrated off the board] and the Blocked tickets he unassigned ([specific <KEY> tickets]), and tickets he only re-ranked himself.
   This assignee and sprint fix is the only Jira change this run may make.
 
@@ -73,7 +73,7 @@ Deliver it as up to three short messages in this order, with about a minute betw
   End with one short Jira hygiene line: what was fixed, or "Jira looked clean", or that Jira couldn't be reached.
   If there was truly no activity, make it one line, still with the Jira line.
 2. Needs you: on Mondays, start with the reminder that this week's rolling brain and styles PRs are ready to review and merge, with links and a one-line summary of each, and that the memory sync starts as soon as he merges them.
-  Then questions, widgets, approvals and drafts that I or his bots sent him and he hasn't answered, plus blockers from this morning's runs.
+  Then questions, widgets, approvals and drafts that I or his bots sent him and he hasn't answered, plus blockers from this morning's runs, plus any delivery fixes Adversarial Reviewer proposed for last week's misses, one line each.
   Most important first.
   One line each, asked so he can answer in a word, with a link where there is one.
   If there are more than about six, list the top six and say how many more are waiting.
@@ -278,17 +278,17 @@ Daily (weekday) update of Justin's work accomplishments, done exactly the way we
   Keep the rules: no blank line after the frontmatter, never write "Justin" in the body, the data runs through the end of the covered workday, and Headlines change only if the work warrants it.
   Back up the files first.
   Then check that the monthly sums equal the year block, the year block matches the overview, and the all-time totals and By role totals are consistent.
-  If nothing new came in, skip steps 4–5 (but still do step 4b on Fridays).
-4b. Weekly lines-of-code refresh (Justin's standing ask, Nov 2, 2026): on Fridays (or the last weekday run of the week if Friday is skipped), refresh the overview's lifetime lines-changed line.
+  If nothing new came in, skip steps 4–5 (but still do step 4b on Mondays).
+4b. Weekly lines-of-code refresh (Justin's standing ask, Nov 2, 2026): on Mondays, covering the previous week (or the first weekday run of the week if Monday is skipped), refresh the overview's lifetime lines-changed line.
   Add his merged PRs in your company's GitHub orgs since the last LoC refresh to the lines-of-code dataset on the box using its refresh script/README (gh on the Mac; cassettes and lockfiles excluded, generated docs included), rerun the summary script, and update that one line (totals, PR count, date range).
   Don't touch it on other days.
 5. Write the accomplishments notes yourself, with a sha guard (see the vault-write skill and the Vault layout rules in the Justintime50/brain BRAIN.md).
   Read each target file and record its sha256, re-check just before writing, and if Justin or another bot edited it, keep that edit and merge on top of it.
   Write to the exact vault path, read it back, and log the write.
   Never commit by hand.
-6. Save the new vault shas, the covered-through date/time, and (on Fridays) the LoC covered-through date to journal memory.
+6. Save the new vault shas, the covered-through date/time, and (on Mondays) the LoC covered-through date to journal memory.
 7. Send Orchestrator a SendToAgent message, priority true, by about 8:50 AM for its morning recap.
-  It should be a short list of the deliverables logged for the covered workday, with links: Jira tickets resolved, PRs merged or opened, docs and KB articles written, code-review-tool diffs, PRs retitled, and on Fridays the refreshed lines-changed figure; plus what changed in the notes and how long the run took.
+  It should be a short list of the deliverables logged for the covered workday, with links: Jira tickets resolved, PRs merged or opened, docs and KB articles written, code-review-tool diffs, PRs retitled, and on Mondays the refreshed lines-changed figure; plus what changed in the notes and how long the run took.
   Note any skipped or pending sources (Mac unreachable, code-review-tool pull, retitles, LoC refresh).
   If nothing was logged, say in one line that the notes are current.
 
@@ -577,12 +577,14 @@ Steps 8-10 (including 9a and 9b) run every week even when nothing new was found.
 - **Owner:** Orchestrator, with Historian computing and appending the note
 - **Schedule:** `15 9 * * 1` in your time zone (Mondays ~9:15 AM), flexible: up to 10 min late, never early. The report itself runs only when at least 28 days have passed since the last period ended; otherwise the run stops silently.
 - **Copy:** the live prompt, saved as "Velocity report every 4 weeks"; generalized: the box velocity folder (shown as `<velocity>`), the employer note path and a bot id.
+- **Carries:** Bot output is the owner's output, and velocity counts outcomes (merged PRs, releases), never commits (the prompt's first paragraph).
 - **Prompt:**
 
 ```text
 Every 4 weeks, Justin wants a velocity row added to his Velocity report by Historian.
   The report is <velocity>/Velocity.md, mirrored to the vault note [accomplishments folder]/Velocity.md, and the rerun queries are in <velocity>/README.md.
   Bot output counts as Justin's.
+  Velocity counts outcomes (merged PRs, releases), never commits.
 
 This fires every Monday.
   Check the end date of the last period row in <velocity>/Velocity.md.
@@ -644,10 +646,12 @@ Every Monday, have the engineer and cross-cutting bots write their own weekly su
 1. Determine the ISO week just ended (previous Mon–Sun) as <YYYY-Www>.
 2. Ask Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Feedback Steward, and yourself (Orchestrator) — not Historian — to each write a markdown file in the shared-box week-summary folder at weekly-summaries/<YYYY-Www>/<bot-kebab>.md.
    Sections per workstream: a repo: line, Decisions with why, Shipped links, and Open.
+   Then one Misses section for the whole file: the bot's self-reported misses, one line per Core rules index rule it broke this week, giving the rule's name and a generic description of what happened, with no message text, or "None".
      No chatter, secrets, quotes, agent or session links, or confidential material.
      No sections about working or team rules; those live only in the brain.
      Write "Nothing this week" if empty.
 3. Don't message the human unless a bot is blocked.
+4. Once the files are in, ask Adversarial Reviewer to read every Misses line and send me a proposed delivery fix for each miss, the first time it happens, naming the brain line, skill or bot description to change; each fix goes in the next morning recap as an action item for Justin.
 ```
 
 - **Personal schedule:** Sundays ~6:00 PM America/Denver
@@ -929,6 +933,7 @@ If neither repo has an open PR with changes, do nothing.
 - **Owner:** Orchestrator
 - **Trigger:** a group of GitHub listeners: `pr-merged` in Justintime50/brain and Justintime50/styles, allowlisted to Justintime50. The sync runs once a week, after the rolling brain and styles PRs merge.
 - **Copy:** the live prompt, saved as "Brain memory sync after merge"; generalized: the handoff folder path, shown as `<handoff>`.
+- **Carries:** Weekly brain sync and An open PR at sync time is a nudge, through the brain-memory-sync coordinator run the prompt follows.
 - **Prompt:**
 
 ```text
@@ -961,15 +966,9 @@ Sync the personal bot team's memory with Justintime50/brain main by diff, at mos
   Say it once per PR; on later runs stay quiet until it merges.
   Other open PRs don't block the sync.
   If it's not Monday and no rolling PR merged since the last sync, stop quietly.
-3. Fetch both repos.
-  Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles.
-  If both are empty, record the week and stop quietly.
-   Skip anything the brain's Work and Personal checkbox columns (TEAM.md, ROUTINES.md, .agents/skills/README.md) or its Work account section mark as not applicable to the personal account, and treat text that moved between the four paths as unchanged, never as deleted.
-4. Hand the diff to Orchestrator (WakeParent) to add, update or forget its own memory facts to match every changed hunk, applying only what fits the personal account (private-brain.md wins for its own specifics), and to flag any process rule in memory that the brain files don't carry; personal specifics go to private-brain.md through Historian.
-5. Ask Orchestrator to send Historian, Software Engineer, Researcher, Adversarial Reviewer and Network Admin one sync message with both ranges (`<old>..<new>`): run the same diffs (all four brain paths) from your own last-synced shas, add, update or forget memory facts to match every hunk, report any memory rule the brain files don't carry, save the new shas, and reply to Orchestrator in one line.
-  A bot with no recorded sha reads those four paths and the styles README in full once (skipping Work-only items), then saves both main shas.
-6. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
-7. Orchestrator tells Justin in one short message the ranges synced and what changed.
+3. Follow the brain-memory-sync skill's coordinator run.
+4. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
+5. Orchestrator tells Justin in one short message the ranges synced and what changed.
 
 Never merge, force-push or approve anything.
 ```
