@@ -8,20 +8,21 @@ The routines (times are in your own zone):
 
 | Routine | Owner | Trigger or schedule | Work | Personal |
 | --- | --- | --- | --- | --- |
-| [Morning nudge](#morning-nudge) | Orchestrator | Weekdays ~8:50 AM, as the morning recap and open questions, after the morning prep (work); weekdays ~6:00 PM and weekends ~9:00 AM (personal) | ✅ | ✅ |
-| [Weekly brain memory audit](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Orchestrator | On the merge of the rolling brain and styles PRs (work); daily ~6:00 PM, runs once a week (personal) | ✅ | ✅ |
+| [Morning nudge](#morning-nudge) | Orchestrator | Weekdays ~8:50 AM, as the morning recap and open questions, after the morning prep (work); every day ~9:15 AM, as the morning recap (personal) | ✅ | ✅ |
+| [Weekly brain memory audit](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Orchestrator | On the merge of the rolling brain and styles PRs (work); on the merge of a rolling brain or styles PR, with a daily ~9:00 AM backstop, at most once a week (personal) | ✅ | ✅ |
 | [Slack open-loop sweep](#slack-open-loop-sweep) | Orchestrator | Weekdays ~8:30 AM, before the recap | ✅ | ⬜ |
-| [Done-notes filing](#done-notes-filing) ([done-notes-filing](.agents/skills/done-notes-filing/SKILL.md)) | Orchestrator, with Historian filing (work); Historian (personal) | Weekdays ~8:35 AM (work); Saturdays ~2:00 PM (personal) | ✅ | ✅ |
+| [Done-notes filing](#done-notes-filing) ([done-notes-filing](.agents/skills/done-notes-filing/SKILL.md)) | Orchestrator, with Historian filing (work); Historian (personal) | Weekdays ~8:35 AM (work); in the Mac-session catch-up, when 7 days have passed since the last filing (personal) | ✅ | ✅ |
 | [Daily accomplishments update](#daily-accomplishments-update) | Historian | Weekdays ~8:30 AM, covering the previous workday, before the recap | ✅ | ⬜ |
-| [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~8:30 AM, covering the previous workday (work); every day ~8:30 PM (personal) | ✅ | ✅ |
+| [Daily vault audit](#daily-vault-audit) | Historian | Weekdays ~8:30 AM, covering the previous workday (work); in the Mac-session catch-up (personal) | ✅ | ✅ |
+| [Mac-session catch-up](#mac-session-catch-up) | Historian | {owner}'s first message after 4+ hours away (personal) | ⬜ | ✅ |
 | [Weekly brain sync, each bot](#weekly-brain-memory-audit) ([process](BRAIN.md#rolling-readme-prs), [brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)) | Every bot | On the coordinator's sync message | ✅ | ✅ |
 | [User-feedback intake](#user-feedback-intake) | Feedback Steward | Slack message in the feedback channel; weekdays 8 AM–5 PM, held otherwise | ✅ | ⬜ |
 | [Weekly user feedback scan](#weekly-user-feedback-scan) | Feedback Steward | Mondays ~8:00 AM, flexible ±15 min; results in its own chat | ✅ | ⬜ |
 | [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:15 AM; runs only when 28 days have passed) | ✅ | ⬜ |
 | [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Mondays ~8:30 AM, covering the prior week | ✅ | ⬜ |
 | [Weekly session summaries](#weekly-session-summaries) | Historian | Mondays ~10:00 AM, with a Tue–Fri noon fallback | ✅ | ⬜ |
-| [Monday weekly bot summaries request](#monday-weekly-bot-summaries-request) | Orchestrator | Mondays ~10:30 AM (work); Sundays ~6:00 PM (personal) | ✅ | ✅ |
-| [Monday weekly bot summaries handoff](#monday-weekly-bot-summaries-handoff) | Orchestrator | Mondays ~12:00 PM (work); Sundays ~9:00 PM (personal) | ✅ | ✅ |
+| [Monday weekly bot summaries request](#monday-weekly-bot-summaries-request) | Orchestrator | Mondays ~10:30 AM (work); first ~9:00 AM quiet prep on or after Monday (personal) | ✅ | ✅ |
+| [Monday weekly bot summaries handoff](#monday-weekly-bot-summaries-handoff) | Orchestrator | Mondays ~12:00 PM (work); next ~9:00 AM quiet prep after the request (personal) | ✅ | ✅ |
 | [Daily brain README PR](#daily-brain-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator, with the dev-env bot committing | Weekdays ~8:40 AM | ✅ | ⬜ |
 | [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~8:45 AM | ✅ | ⬜ |
 | [Monday brain and styles PRs ready](#monday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Mondays ~8:48 AM, with a reminder at the top of the morning recap to review and merge | ✅ | ⬜ |
@@ -29,7 +30,7 @@ The routines (times are in your own zone):
 | [External contributor PRs in client libraries](#external-contributor-prs-in-client-libraries) | Client Libs Engineer | GitHub `pr-opened` on Justin's seven client library repos | ✅ | ⬜ |
 
 
-**Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Done-notes filing, Daily vault audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff. Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (accomplishments, feedback, velocity, usage snapshot, session summaries, or the daily and Monday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
+**Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff, plus a Mac-session catch-up that runs its counterparts of Daily vault audit and Done-notes filing. Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (accomplishments, feedback, velocity, usage snapshot, session summaries, or the daily and Monday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
 
 Only the owning bot can read a routine's prompt back, so the [routine reference](#routine-reference) keeps each one's full prompt, schedule and owner, and the daily brain run updates it whenever a routine changes. Copies name credentials only by location.
 
@@ -93,14 +94,20 @@ Never list [a specific parked decision] (it waits until he raises it), or the as
   Deliver it to Justin in this Grok Bot chat.
 ```
 
-- **Personal schedule:** weekdays ~6:00 PM, weekends ~9:00 AM (America/Denver), flexible ±15 min. The personal account runs this as an evening (weekday) and morning (weekend) nudge.
+- **Personal schedule:** `CRON_TZ=America/Denver 15 9 * * *`, every day around 9:15 AM (flexible, up to 10 min late, never early). The personal account runs this as the morning recap.
+- **Personal copy:** the live prompt, generalized: the shared marker file's folder (shown as `<handoff>`).
 - **Personal prompt:**
 
 ```text
-Evening nudge for Justin (personal account; runs weekday evenings and weekend mornings).
-  Call WakeParent asking Orchestrator to check its open tasks and recent chat for anything waiting on Justin: unanswered questions, approvals, drafts he hasn't sent, or decisions a specialist bot (Historian, Software Engineer, Researcher, Adversarial Reviewer, Network Admin) is blocked on.
-  Orchestrator then sends Justin one short nudge in this Grok Bot chat listing only those items, each with what it needs from him.
-  If nothing is waiting, send nothing at all.
+Morning recap for {owner} (personal account).
+  Call WakeParent asking Orchestrator to read its last-recap marker from <handoff>/catch-up-state.json and cover everything since the last recap it sent (whether that was yesterday or weeks ago), sending at most two short messages about a minute apart in this Grok Bot chat:
+
+- Message 1 (since the last recap): what the personal bots finished, with links; the latest Mac-session catch-up results not reported yet; and, if the Mac-session catch-up hasn't run in more than 7 days, one line saying when it last ran.
+- Message 2 (what needs {owner}, most important first): if last week's rolling brain or styles PR is ready and still open, open with a one-line reminder to review and merge it with its link; then list only what is waiting on {owner}: unanswered questions, approvals, unsent drafts and decisions a personal bot (Historian, Software Engineer, Researcher, Adversarial Reviewer, Network Admin) is blocked on, plus any delivery fixes Adversarial Reviewer proposed for last week's misses, one line each.
+
+Skip any message that would be empty.
+  If both are empty, send nothing at all.
+  Update the recap marker in <handoff>/catch-up-state.json after succeeding.
 ```
 
 ### Slack open-loop sweep
@@ -176,7 +183,7 @@ If nothing changed, nobody hears anything.
 ```
 
 - **Personal owner:** Historian
-- **Personal schedule:** `CRON_TZ=America/Denver 0 14 * * 6`, every Saturday around 2:00 PM (flexible, 15 min early or late)
+- **Personal schedule:** no clock schedule; runs in the [Mac-session catch-up](#mac-session-catch-up) when at least 7 days have passed since the last successful done-notes filing
 - **Personal copy:** the live prompt, generalized: the vault's absolute path, the machine name, and the work vault's name.
 - **Personal prompt:**
 
@@ -323,7 +330,7 @@ Where notes go (Justin, Dec 7, 2026): inbox/ is only for decisions, plans and pr
   If nothing needs a flag (and the audit wasn't skipped), send nothing.
 ```
 
-- **Personal schedule:** `CRON_TZ=America/Denver 30 20 * * *`, every day around 8:30 PM (flexible, 15 min early or late)
+- **Personal schedule:** no clock schedule; runs in the [Mac-session catch-up](#mac-session-catch-up), covering every vault change since the last successful audit
 - **Personal copy:** the live prompt, generalized: the vault's absolute path, the machine name, the work vault's name, and the audit state path (shown as `<handoff>`).
 - **Personal prompt:**
 
@@ -364,6 +371,42 @@ Nightly audit of Justin's personal Obsidian vault, obsidian-personal, on his Mac
   Leave out happy-path detail and routine fixes.
   If there is nothing like that, end quietly.
   Nothing from this run goes to Justin directly.
+```
+
+### Mac-session catch-up
+
+- **Owner:** Historian (personal account only)
+- **Personal trigger:** a session-start message from Orchestrator on {owner}'s first message after 4+ hours away (never on a clock). It replaces the personal clock schedules of the Daily vault audit and Done-notes filing.
+- **Personal copy:** the live prompt, generalized: the Mac's name, the vault audit state path, the shared marker file's folder (both shown as `<handoff>`), and the weekly-summaries folder path.
+- **Personal prompt:**
+
+```text
+Mac-session catch-up for Justin's personal Obsidian vault, obsidian-personal, on his Mac.
+  You are Historian, the vault's owner.
+  Never touch the work vault, and never message Justin directly.
+  Triggered by Orchestrator on Justin's first message of a session (after 4+ hours without a message from him).
+
+1. Reachability first.
+  Run one trivial command (such as `true`) on his Mac.
+  If it fails, re-check about every 5 minutes (using AwaitShell, never shell sleep) for up to 60 minutes.
+  If it is still unreachable, stop and wait for the next session start (at most one more try that day), and tell Orchestrator in one line that Mac-session catch-up skipped.
+
+2. Daily vault audit (from <handoff>/vault-audit.json).
+  Audit every vault change since the last successful audit (HEAD and porcelain sha in <handoff>/vault-audit.json), however many days that covers, using your existing personal vault audit steps (sync-stall check, layout/frontmatter/index/PII/credential checks, small unambiguous fixes via vault-write).
+  Update <handoff>/vault-audit.json only after succeeding.
+
+3. Done-notes filing (from <handoff>/catch-up-state.json).
+  Run when at least 7 days have passed since the last successful done-notes filing, using your existing cheap-check-first filing steps (in-progress/ notes with status: done verified against linked GitHub PRs, filed to projects/<repo>/ via vault-write).
+  Update the done-notes filing marker in <handoff>/catch-up-state.json only after succeeding.
+
+4. Pending weekly summaries (from <handoff>/catch-up-state.json).
+  File any weekly-summaries/<YYYY-Www>/ folders handed off since the last session into obsidian-personal via vault-write.
+  Update the weekly-summaries filing marker in <handoff>/catch-up-state.json only after succeeding.
+
+5. Report back.
+  Send Orchestrator one short list of what ran, what was fixed or filed, and any flags or items needing Justin's decision.
+  If nothing changed, say so in one line.
+  Orchestrator messages Justin in-session only if something needs his decision; otherwise the next 9:15 AM morning recap carries the results.
 ```
 
 ### User-feedback intake
@@ -654,16 +697,20 @@ Every Monday, have the engineer and cross-cutting bots write their own weekly su
 4. Once the files are in, ask Adversarial Reviewer to read every Misses line and send me a proposed delivery fix for each miss, the first time it happens, naming the brain line, skill or bot description to change; each fix goes in the next morning recap as an action item for Justin.
 ```
 
-- **Personal schedule:** Sundays ~6:00 PM America/Denver
-- **Personal copy:** the live prompt, generalized: the shared-box week-summary folder path.
+- **Personal schedule:** `CRON_TZ=America/Denver 0 9 * * *`, the first ~9:00 AM quiet prep on or after Monday (flexible, up to 10 min late, never early; muted)
+- **Personal copy:** the live prompt, generalized: the shared-box week-summary folder path and the shared marker file's folder (shown as `<handoff>`).
 - **Personal prompt:**
 
 ```text
-Weekly bot summaries for Justin's personal bot team, adapted from the brain ROUTINES.md's Monday weekly bot summaries request (personal routines run on weekends).
-  Work out this week's ISO week id (YYYY-Www, the Mon–Sun week ending today) and create the shared-box folder weekly-summaries/<YYYY-Www>/ if it's missing.
-  Send one non-urgent message each to Software Engineer, Researcher, Adversarial Reviewer and Network Admin (not Historian) asking them to write a short markdown summary of what they did Mon–Sun this week (deliverables with links, decisions Justin made, open items) to weekly-summaries/<YYYY-Www>/<bot-kebab-name>.md, with no secrets or deeply personal content, and to reply only once the file is written.
-  Write Orchestrator's own summary to orchestrator.md in that folder.
-  Don't message Justin.
+Weekly bot summaries for {owner}'s personal bot team, adapted from the brain ROUTINES.md's Monday weekly bot summaries request.
+  Runs in the 9:00 AM quiet prep and acts when <handoff>/catch-up-state.json's last requested week is older than the Mon–Sun week that ended yesterday; after a longer gap, ask once for one summary covering every week since the last request, filed under the most recent finished week's id.
+  Work out that ISO week id (YYYY-Www, the Mon–Sun week that ended yesterday) and create the shared-box folder weekly-summaries/<YYYY-Www>/ if it's missing.
+  Send one non-urgent message each to Software Engineer, Researcher, Adversarial Reviewer and Network Admin (not Historian) asking them to write a short markdown summary of what they did in that period (deliverables with links, decisions {owner} made, open items) to weekly-summaries/<YYYY-Www>/<bot-kebab-name>.md, with no secrets or deeply personal content, and to reply only once the file is written.
+  Each file ends with one Misses section: one line per Core rules index rule the bot broke in the period, giving the rule's name and a generic description of what happened, with no message text, or "None".
+  Write Orchestrator's own summary to orchestrator.md in that folder, with the same Misses section.
+  Once the files are in, ask Adversarial Reviewer to read every Misses line and send me a proposed delivery fix for each miss, the first time it happens, naming the brain line, skill or bot description to change; each fix goes in the next morning recap as one line for {owner}.
+  Record the week in <handoff>/catch-up-state.json.
+  Don't message {owner}.
 ```
 
 ### Monday weekly bot summaries handoff
@@ -683,17 +730,18 @@ Every Monday around noon, ping Historian that the week's bot summaries are ready
   Don't message the human unless Historian is blocked or the folder is missing.
 ```
 
-- **Personal schedule:** Sundays ~9:00 PM America/Denver
-- **Personal copy:** the live prompt, generalized: the shared-box week-summary folder path.
+- **Personal schedule:** `CRON_TZ=America/Denver 0 9 * * *`, the next ~9:00 AM quiet prep after the request (flexible, up to 10 min late, never early; muted)
+- **Personal copy:** the live prompt, generalized: the shared-box week-summary folder path and the shared marker file's folder (shown as `<handoff>`).
 - **Personal prompt:**
 
 ```text
-Hand this week's bot summaries to Historian, adapted from the brain ROUTINES.md's Monday weekly bot summaries handoff.
-  Work out this week's ISO week id (YYYY-Www, the Mon–Sun week ending today) and list weekly-summaries/<YYYY-Www>/ on the shared box.
-  If the folder is missing or empty, stop quietly.
-  Otherwise send Historian one non-urgent message: "weekly summaries ready <YYYY-Www>", naming which bot files are present and which are missing (missing files are fine).
-  Historian files them into the personal vault.
-  Don't message Justin.
+Hand the latest weekly bot summaries to Historian, adapted from the brain ROUTINES.md's Monday weekly bot summaries handoff.
+  Runs in the 9:00 AM quiet prep and acts when <handoff>/catch-up-state.json shows a requested week that hasn't been handed off yet, requested at least one day earlier (so the bots have a day to write), and weekly-summaries/<YYYY-Www>/ exists and has files.
+  Otherwise stop quietly.
+  List weekly-summaries/<YYYY-Www>/ on the shared box and send Historian one non-urgent message: "weekly summaries ready <YYYY-Www>", naming which bot files are present and which are missing (missing files are fine).
+  Historian queues them to file into the personal vault during its next Mac-session catch-up.
+  Record the handed-off week in <handoff>/catch-up-state.json after sending.
+  Don't message {owner}.
 ```
 
 ### Weekly session summaries
@@ -951,24 +999,24 @@ At the end, tell Justin in this Grok Bot chat, in one short message, the ranges 
 Never merge, force-push or approve anything.
 ```
 
-- **Personal schedule:** daily ~6:00 PM America/Denver (acts at most once a week).
-- **Personal copy:** the live prompt, generalized: the audit state path (shown as `<handoff>`). The personal account's coordinator sends the per-bot sync message to Software Engineer, Adversarial Reviewer, Researcher, Historian and Network Admin.
+- **Personal trigger:** GitHub `pr-merged` on the brain and styles repos, plus a daily ~9:00 AM America/Denver backstop (`CRON_TZ=America/Denver 0 9 * * *`, flexible, up to 10 min late, never early).
+- **Personal copy:** the live prompt, generalized: the brain and styles repo names, the private brain doc's name, and the audit state path (shown as `<handoff>`). The personal account's coordinator sends the per-bot sync message to Historian, Software Engineer, Researcher, Adversarial Reviewer and Network Admin.
 - **Personal prompt:**
 
 ```text
-Sync the personal bot team's memory with Justintime50/brain main by diff, at most once a week (Monday, matching BRAIN.md, or the first run after last week's rolling brain PR merges).
-  This runs daily around 6 PM so it can catch the merge; most runs should stop quietly at step 1 or 2.
-  Justin's Mac isn't needed: brain and styles are public, so read them on the box with a temp clone deleted afterward, and never sign GitHub in on the box.
+Sync the personal bot team's memory with [brain repo] main by diff.
+  Runs when last week's rolling brain or styles PR merges (a GitHub pr-merged trigger), at most once a week; if the other repo's rolling PR is still open, wait for its merge.
+  The 9:00 AM quiet prep runs it if a merge was missed.
+  {owner}'s Mac isn't needed: brain and styles are public, so read them on the box with a temp clone deleted afterward, and never sign GitHub in on the box.
 
-1. Read <handoff>/brain-audit-state.md: the ISO week of the last sync and the brain and styles main shas it synced to.
-  If this week's sync is done, stop quietly.
-2. If last week's rolling brain or styles PR (the one marked ready) is still open, tell Justin in one line in this chat, with its link, to merge it so the sync can run, then stop.
-  Say it once per PR; on later runs stay quiet until it merges.
-  Other open PRs don't block the sync.
-  If it's not Monday and no rolling PR merged since the last sync, stop quietly.
-3. Follow the brain-memory-sync skill's coordinator run.
-4. Record this ISO week and the new shas in <handoff>/brain-audit-state.md.
-5. Orchestrator tells Justin in one short message the ranges synced and what changed.
+1. Read <handoff>/brain-audit-state.md: the last synced brain and styles main shas, and whether the brain#13 rollout is recorded.
+  If both shas match main and the rollout is recorded, stop quietly.
+2. Follow the brain-memory-sync skill's coordinator run, with the sync state file at <handoff>/brain-audit-state.md.
+  Skip anything the brain's Work and Personal columns (TEAM.md, ROUTINES.md, .agents/skills/README.md) mark as not applicable to the personal account; [private brain doc] wins for personal specifics.
+  Send the per-bot sync message to Historian, Software Engineer, Researcher, Adversarial Reviewer and Network Admin.
+  If the rollout isn't recorded yet, this sync is the rollout: the sync message says so, so each bot also runs the one-time memory cleanup as a dry run, and {owner} approves the candidates item by item before anything is deleted.
+3. Record the new shas in <handoff>/brain-audit-state.md, and record the rollout as done once {owner} has answered the cleanup decision.
+4. Orchestrator tells {owner} in one short message the ranges synced and what changed.
 
 Never merge, force-push or approve anything.
 ```
