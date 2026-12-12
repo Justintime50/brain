@@ -1009,13 +1009,12 @@ Sync the personal bot team's memory with [brain repo] main by diff.
   The 9:00 AM quiet prep runs it if a merge was missed.
   {owner}'s Mac isn't needed: brain and styles are public, so read them on the box with a temp clone deleted afterward, and never sign GitHub in on the box.
 
-1. Read <handoff>/brain-audit-state.md: the last synced brain and styles main shas, and whether the brain#13 rollout is recorded.
-  If both shas match main and the rollout is recorded, stop quietly.
+1. Read <handoff>/brain-audit-state.md for the last synced brain and styles main shas.
+  If both shas match main, stop quietly.
 2. Follow the brain-memory-sync skill's coordinator run, with the sync state file at <handoff>/brain-audit-state.md.
   Skip anything the brain's Work and Personal columns (TEAM.md, ROUTINES.md, .agents/skills/README.md) mark as not applicable to the personal account; [private brain doc] wins for personal specifics.
   Send the per-bot sync message to Historian, Software Engineer, Researcher, Adversarial Reviewer and Network Admin.
-  If the rollout isn't recorded yet, this sync is the rollout: the sync message says so, so each bot also runs the one-time memory cleanup as a dry run, and {owner} approves the candidates item by item before anything is deleted.
-3. Record the new shas in <handoff>/brain-audit-state.md, and record the rollout as done once {owner} has answered the cleanup decision.
+3. Record the new shas in <handoff>/brain-audit-state.md.
 4. Orchestrator tells {owner} in one short message the ranges synced and what changed.
 
 Never merge, force-push or approve anything.
