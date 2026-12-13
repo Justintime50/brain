@@ -5,7 +5,7 @@ description: 'Use when syncing a bot''s memory with the brain repo after a rolli
 
 # brain-memory-sync
 
-When the sync runs is in [Rolling README PRs](../../../BRAIN.md#rolling-readme-prs) and the [Weekly brain memory audit](../../../ROUTINES.md#weekly-brain-memory-audit) routine. The brain files are `BRAIN.md TEAM.md ROUTINES.md .agents/skills` in the brain repo; the styles file is the styles repo's `README.md`.
+When the sync runs is in [Rolling README PRs](../../../BRAIN.md#rolling-readme-prs) and the [Weekly brain memory audit](../../../ROUTINES.md#weekly-brain-memory-audit) routine. The brain files are `BRAIN.md TEAM.md ROUTINES.md .agents/skills` in the brain repo; the styles files are the styles repo's `README.md` and `docs/`.
 
 **Diff, never a full re-read.**
 

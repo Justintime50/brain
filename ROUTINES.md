@@ -928,7 +928,7 @@ Justin asked (Nov 3, 2026): "Weekly, check back on what we discussed and if ther
 Each weekday run:
 1. Check that Justin's Mac is reachable.
   If it isn't, wait in this run, re-checking about every 5 minutes for up to 60 minutes, then skip quietly if it's still offline.
-2. Read the current README of Justintime50/styles (https://github.com/Justintime50/styles).
+2. Read the current styles repo's `README.md` and `docs/` (https://github.com/Justintime50/styles).
   Find the open rolling styles PR, whichever Grok account or bot team opened it.
   Pull its latest head first, since other accounts' bots may also push to it, and never open a second rolling PR while one is open.
 3. Gather code-style decisions since that head:
