@@ -10,7 +10,7 @@ When the sync runs is in [Rolling README PRs](../../../BRAIN.md#rolling-readme-p
 **Diff, never a full re-read.**
 
 1. Fetch both repos. They're public, so a temp clone works; delete it afterward, and never sign GitHub in on the shared box.
-2. Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md` in styles, from the shas you last synced to.
+2. Run `git diff <brain-sha>..origin/main -- BRAIN.md TEAM.md ROUTINES.md .agents/skills` in brain and `git diff <styles-sha>..origin/main -- README.md docs/` in styles, from the shas you last synced to.
 3. Add, update or forget memory facts to match every changed hunk.
    - Apply only what fits your account: skip anything the Work and Personal checkbox columns (TEAM.md, ROUTINES.md, `.agents/skills/README.md`) or [Account-specific setup](../../../BRAIN.md#account-specific-setup) mark as not applicable to it. The private brain doc wins for its own specifics.
    - Treat text that moved between the four brain paths as unchanged, never as deleted.
@@ -19,7 +19,7 @@ When the sync runs is in [Rolling README PRs](../../../BRAIN.md#rolling-readme-p
 6. Report any process rule left in your memory that the brain files don't carry and the open rolling PR doesn't already queue. Employer- or account-specific items go to the private brain doc through its keeper. Bots only pull; brain changes go through the daily brain PR update.
 7. Save the new brain and styles main shas.
 
-**No recorded sha.** Read the four brain paths and the styles README in full once (skipping items not applicable to your account), then do step 4 and save both main shas.
+**No recorded sha.** Read the four brain paths and the styles repo's README.md and docs/ in full once (skipping items not applicable to your account), then do step 4 and save both main shas.
 
 ## Each bot, on the sync message
 
