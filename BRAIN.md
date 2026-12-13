@@ -82,7 +82,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Deploys stay with the owner](.agents/skills/git-pr/SKILL.md)
 - [Pull before investigating](.agents/skills/git-pr/SKILL.md)
 - [Tools](.agents/skills/git-pr/SKILL.md)
-- [Branch names and commits follow the styles README](.agents/skills/git-pr/SKILL.md)
+- [Branch names and commits follow the styles docs](.agents/skills/git-pr/SKILL.md)
 - [Code style lives in the styles repo](.agents/skills/git-pr/SKILL.md)
 - [Work where the repo lives](#machines) (git-pr)
 - [SSH](#machines) (git-pr)
