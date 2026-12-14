@@ -1,11 +1,13 @@
 ---
 name: brain-memory-sync
-description: 'Use when syncing a bot''s memory with the brain repo after a rolling PR merges: the coordinator''s weekly run, and each bot''s sync when the coordinator sends the sync message.'
+description: 'Use when you save a standing rule or decision from the owner, and when syncing a bot''s memory with the brain repo after a rolling PR merges: the coordinator''s weekly run, and each bot''s sync when the coordinator sends the sync message.'
 ---
 
 # brain-memory-sync
 
 When the sync runs is in [Rolling README PRs](../../../BRAIN.md#rolling-readme-prs) and the [Weekly brain memory audit](../../../ROUTINES.md#weekly-brain-memory-audit) routine. The brain files are `BRAIN.md TEAM.md ROUTINES.md .agents/skills` in the brain repo; the styles files are the styles repo's `README.md` and `docs/`.
+
+**Queue on save.** When you save a standing rule or decision from the owner, append one line (the date, the owner's quote and your bot name) in the same turn to the matching queue on the shared box: `<handoff>/brain-pending.md` for generic rules, `<handoff>/<private brain doc>-pending.md` for account-specific ones, or `<handoff>/styles-pending.md` for code style. The daily brain and styles runs land each line in the rolling PR and clear it once it's committed.
 
 **Diff, never a full re-read.**
 
@@ -16,7 +18,7 @@ When the sync runs is in [Rolling README PRs](../../../BRAIN.md#rolling-readme-p
    - Treat text that moved between the four brain paths as unchanged, never as deleted.
 4. **Always-on.** Only when the diff changed [Always-on](../../../BRAIN.md#always-on) or your own [TEAM.md](../../../TEAM.md) description: save your current description word for word to `<handoff>/<bot>-description-<date>.md` as the backup, then with UpdateProfile replace the lines after its `Always-on:` line with the shared lines, then the private brain doc's Always-on lines, then your TEAM.md role lines and your role lines from the private brain doc's rules index, filling `{owner}` and `[placeholders]` from your account and the private brain doc, and remove any other line they restate. Read it back and confirm it matches word for word.
 5. **Memory holds facts and state, not rules.** Once, at rollout, as a dry run the owner approves: write each memory that restates a named rule from the [Core rules index](../../../BRAIN.md#core-rules-index) to `<handoff>/<bot>-memory-candidates-<date>.md` (its text and the rule, no secrets or personal data) and send the coordinator its path, byte count and sha256. Always keep the owner's dated decisions, workstream state, task constraints and account specifics, plus facts such as shas, ids, paths and preferences. Delete only the memories the coordinator relays as approved.
-6. Report any process rule left in your memory that the brain files don't carry and the open rolling PR doesn't already queue. Employer- or account-specific items go to the private brain doc through its keeper. Bots only pull; brain changes go through the daily brain PR update.
+6. **Backstop.** Queue any process rule left in your memory that the brain files, the open rolling PR and the queues don't already carry, and name it in your reply so its delivery gets fixed. Employer- or account-specific items go to the private brain doc through its keeper. Bots only pull; brain changes go through the daily brain PR update.
 7. Save the new brain and styles main shas.
 
 **No recorded sha.** Read the four brain paths and the styles repo's README.md and docs/ in full once (skipping items not applicable to your account), then do step 4 and save both main shas.

@@ -102,6 +102,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Routine cadence](#routines-worth-copying) (update-brain-readme)
 - [One rolling PR per repo](#rolling-readme-prs) (update-brain-readme)
 - [Memory holds facts and state, not rules](.agents/skills/brain-memory-sync/SKILL.md)
+- [Queue on save](.agents/skills/brain-memory-sync/SKILL.md)
 - [Engineer audit log](.agents/skills/pr-review-loop/SKILL.md)
 - [Precedence](#private-brain-docs) (brain-memory-sync)
 

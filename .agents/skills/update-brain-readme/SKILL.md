@@ -20,7 +20,7 @@ description: Use when adding, splitting or retiring a bot, or adding to, correct
 - Write the current state with brief historical context, in official, certain wording. No Q&A or open-questions sections, and no back-and-forth narration.
 - Keep [Always-on](../../../BRAIN.md#always-on) to about 12 shared principles a bot needs on every turn, one principle and one short example each; a rule for one bot goes in that bot's description. The weekly sync re-pastes Always-on into descriptions when it changes.
 - Team changes follow [When to add a bot or split a lane](../../../BRAIN.md#team) and [Retiring a bot](../../../BRAIN.md#team); routine changes follow [Routine cadence](../../../BRAIN.md#routines-worth-copying).
-- Keep word-for-word copies, such as routine prompts and bot descriptions, identical to the live text, including descriptions a bot reports changed after the weekly sync. Mark any part generalized for the public repo as noted. Bot description copies in TEAM.md are wrapped one sentence per line, as its profile note says.
+- Keep word-for-word copies, such as routine prompts and bot descriptions, identical to the live text; any change to a bot's description, the sync's re-paste or a one-off, re-copies its TEAM.md entry in the same brain commit. Mark any part generalized for the public repo as noted. Bot description copies in TEAM.md are wrapped one sentence per line, as its profile note says.
 - Keep code style out of this repo. It belongs in the styles repo (see [git-pr](../git-pr/SKILL.md)).
 - Keep the README's [contents](../../../README.md#contents) list and BRAIN.md's [contents](../../../BRAIN.md#contents) list in sync with their H2 sections.
 - Commit with Conventional Commits, with Justin as author and committer, and no trailers.
