@@ -1010,9 +1010,9 @@ Send the per-bot sync message to every bot.
 
 Since 2026-12-14, when Justin asked to get rid of the weekly brain lag, rules reach the brain through the shared queues (<handoff>/brain-pending.md, <private brain doc>-pending.md, styles-pending.md).
   Each bot appends to them in the same turn it saves a rule, and the daily brain and styles runs land them.
-  So each bot's memory-candidates dry run is only a backstop for stragglers.
+  So each bot's step 6 backstop only catches stragglers.
   Any rule it finds that isn't in the brain yet goes onto the queue for the next daily run, never into a separate PR.
-  If a rule shows up in a dry run, note which bot missed queuing it so the delivery can be fixed.
+  If a rule shows up in a backstop, note which bot missed queuing it so the delivery can be fixed.
   When the sync re-pastes Always-on or changes a bot's description, re-copy that bot's TEAM.md entry from the live text into the next rolling brain PR in the same commit as any other edits.
 
 At the end, tell Justin in this Grok Bot chat, in one short message, the ranges synced and what changed (including any straggler rules a bot missed queuing), or one line that nothing changed.
