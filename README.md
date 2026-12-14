@@ -12,7 +12,7 @@ The brAIn for my bot team.
 
 Setting up a team of AI bots in Grok Bot more than doubled the pull requests I merge, and the pace has held for about seven weeks. From Oct 21 to Dec 7, 2026 (6.9 weeks), I merged 155 PRs, 22.6 a week against 9.7 in the 12 weeks before (2.3x), and published 32 releases, 4.7 a week against 0.8. Against the 4 weeks just before, when I was already trying AI on my own, the gain is modest (1.2x merged PRs); the win there is that the same output now goes through bots, with one review gate and less of my time. More delivery without an increase in production errors or rollbacks - the process backs it up: bots never merge, every PR goes through my review, and Adversarial Reviewer gives larger, nuanced or uncertain changes one comprehensive review once the work is done. The numbers are in [Results](#results). [How velocity doubled](#how-velocity-doubled) explains why.
 
-The team is one coordinator bot I talk to, a few engineer bots that each own an area, and a handful of cross-cutting helpers: a reviewer, a researcher, and a historian that keeps the notes vault and, on accounts that use it, the accomplishments log.
+The team is one coordinator bot I talk to, a few engineer bots that each own an area, and a handful of cross-cutting helpers: a reviewer, a researcher, and a historian that keeps the notes vault.
 
 This repo does three jobs at once:
 
