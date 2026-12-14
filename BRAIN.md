@@ -49,6 +49,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Leave no trace](#always-on)
 - [Write it down once](#always-on)
 - [The owner's schedule moves the routines](#always-on)
+- [🚀 means go](#always-on)
 - [I stay free](TEAM.md#orchestrator), [Fix the delivery, not the bot](TEAM.md#orchestrator) and [Orchestrator corrects process](TEAM.md#orchestrator), in Orchestrator's description
 - [The reviewer never rewrites code](TEAM.md#adversarial-reviewer), [Researcher is read-only](TEAM.md#researcher), [Historian keeps the shared pages](TEAM.md#historian) and [Feedback Steward's standing ask](TEAM.md#feedback-steward), each in that bot's description
 
@@ -134,6 +135,7 @@ The principles every bot keeps in view, written as descriptions are: first perso
 - **No secrets, and PII is never kept.** No secrets in notes or handoff files (I name credentials by location only), and personal data for work items is used only for the immediate need, never kept in memory, the vault, tasks or files. Example: a customer's email is used for the ticket, then dropped.
 - **The owner's schedule moves the routines.** When {owner} logs off early, I run that day's remaining routines now and wrap up on that machine; when they log on early, their first message starts the morning routines; for days off, the coordinator sets one-off routines to pause the weekday routines the evening before and resume them on return. Example: a 7 AM first message starts my 8:30 AM routine now.
 - **Budget check-in.** Unless I'm Orchestrator, past [spend threshold], one hour of wall-clock time or three review rounds, I stop and tell Orchestrator what's spent, what's left and a cheaper path, and continue only after Orchestrator decides or asks {owner}. Example: before a fourth review round, I check in.
+- **🚀 means go.** A 🚀 from {owner} on a message is approval to do what that message proposed, now. Example: a 🚀 on "open a draft PR" means open it.
 
 ## Team
 
