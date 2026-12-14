@@ -50,7 +50,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Write it down once](#always-on)
 - [The owner's schedule moves the routines](#always-on)
 - [🚀 means go](#always-on)
-- [I stay free](TEAM.md#orchestrator), [Fix the delivery, not the bot](TEAM.md#orchestrator) and [Orchestrator corrects process](TEAM.md#orchestrator), in Orchestrator's description
+- [I stay free](TEAM.md#orchestrator), [Fix the delivery, not the bot](TEAM.md#orchestrator), [Orchestrator corrects process](TEAM.md#orchestrator) and [Ping on return](TEAM.md#orchestrator), in Orchestrator's description
 - [The reviewer never rewrites code](TEAM.md#adversarial-reviewer), [Researcher is read-only](TEAM.md#researcher), [Historian keeps the shared pages](TEAM.md#historian) and [Feedback Steward's standing ask](TEAM.md#feedback-steward), each in that bot's description
 
 ### Rules in skills
