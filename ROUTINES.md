@@ -850,7 +850,7 @@ If nothing is new, send one line saying so.
 
 - **Owner:** Orchestrator, with DevEnv Engineer committing
 - **Schedule:** `40 8 * * 1-5` in your time zone (weekdays ~8:40 AM), flexible: up to 5 min late, never early
-- **Copy:** generalized: the private brain doc's name and vault, box folder paths, the pending styles list's path, the Mac's name and the time zone.
+- **Copy:** generalized: the private brain doc's name and vault, box folder paths, the queue paths (shown as `<handoff>`), the Mac's name and the time zone.
 - **Prompt:**
 
 ```text
@@ -866,25 +866,37 @@ Justin's words (2026-11-10): "Collect things daily and update the PRs.
   On 2026-12-09 he moved this from 3 PM in his time zone into the 8:30–9 AM morning window (this runs around 8:40 AM in his time zone) so his laptop needn't stay on at end of day, and moved the ready-and-merge step from Friday afternoon to Monday morning.
   Each run covers changes through the previous workday, so Monday's run picks up Friday's changes just before the PRs are marked ready.
 
+On 2026-12-14 Justin asked to get rid of the weekly brain lag ("make this suggested change to brain and your routines so that we get rid of this lag").
+  Rules used to sit in each bot's own memory, which this run can't see, until Monday's memory dry run found them.
+  Now every bot appends each standing rule or decision from Justin to a shared queue in the same turn it saves it, and this run lands the queue daily, so a rule reaches the rolling PR within one workday.
+
 If any step needs his Mac and it isn't reachable, wait in this run, re-checking about every 5 minutes for up to 60 minutes, then skip quietly if it's still offline.
 
 Each weekday run:
 1. Find the open rolling brain PR (e.g. brain#1, or a later `brain_updates_*` draft), whichever Grok account or bot team opened it.
   Other Grok accounts' bots may also push to it.
   Always pull its latest head first, never assume you're the only contributor, and never open a second rolling PR while one is open.
-2. Gather this team's changes since that head from:
+2. Read the shared queues first:
+   - <handoff>/brain-pending.md: generic rules for the brain
+   - <handoff>/<private brain doc>-pending.md: account-specific rules for the private brain doc, handed to Historian
+   Before adding each item, search the brain (and the private doc or styles) for an existing rule that already covers it, and run the five steps.
+     Merge into an existing line where you can, and drop items that are already covered or fail a step.
+     Clear each queue line once its edit is committed or handed off, or once it's dropped as covered.
+     Leave styles-pending.md to the styles routine.
+3. Then gather this team's other changes since that head from:
    - each bot's profile and settings in the box's bot folder
    - user skills in the box's skills folder
    - my own routines
    - shared and own memory facts learned since then
    - recent transcripts of every bot: new or changed routines, standing rules, connectors and machines, and bots added or removed
-   Sort what you find.
+   When a bot's description changed, re-copy that bot's TEAM.md entry from the live text in the same commit.
+     Sort what you find.
      Generic items go to their brain file: rules and process in BRAIN.md, bots and profiles in TEAM.md, routines and prompts in ROUTINES.md, skills in .agents/skills; keep the Work/Personal checkbox columns current for this account.
      Work-specific private details go to the private brain doc: hand those edits to Historian in Grok Bot, since it owns that private doc and the shared vault pages.
-     Code-style items go to the pending styles list for the styles routine.
+     Code-style items go to <handoff>/styles-pending.md for the styles routine.
      Skip anything another account already added.
-3. If nothing changed, stop quietly.
-4. Otherwise, follow the update-brain-readme skill (and the repo's `.agents/skills/update-brain-readme/SKILL.md`, which wins on conflict).
+4. If the queues were empty and nothing else changed, stop quietly.
+5. Otherwise, follow the update-brain-readme skill (and the repo's `.agents/skills/update-brain-readme/SKILL.md`, which wins on conflict).
   Hand the exact edits to DevEnv Engineer in Grok Bot to commit:
    - Add the commit on top of the open PR's latest head.
      If no PR is open, open a new draft PR off the latest default branch, with an underscore-only branch name like `brain_updates_2026_11_12`.
@@ -900,13 +912,13 @@ Each weekday run:
      Open any new PR as a draft, and leave an existing PR's draft or ready state alone (the Monday PRs-ready routine marks it ready).
      DevEnv deletes its clone afterward.
    Use Adversarial Reviewer only for large, nuanced or uncertain changes, once, at the end.
-5. Don't message Justin on daily runs.
+6. Don't message Justin on daily runs.
   If something is blocked or needs his decision, leave it for the Morning recap and open questions message (around 8:50 AM), which lists it under what's waiting on him.
   On Mondays that recap also reminds him the PRs are ready.
 
 Who hears about it: DevEnv Engineer and Historian, plus Adversarial Reviewer when warranted, get the work in Grok Bot.
   Justin hears about blockers or decisions only through the morning recap.
-  If nothing changed, stay quiet and try again next run.
+  If the queues are empty and nothing changed, stay quiet and try again next run.
 ```
 
 ### Daily styles README PR
@@ -980,8 +992,8 @@ If neither repo has an open PR with changes, do nothing.
 
 - **Owner:** Orchestrator
 - **Trigger:** a group of GitHub listeners: `pr-merged` in Justintime50/brain and Justintime50/styles, allowlisted to Justintime50. The sync runs once a week, after the rolling brain and styles PRs merge.
-- **Copy:** the live prompt, saved as "Brain memory sync after merge"; generalized: the handoff folder path, shown as `<handoff>`.
-- **Carries:** Weekly brain sync and An open PR at sync time is a nudge, through the brain-memory-sync coordinator run the prompt follows.
+- **Copy:** the live prompt, saved as "Brain memory sync after merge"; generalized: the handoff folder path, shown as `<handoff>`, and the private brain doc's name.
+- **Carries:** Weekly brain sync, An open PR at sync time is a nudge and the backstop for Queue on save, through the brain-memory-sync coordinator run the prompt follows.
 - **Prompt:**
 
 ```text
@@ -995,7 +1007,15 @@ This wakes when a PR merges in Justintime50/brain or Justintime50/styles.
 
 Follow the brain-memory-sync skill's coordinator run, with the sync state file at <handoff>/brain-audit-state.md.
 Send the per-bot sync message to every bot.
-At the end, tell Justin in this Grok Bot chat, in one short message, the ranges synced and what changed, or one line that nothing changed.
+
+Since 2026-12-14, when Justin asked to get rid of the weekly brain lag, rules reach the brain through the shared queues (<handoff>/brain-pending.md, <private brain doc>-pending.md, styles-pending.md).
+  Each bot appends to them in the same turn it saves a rule, and the daily brain and styles runs land them.
+  So each bot's memory-candidates dry run is only a backstop for stragglers.
+  Any rule it finds that isn't in the brain yet goes onto the queue for the next daily run, never into a separate PR.
+  If a rule shows up in a dry run, note which bot missed queuing it so the delivery can be fixed.
+  When the sync re-pastes Always-on or changes a bot's description, re-copy that bot's TEAM.md entry from the live text into the next rolling brain PR in the same commit as any other edits.
+
+At the end, tell Justin in this Grok Bot chat, in one short message, the ranges synced and what changed (including any straggler rules a bot missed queuing), or one line that nothing changed.
 Never merge, force-push or approve anything.
 ```
 
