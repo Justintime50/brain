@@ -376,7 +376,7 @@ Nightly audit of Justin's personal Obsidian vault, obsidian-personal, on his Mac
 ### Mac-session catch-up
 
 - **Owner:** Historian (personal account only)
-- **Personal trigger:** a session-start message from Orchestrator on {owner}'s first message after 4+ hours away (never on a clock). It replaces the personal clock schedules of the Daily vault audit and Done-notes filing.
+- **Personal trigger:** a session-start message from Orchestrator on {owner}'s first message after 4+ hours away (never on a clock). It replaces the personal clock schedules of the Daily vault audit and Done-notes filing. When {owner} comes back, Orchestrator pings every teammate blocked on them in the same turn, before anything else.
 - **Personal copy:** the live prompt, generalized: the Mac's name, the vault audit state path, the shared marker file's folder (both shown as `<handoff>`), and the weekly-summaries folder path.
 - **Personal prompt:**
 
