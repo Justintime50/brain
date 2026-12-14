@@ -176,7 +176,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 ## How a plan moves
 
-1. **Ask.** The coordinator answers a short ask and hands a bigger one to the owning bot.
+1. **Ask.** The coordinator answers a short ask and hands a bigger one to the owning bot. When the owner says "the plan", search the whole vault before saying none exists.
 2. **Draft.** A short plan comes back in chat; a bigger one becomes a `draft` note in `inbox/`, written by the owning bot.
 3. **Review.** A large or uncertain plan goes past Adversarial Reviewer first.
 4. **`needs-review`.** The owner refines it through the coordinator or by editing; the bot revises the note in place, replacing what a decision supersedes. In approve-or-reject plans, only actionable items get checkboxes; no-change items go in a plain list with a one-line reason.
