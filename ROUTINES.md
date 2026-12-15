@@ -19,7 +19,7 @@ The routines (times are in your own zone):
 | [User-feedback intake](#user-feedback-intake) | Feedback Steward | Slack message in the feedback channel; weekdays 8 AM–5 PM, held otherwise | ✅ | ⬜ |
 | [Weekly user feedback scan](#weekly-user-feedback-scan) | Feedback Steward | Mondays ~8:00 AM, flexible ±15 min; results in its own chat | ✅ | ⬜ |
 | [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:15 AM; runs only when 28 days have passed) | ✅ | ⬜ |
-| [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Mondays ~8:30 AM, covering the prior week | ✅ | ⬜ |
+| [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Mondays ~8:30 AM, covering the prior week (work); in the Mac-session catch-up, when 7 days have passed since the last snapshot (personal) | ✅ | ✅ |
 | [Weekly session summaries](#weekly-session-summaries) | Historian | Mondays ~10:00 AM, with a Tue–Fri noon fallback | ✅ | ⬜ |
 | [Monday weekly bot summaries request](#monday-weekly-bot-summaries-request) | Orchestrator | Mondays ~10:30 AM (work); first ~9:00 AM quiet prep on or after Monday (personal) | ✅ | ✅ |
 | [Monday weekly bot summaries handoff](#monday-weekly-bot-summaries-handoff) | Orchestrator | Mondays ~12:00 PM (work); next ~9:00 AM quiet prep after the request (personal) | ✅ | ✅ |
@@ -30,7 +30,7 @@ The routines (times are in your own zone):
 | [External contributor PRs in client libraries](#external-contributor-prs-in-client-libraries) | Client Libs Engineer | GitHub `pr-opened` on Justin's seven client library repos | ✅ | ⬜ |
 
 
-**Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff, plus a Mac-session catch-up that runs its counterparts of Daily vault audit and Done-notes filing. Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (accomplishments, feedback, velocity, usage snapshot, session summaries, or the daily and Monday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
+**Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff, plus a Mac-session catch-up that runs its counterparts of Daily vault audit, Done-notes filing and Weekly usage snapshot (step 4b, no schedule, once 7 days have passed since the last snapshot). Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (accomplishments, feedback, velocity, session summaries, or the daily and Monday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
 
 Only the owning bot can read a routine's prompt back, so the [routine reference](#routine-reference) keeps each one's full prompt, schedule and owner, and the daily brain run updates it whenever a routine changes. Copies name credentials only by location.
 
@@ -407,6 +407,13 @@ Mac-session catch-up for Justin's personal Obsidian vault, obsidian-personal, on
   While filing, pull out everything outstanding in them (open work, or decisions that need Justin) and include it in the step 5 report to Orchestrator as reminders for Justin, each with its note path and line.
   Update the weekly-summaries filing marker in <handoff>/catch-up-state.json only after succeeding.
 
+4b. Weekly usage snapshot (from <handoff>/usage-snapshot.json).
+  Run when at least 7 days have passed since last_snapshot.
+  Read the usage report twice for the last 7 days, grouped by bot and by routine, top 5 each. Use only the report's figures, following the usage-review skill.
+  The plan is Premium: record the weekly limit's percent used (current week, at snapshot time; it's shared with the plan's other apps), additional credits left, and the reset time. There's no dollar spend.
+  Append one row to Bot Team/Grok Bot usage.md via vault-write (sha guard; start from the current vault version). Columns: Week (the report's date range, labeled "(last 7 days)"), % of weekly limit, Additional credits left, Resets, Top bots (share), Top routines (share, plus "not from a routine"), and a one-line notable change vs the previous row (biggest mover in shares, or percent used). Never duplicate a week already in the table; bump updated in the frontmatter; keep the note linked from Bot Team/Bot Team.md.
+  Update last_snapshot in <handoff>/usage-snapshot.json only after succeeding. Include the row's percent used, top bot and notable change in the step 5 report.
+
 5. Report back.
   Send Orchestrator one short list of what ran, what was fixed or filed, and any flags or items needing Justin's decision.
   If nothing changed, say so in one line.
@@ -648,6 +655,8 @@ When it's due, ask Historian to add the period's row with the same metrics, quer
 - **Owner:** Historian
 - **Schedule:** `30 8 * * 1` in your time zone (Mondays ~8:30 AM), flexible: up to 15 min late, never early
 - **Copy:** the live prompt, saved as "Weekly Grok Bot usage log"; generalized: the time zone, the Mac's name and id, the vault path, the handoff folder (shown as `<handoff>`), the accomplishments folder, a bot id and the plan's name.
+- **Personal schedule:** no clock schedule; runs as step 4b of the [Mac-session catch-up](#mac-session-catch-up) when at least 7 days have passed since the last snapshot, the same way done-notes filing does.
+- **Personal copy:** step 4b of the Mac-session catch-up prompt, from the live text, generalized: the shared marker file's folder (shown as `<handoff>`). It differs from the work prompt: the plan is Premium, so the row records the weekly limit's percent used, additional credits left and the reset time with no dollar spend, and its state is in <handoff>/usage-snapshot.json.
 - **Prompt:**
 
 ```text
