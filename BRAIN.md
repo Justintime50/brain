@@ -174,7 +174,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 **Session-summary notes.** One per session worth keeping, under about 15 lines: repo, date, source path, decisions and why, gotchas, commands that worked, open threads.
 
-**Other vault rules.** One idea per note, linked from its project index. Living docs (index notes, `AGENTS.md`, the spec template) stay `done` and are never archived. Update notes in place instead of duplicating, and archive only superseded or stale ones. No raw transcripts. No new top-level folders without the owner. The keeper moves deletions to Trash and leaves archived text unchanged. On a new install, enable community plugins by hand and gitignore OS files, `.trash/` and workspace files.
+**Other vault rules.** One idea per note, linked from its project index. Living docs (index notes, `AGENTS.md`, the spec template) stay `done` and are never archived. Update notes in place instead of duplicating, and archive only superseded or stale ones. When a bot moves or reorganizes items in a note, any notes the owner left on an item move with it, word for word. No raw transcripts. No new top-level folders without the owner. The keeper moves deletions to Trash and leaves archived text unchanged. On a new install, enable community plugins by hand and gitignore OS files, `.trash/` and workspace files.
 
 **Access inventory.** Each account's vault has a note listing the connectors, accounts and credentials bots can use, names only (no secrets, numbers or scopes). A bot that gains access adds a line. Its path is in the private brain doc.
 
