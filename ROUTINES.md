@@ -351,11 +351,13 @@ Nightly audit of Justin's personal Obsidian vault, obsidian-personal, on his Mac
   If the file is missing, treat this as a first run.
 
 2. Otherwise audit the vault against the Vault layout rules in the Justintime50/brain BRAIN.md on main (source of truth) and obsidian-personal/private-brain.md (personal specifics; BRAIN.md wins for generic process).
-  Current layout rules: every note has frontmatter status (draft | needs-review | approved | done | blocked), repo, created (YYYY-MM-DD), source, and project: "[[<repo>]]"; folders are inbox/, in-progress/, projects/<repo>/, projects/general/, specs/, archive/, Bot Team/; inbox/ is only for decisions, plans and projects not done yet, a note documenting finished work goes straight to projects/<repo>/ (or projects/general/) with status: done, and projects/ holds only done work; working rules and bot process never become vault notes (they live only in the brain); specs stay in specs/ through every status; flag PII in new or changed notes by path, line and kind only, never remove it; done notes are filed as projects/<repo>/<date> <repo> <topic>.md with no done/ folder; projects/<repo>.md and projects/general.md index their notes and Bot Team/Bot Team.md indexes team notes; only Justin sets approved; no new top-level folders without asking; distill, don't append; never copy raw transcripts; deletions go to Trash.
+  Current layout rules: every note has frontmatter status (draft | needs-review | approved | done | blocked), repo, created (YYYY-MM-DD), source, and project: "[[<repo>]]"; folders are inbox/, in-progress/, projects/<repo>/, projects/general/, specs/, archive/, Bot Team/; inbox/ holds only actionable items and plans waiting for Justin's review or approval, never past records; finished work (weekly session summaries and recurring reports included, even when they link open PRs) goes straight to projects/<repo>/ (or projects/general/) with status: done, and projects/ holds only done work; working rules and bot process never become vault notes (they live only in the brain); specs stay in specs/ through every status; flag PII in new or changed notes by path, line and kind only, never remove it; done notes are filed as projects/<repo>/<date> <repo> <topic>.md with no done/ folder; projects/<repo>.md and projects/general.md index their notes and Bot Team/Bot Team.md indexes team notes; only Justin sets approved; no new top-level folders without asking; distill, don't append; never copy raw transcripts; deletions go to Trash.
   "Who is Justin.md" stays at the vault root as-is.
   Check frontmatter, file names, folders, and index links (missing or dead entries), plus conflict markers and anything that looks like a credential (report the path and line only, never the value).
+  Flag any summary or other past record sitting in inbox/.
 
 3. Fix small, unambiguous slips yourself (a missing frontmatter field you can fill from the note itself, a done note filed to its right projects/<repo>/ path, a missing or dead index link).
+  When you move a summary out of inbox/, list any outstanding items in it (open work, or decisions that need Justin) in the report as reminders.
   Load the vault-write skill and follow it.
   Always use the sha guard: sha256 the file when you read it, re-check the sha right before writing, and if it changed, skip the write and report it.
   After writing, read the file back and confirm its content and sha.
@@ -401,6 +403,8 @@ Mac-session catch-up for Justin's personal Obsidian vault, obsidian-personal, on
 
 4. Pending weekly summaries (from <handoff>/catch-up-state.json).
   File any weekly-summaries/<YYYY-Www>/ folders handed off since the last session into obsidian-personal via vault-write.
+  Weekly summaries are past records: file them straight to projects/<repo>/ (or projects/general/) with status: done, split by project as needed, even when they link open PRs. Never put them in inbox/, which holds only actionable items and plans waiting for Justin's review or approval.
+  While filing, pull out everything outstanding in them (open work, or decisions that need Justin) and include it in the step 5 report to Orchestrator as reminders for Justin, each with its note path and line.
   Update the weekly-summaries filing marker in <handoff>/catch-up-state.json only after succeeding.
 
 5. Report back.
@@ -725,7 +729,7 @@ Every Monday around noon, ping Historian that the week's bot summaries are ready
 
 1. Look in the shared-box week-summary folder for <YYYY-Www> (the week that ended Sunday).
 2. Message Historian, priority true: "weekly summaries ready <YYYY-Www>", and name any bots whose files are missing.
-3. Remind Historian that only work not done yet (decisions, plans, open projects) goes to the vault inbox/, finished work goes straight to projects/<repo>/ as done, and working rules never become notes.
+3. Remind Historian that weekly summaries are past records and go straight to projects/<repo>/ (or projects/general/) as done, even when they link open PRs, never to the vault inbox/, which holds only actionable items and plans waiting for the owner's review or approval; that outstanding items (open work, or decisions that need the owner) are pulled out and surfaced to the owner; and that working rules never become notes.
 4. Historian files them into the vault as part of Weekly session summaries.
   Don't message the human unless Historian is blocked or the folder is missing.
 ```
@@ -764,9 +768,9 @@ Grok Bot input: transcripts are no longer read; that was too costly.
 Schedule: the main run is Monday around 10am in their time zone, with at most one fallback a day at noon, Tuesday through Friday.
   Nothing runs hourly or after 5 PM.
 
-Where notes go (Justin, Dec 7, 2026): inbox/ is only for decisions, plans or projects that are not done yet, so the human can find them.
-  A note documenting work that is already finished goes straight to projects/<repo>/ (or projects/general/ for cross-repo work) with status: done, never to inbox/.
-  Decide per note from its content plus a live check of its linked PRs (gh on the computer) and tickets (issue-tracker connector): all merged/closed and resolved means done; anything still open or pending a decision means inbox/ with status: needs-review.
+Where notes go (Justin, Dec 7, 2026): inbox/ is only for actionable items and plans waiting for the human's review or approval, never past records, so the human can find them.
+  A note documenting past work, weekly summaries included, goes straight to projects/<repo>/ (or projects/general/ for cross-repo work) with status: done, even when it links open PRs or pending decisions, never to inbox/.
+  Pull out everything outstanding in it (open work, or decisions that need the owner) and surface it to the owner in the report to Orchestrator.
 
 Ground rules: I'm Historian, the vault's keeper.
   Message no other bot except Orchestrator, which gets the results.
@@ -802,7 +806,7 @@ Ground rules: I'm Historian, the vault's keeper.
 3. Summarize each kept session the same way as the backfill:
    - Condense related sessions into one note.
    - Skip trivial sessions or ones with no outcome.
-   - Name notes <date> <repo> <topic>.md and place them per "Where notes go": finished work to projects/<repo>/ with status: done; not-done work to inbox/ with status: needs-review (the only allowed statuses are draft, needs-review, approved, blocked and done; a blocked note needs a "Blocked on:" line).
+   - Name notes <date> <repo> <topic>.md and place them per "Where notes go": past records, weekly summaries included, to projects/<repo>/ with status: done even when they link open PRs; only actionable items and plans waiting for the owner's review or approval to inbox/ with status: needs-review (the only allowed statuses are draft, needs-review, approved, blocked and done; a blocked note needs a "Blocked on:" line).
    - Every note needs status/repo/created/source frontmatter plus project: "[[<repo>]]".
    - Link each note from its repo index note with the matching label, and create a new index note (status: done) in projects/ when a repo is new.
    - Repo naming: each repo gets its own name in repo:.
@@ -820,7 +824,7 @@ Ground rules: I'm Historian, the vault's keeper.
 4. Skip any "rules set this week", working-rules or bot-process content entirely: those rules live only in the brain and never become vault notes (Justin, Dec 7, 2026).
 5. Group workstreams by repo and topic across bots and weeks.
   For each workstream with no existing vault note, write one draft to the drafts folder's pending/: Decisions (with the why) / Shipped / Open, using only facts in the summaries.
-  Frontmatter: status (done if the summaries show it finished, else needs-review), repo (or general for cross-repo work), destination (projects/<repo>/ for done, inbox/ otherwise), and a source line naming the bots and week files.
+  Frontmatter: status: done, repo (or general for cross-repo work), destination (projects/<repo>/ or projects/general/; never inbox/ or in-progress/), and a source line naming the bots and week files.
   If a vault note already covers the workstream, skip it (don't edit the human's notes).
   Cap 25 drafts per run; leave the rest for the next run.
 6. Mark the week folder processed in the state file.
@@ -833,13 +837,13 @@ For each draft in pending/, oldest first:
 - Drop the draft if a vault note already covers it, and merge a matching editor session note into it so there's one note that links both.
 - If a draft's repo points at a retired folder, use general.
 - Normalize the frontmatter to BRAIN.md's Vault layout rules: status (done or needs-review), repo, created, source, and project: "[[<repo>]]".
-- Safe-write it to its destination (projects/<repo>/ for done, inbox/ otherwise): check the sha, stage a pinned file outside the vault, do a guarded mv, add the link with the matching label to the project index, then re-read to verify.
+- Safe-write it to its destination (projects/<repo>/ or projects/general/): check the sha, stage a pinned file outside the vault, do a guarded mv, add the link with the matching label to the project index, then re-read to verify.
 - Move the draft to written/ and record it in the state file.
 
 ## Deliver
 A short summary to Orchestrator (SendToAgent):
 - Coding-assistant sessions: sessions kept, skipped and trashed, plus new notes (with where each went) and project indexes.
-- Grok Bot: week folders processed, notes written to the vault (with where each went), and any bot summaries that were missing or blocked.
+- Grok Bot: week folders processed, notes written to the vault (with where each went), everything outstanding pulled out of them (open work, or decisions that need the owner) as reminders with its note path and line, and any bot summaries that were missing or blocked.
 - Notable open threads or coding-assistant gotchas.
 If nothing is new, send one line saying so.
   A fallback with nothing owed sends nothing.
