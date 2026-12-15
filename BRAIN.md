@@ -76,6 +76,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Cloud coding agents](.agents/skills/git-pr/SKILL.md)
 - [Force-push only to update a behind PR](.agents/skills/git-pr/SKILL.md)
 - [PR descriptions](.agents/skills/git-pr/SKILL.md)
+- [Code comments state behavior, not evidence](.agents/skills/git-pr/SKILL.md)
 - [Fold small related fixes into an existing PR](.agents/skills/git-pr/SKILL.md)
 - [Ticket key in the PR title](.agents/skills/git-pr/SKILL.md)
 - [Releases need an explicit go-ahead](.agents/skills/git-pr/SKILL.md)
