@@ -88,6 +88,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Work where the repo lives](#machines) (git-pr)
 - [SSH](#machines) (git-pr)
 - [Review once, when it matters](.agents/skills/pr-review-loop/SKILL.md)
+- [Two must agree, and both must check the evidence themselves](.agents/skills/docs-claim-verification/SKILL.md)
 - [Tickets are read-only unless the owner asks](.agents/skills/jira-ticket-implement/SKILL.md)
 - [Vault writes use a sha guard](#vault-layout) (vault-write)
 - [Access inventory](#vault-layout) (vault-write)
@@ -191,7 +192,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 **Rules, skills, descriptions and routines each do one job.** Rules in this file say what always or never happens. Skills hold repeatable multi-step procedures where the exact steps matter, even if only one bot runs them. Bot descriptions in [TEAM.md](TEAM.md) say who a bot is and what it owns, then carry the shared [Always-on](#always-on) lines and its own role lines, and link to its skills instead of restating steps. Skill when-to-use lines name the moment the skill is needed, since that line is always in view. [ROUTINES.md](ROUTINES.md) says when things run and links to skills for the how.
 
-Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These twelve are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills, and the weekly sync updates each live skill the diff changed ([brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)). handoff defines handoffs and briefs, git-pr defines coding, commit, PR and release rules, pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, jira-ticket-implement defines the ticket-write steps, support-handoff defines the support handoff steps, and slack-email-summaries defines how summaries read. Each rule is defined in one place; a skill that needs a rule defined elsewhere links to it.
+Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These thirteen are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills, and the weekly sync updates each live skill the diff changed ([brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)). handoff defines handoffs and briefs, git-pr defines coding, commit, PR and release rules, pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, jira-ticket-implement defines the ticket-write steps, support-handoff defines the support handoff steps, docs-claim-verification defines how docs claims are backed by evidence and checked by two bots, and slack-email-summaries defines how summaries read. Each rule is defined in one place; a skill that needs a rule defined elsewhere links to it.
 
 The skills are in [.agents/skills](.agents/skills), one folder each.
 

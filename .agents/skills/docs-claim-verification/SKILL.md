@@ -1,0 +1,16 @@
+---
+name: docs-claim-verification
+description: >-
+  Use whenever a docs change (docs site page, guide, FAQ, KB article, product
+  metadata, or a docs plan) states how a product, API or integration behaves:
+  before writing it, before review, and before anything ships.
+---
+# docs-claim-verification
+
+**Two must agree, and both must check the evidence themselves.** A docs claim ships only when it has verifiable evidence and two bots have each checked that evidence on their own: the docs engineer who wrote it and an adversarial reviewer. The reviewer never trusts anything from the engineer, because being an adversary means checking everything yourself. Every docs change that makes a claim goes through review, even a small or certain one. That overrides step 0 of [pr-review-loop](../pr-review-loop/SKILL.md), which handles everything else about the review.
+
+1. **List every claim.** The docs engineer lists every factual claim in the change: each sentence, table row, flag or value that says how something behaves. It writes the list to a handoff file and records the file's byte count and sha. A claim is anything a reader could act on and get wrong.
+2. **Back each claim with evidence.** Each claim gets one or more links someone else can open and check: a permalink pinned to a commit sha with a line range in the code that implements the behavior, an official API reference, a recorded API response, or a test that exercises it. Quote the lines. The link has to show exactly the claimed behavior, not code nearby. Pickup code doesn't prove returns, outbound rating doesn't prove return rating, and a function that's never called doesn't prove anything. Look everywhere the behavior could live, including every service or repo that handles it, and check callers, feature flags, conditions, direction and dead code. A claim about who has a feature, or whether it needs enabling, holds only once the live flag value is read or tested; repo defaults, test config and knowledge-base text don't count. A claim with no evidence, or one that is only inferred, stays out of the docs. Ask the human about it instead.
+3. **The reviewer checks it independently.** The adversarial reviewer gets the change and the claim list, but treats the engineer's quotes, summaries and conclusions as unproven. For each claim, it opens every evidence link itself, reads the cited lines and the code around them, and searches for evidence against the claim. It marks each claim verified, wrong or unproven and gives its own citation. A claim the reviewer only took the engineer's word for counts as unproven.
+4. **Ship only what both verified.** A claim goes in the docs or PR only when both bots marked it verified. When they disagree, the engineer fixes the claim or drops it, and the reviewer re-checks it. If they still disagree, the coordinator gives the human both sides with citations and a recommendation, and the human decides.
+5. **Re-check whatever changes.** A claim that is added or changed after review, including in a fix for review feedback or for a teammate's comment, goes back through steps 2 to 4 before it's pushed or replied to. Evidence links in a PR description or a reply point only to verified evidence.
