@@ -29,6 +29,7 @@ Hands each user-feedback item in a batch to support through the helpdesk, then c
    - the user's original message, verbatim, in a Markdown quote (`>` on each line) or a code block. Never put it between `---` separators: the helpdesk renders notes as Markdown, and `---` turns the text above it into a heading;
    - the context support needs: the page or URL it came from, the time, and any IDs the source ticket and its error-tracker issue give, each labeled by what it verifiably is;
    - a link to the source ticket.
+   - every image or attachment on the source ticket or its error-tracker issue (screenshots, recordings, files), downloaded and uploaded to the helpdesk as attachments on that same private note. Never just link to it, since support can't open the error tracker or the ticket board. If an upload fails, say so in the report rather than skipping it silently.
 6. **Tag** the ticket with the item's key and a handoff tag.
 7. **Read back before going on.** Confirm all of these, and fix any miss before closing the source:
    - every comment is private;
@@ -36,7 +37,8 @@ Hands each user-feedback item in a batch to support through the helpdesk, then c
    - the requester is the customer;
    - the ticket is unassigned;
    - the note text matches the original, and every ID's label matches where that ID came from.
+   - every image from the source ticket and its error-tracker issue is attached to the private note and opens.
 8. **Close the source.** Close the ticket and its error-tracker issue with the comment "Handed off to support: <helpdesk link>", and assign both to the human. Follow the [jira-ticket-implement](../jira-ticket-implement/SKILL.md) skill for the ticket.
-9. **Clean up.** Remove the item from the feedback note and update the note's counts, using the vault-write skill.
+9. **Clean up.** Remove the item from the feedback note and update the note's counts, using the vault-write skill. Delete any images you downloaded for the upload.
 10. **Clear the intake.** Once every handoff is verified, truncate the intake file to empty, keeping only the lines that failed.
-11. **Report** the ticket keys, helpdesk links, the readback (note author, requester, ID labels) and anything odd to the coordinator. Then delete the requester details from your working context.
+11. **Report** the ticket keys, helpdesk links, the readback (note author, requester, ID labels, attachments) and anything odd to the coordinator. Then delete the requester details from your working context.
