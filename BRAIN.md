@@ -90,6 +90,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Review once, when it matters](.agents/skills/pr-review-loop/SKILL.md)
 - [Two must agree, and both must check the evidence themselves](.agents/skills/docs-claim-verification/SKILL.md)
 - [Tickets are read-only unless the owner asks](.agents/skills/jira-ticket-implement/SKILL.md)
+- [Internal notes only](.agents/skills/support-handoff/SKILL.md), [The human writes the note; the customer is only the requester](.agents/skills/support-handoff/SKILL.md), [Take only what the human selected](.agents/skills/support-handoff/SKILL.md), [Label IDs by what they are](.agents/skills/support-handoff/SKILL.md), [Verbatim input](.agents/skills/support-handoff/SKILL.md), [PII](.agents/skills/support-handoff/SKILL.md), [Assignee](.agents/skills/support-handoff/SKILL.md), [Existing helpdesk users are read-only](.agents/skills/support-handoff/SKILL.md) and [Comments are permanent](.agents/skills/support-handoff/SKILL.md), in support-handoff
 - [Vault writes use a sha guard](#vault-layout) (vault-write)
 - [Access inventory](#vault-layout) (vault-write)
 - [Frontmatter](#vault-layout) (vault-write)

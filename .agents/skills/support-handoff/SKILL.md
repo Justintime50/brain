@@ -11,7 +11,8 @@ Hands each user-feedback item in a batch to support through the helpdesk, then c
 ## Rules
 - **Internal notes only.** Every helpdesk comment, including the first, is a private internal note. Never post a public reply, because support owns all customer-facing email. That's for you to know, not text for the ticket, so the note never says it.
 - **The human writes the note; the customer is only the requester.** The initial internal note is authored by the human's own helpdesk agent user. Set it explicitly when you create the ticket: the first comment's author is the ticket's submitter (for example submitter_id), which many helpdesks default to the requester. Later notes are authored by the signed-in agent. The customer is set only as the requester, the person support responds to, and never as a comment's author.
-- **Label IDs by what they are.** Use only the IDs the human or the source ticket (and its error-tracker issue) give. Don't look IDs up in internal admin tools. Label each ID by what it verifiably is, based on where it came from. For example, an ID in an admin-tool agent URL is an agent ID, not the customer's account ID. If an ID's type isn't certain, leave the ID out or mark it unverified. Never guess.
+- **Take only what the human selected.** When the human picks a requester's name and email from an admin page, use only those two values. Ignore the page's URL and everything else on it, and take every ID from the source ticket's error-tracker issue.
+- **Label IDs by what they are.** Use only the IDs the source ticket and its error-tracker issue give. Don't look IDs up in internal admin tools. Label each ID by what it verifiably is, based on where it came from. Don't infer an ID's type from a word in the URL path; an ID's type comes from its public prefix where it has one (for example, an ID starting `user_` is a user ID), and a bare number from an admin URL is never used. If an ID's type isn't certain, leave the ID out or mark it unverified. Never guess.
 - **Verbatim input.** The note copies the user's original message word for word. It must make sense on its own, since support can't open the error tracker or the ticket board.
 - **PII.** Use the requester's name and email only to set the helpdesk requester. They, and the verbatim text, never appear in any bot chat, report, memory, vault, task or file other than the human's intake file. Reports carry only ticket keys and links.
 - **Assignee.** Never assign the helpdesk ticket to the human. Leave it unassigned so support triages it.
@@ -26,7 +27,7 @@ Hands each user-feedback item in a batch to support through the helpdesk, then c
 4. **Find the human's agent user** in the helpdesk (the signed-in agent, or a search for the human by name with an agent role) and note its user ID.
 5. **Create the ticket** with a short subject, the customer as requester, the human's agent user as submitter, and one private internal note (which the submitter authors). The note holds:
    - the user's original message, verbatim, in a Markdown quote (`>` on each line) or a code block. Never put it between `---` separators: the helpdesk renders notes as Markdown, and `---` turns the text above it into a heading;
-   - the context support needs: the page or URL it came from, the time, and any IDs the human or source gives, each labeled by what it verifiably is;
+   - the context support needs: the page or URL it came from, the time, and any IDs the source ticket and its error-tracker issue give, each labeled by what it verifiably is;
    - a link to the source ticket.
 6. **Tag** the ticket with the item's key and a handoff tag.
 7. **Read back before going on.** Confirm all of these, and fix any miss before closing the source:
