@@ -1074,6 +1074,7 @@ Then delete this routine.
 
 - **Owner:** Orchestrator
 - **Trigger:** GitHub listener group, `{"type":"group","listeners":[{"type":"github","repo":"<org>/<repo>","events":["pr-comment","inline-review-comment","review-commented","review-approved","review-changes-requested"],"userAllowlist":["Justintime50","<teammate login>"]}, …]}`, with one listener per repo: [your docs repo], [your knowledge base repo], [your product metadata repo] and five of the seven client libraries (python, ruby, php, java and csharp). It delivers to {owner} in Orchestrator's chat.
+- **Allowlist:** on PR comment and inline review comment events, the allowlist gates on the PR author, so every commenter on the owner's PRs wakes the routine. Review events need both the reviewer and the PR author on the allowlist, so a reviewer whose reviews should wake it goes on the list.
 - **Copy:** generalized: the employer's org and repo names, a teammate's login and bot ids.
 - **Prompt:**
 
@@ -1085,8 +1086,8 @@ Someone commented on or reviewed one of Justin's open pull requests.
   Ignore everything on anyone else's PR, and end quietly.
 1. Read the comment or review body from the event, plus the PR's other recent comments if you need context.
   A review counts too, including an approval whose body raises a point.
-  Skip it and stay quiet if Justin (Justintime50) wrote it, a bot or CI wrote it, it's only an approval, praise or an acknowledgement with nothing to act on, or it's a question or decision that only Justin can answer.
-  If it's a question for Justin, tell him in this chat with a link to the comment.
+  Skip it and stay quiet if Justin (Justintime50) wrote it, a bot or CI wrote it, or it's only an approval, praise or an acknowledgement with nothing to act on.
+  If it's a question or decision that only Justin can answer, tell him in this chat with a link to the comment.
 2. If the comment asks for a change or points out a bug or pitfall, hand it to the bot that owns the PR, with priority true.
   The owner is the bot that opened or adopted that PR when known (check Orchestrator's recent chat for which bot opened it); otherwise use the repo owner below.
   The handoff includes the PR link, a permalink to the comment and the comment's text, and asks the bot to check it against the code and sources, push a fix to the PR branch only when it's needed, never reply on the PR or in Jira, and report its verdict, with citations and the new head sha, to Orchestrator.
@@ -1104,6 +1105,7 @@ Someone commented on or reviewed one of Justin's open pull requests.
 
 - **Owner:** Orchestrator
 - **Trigger:** the same listener group as [PR feedback watch through merge](#pr-feedback-watch-through-merge), with one listener per repo: the other two client libraries (go and node), examples, Justintime50/brain and Justintime50/styles. It delivers to {owner} in Orchestrator's chat.
+- **Allowlist:** on PR comment and inline review comment events, the allowlist gates on the PR author, so every commenter on the owner's PRs wakes the routine. Review events need both the reviewer and the PR author on the allowlist, so a reviewer whose reviews should wake it goes on the list.
 - **Copy:** generalized: the employer's org and repo names, a teammate's login and bot ids.
 - **Prompt:**
 
@@ -1115,8 +1117,8 @@ Someone commented on or reviewed one of Justin's open pull requests.
   Ignore everything on anyone else's PR, and end quietly.
 1. Read the comment or review body from the event, plus the PR's other recent comments if you need context.
   A review counts too, including an approval whose body raises a point.
-  Skip it and stay quiet if Justin (Justintime50) wrote it, a bot or CI wrote it, it's only an approval, praise or an acknowledgement with nothing to act on, or it's a question or decision that only Justin can answer.
-  If it's a question for Justin, tell him in this chat with a link to the comment.
+  Skip it and stay quiet if Justin (Justintime50) wrote it, a bot or CI wrote it, or it's only an approval, praise or an acknowledgement with nothing to act on.
+  If it's a question or decision that only Justin can answer, tell him in this chat with a link to the comment.
 2. If the comment asks for a change or points out a bug or pitfall, hand it to the bot that owns the PR, with priority true.
   The owner is the bot that opened or adopted that PR when known (check Orchestrator's recent chat for which bot opened it); otherwise use the repo owner below.
   The handoff includes the PR link, a permalink to the comment and the comment's text, and asks the bot to check it against the code and sources, push a fix to the PR branch only when it's needed, never reply on the PR or in Jira, and report its verdict, with citations and the new head sha, to Orchestrator.
