@@ -36,7 +36,7 @@ The coordinator's message gives both ranges (`<old>..<new>`). Run steps 1–7 fr
    - **Back it up.** Save the current live skill, frontmatter and body word for word, to `<handoff>/<skill>-live-<date>.md` before changing it.
    - **Substitute.** Apply the account's substitutions to the repo copy, as README step 9 does: its own repos, tracker, names and the live names of skills it links, keeping account-specific lines the live skill carries. Rewrite every repo-relative `../` link to the linked skill's live name, or to the file and section on brain main (for example `BRAIN.md#always-on` in the brain repo). Then save it.
    - **Read it back,** confirm it matches the substituted text, and confirm no `../` link is left.
-4. Run steps 1–6 for your own memory and description. If both diffs are empty, record the week and stop quietly.
+4. Run steps 1–6 for your own memory and description. If both diffs are empty, still run step 4's private brain doc check, then record the week and stop quietly.
 5. Send every bot one sync message with both ranges, asking each to run this skill's steps from its own last-synced shas and reply as in [Each bot, on the sync message](#each-bot-on-the-sync-message).
 6. Re-copy any description a bot reports changed, as [update-brain-readme](../update-brain-readme/SKILL.md) says. At rollout only, send the owner one decision with every bot's memory candidates, checking each file's byte count and sha256, and relay the approved items to each bot.
 7. Record this ISO week and the new shas in the sync state file.
