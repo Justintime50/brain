@@ -410,7 +410,7 @@ Mac-session catch-up for Justin's personal Obsidian vault, obsidian-personal, on
 4b. Weekly usage snapshot (from <handoff>/usage-snapshot.json).
   Run when at least 7 days have passed since last_snapshot.
   Read the usage report twice for the last 7 days, grouped by bot and by routine, top 5 each. Use only the report's figures, following the usage-review skill.
-  The plan is Premium: record the weekly limit's percent used (current week, at snapshot time; it's shared with the plan's other apps), additional credits left, and the reset time. There's no dollar spend.
+  The plan is [the plan]: record the weekly limit's percent used (current week, at snapshot time; it's shared with the plan's other apps), additional credits left, and the reset time. There's no dollar spend.
   Append one row to Bot Team/Grok Bot usage.md via vault-write (sha guard; start from the current vault version). Columns: Week (the report's date range, labeled "(last 7 days)"), % of weekly limit, Additional credits left, Resets, Top bots (share), Top routines (share, plus "not from a routine"), and a one-line notable change vs the previous row (biggest mover in shares, or percent used). Never duplicate a week already in the table; bump updated in the frontmatter; keep the note linked from Bot Team/Bot Team.md.
   Update last_snapshot in <handoff>/usage-snapshot.json only after succeeding. Include the row's percent used, top bot and notable change in the step 5 report.
 
@@ -656,7 +656,7 @@ When it's due, ask Historian to add the period's row with the same metrics, quer
 - **Schedule:** `30 8 * * 1` in your time zone (Mondays ~8:30 AM), flexible: up to 15 min late, never early
 - **Copy:** the live prompt, saved as "Weekly Grok Bot usage log"; generalized: the time zone, the Mac's name and id, the vault path, the handoff folder (shown as `<handoff>`), the accomplishments folder, a bot id and the plan's name.
 - **Personal schedule:** no clock schedule; runs as step 4b of the [Mac-session catch-up](#mac-session-catch-up) when at least 7 days have passed since the last snapshot, the same way done-notes filing does.
-- **Personal copy:** step 4b of the Mac-session catch-up prompt, from the live text, generalized: the shared marker file's folder (shown as `<handoff>`). It differs from the work prompt: the plan is Premium, so the row records the weekly limit's percent used, additional credits left and the reset time with no dollar spend, and its state is in <handoff>/usage-snapshot.json.
+- **Personal copy:** step 4b of the Mac-session catch-up prompt, from the live text, generalized: the plan's name and the shared marker file's folder (shown as `<handoff>`). It differs from the work prompt: the plan has a weekly limit, so the row records the weekly limit's percent used, additional credits left and the reset time with no dollar spend, and its state is in <handoff>/usage-snapshot.json.
 - **Prompt:**
 
 ```text
