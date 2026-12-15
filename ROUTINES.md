@@ -27,6 +27,8 @@ The routines (times are in your own zone):
 | [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~8:45 AM | ✅ | ⬜ |
 | [Monday brain and styles PRs ready](#monday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Mondays ~8:48 AM, with a reminder at the top of the morning recap to review and merge | ✅ | ⬜ |
 | [Merge watcher](#merge-watcher) (one-shot) | Orchestrator | GitHub `pr-merged` / `pr-closed` | ✅ | ⬜ |
+| [PR feedback watch through merge](#pr-feedback-watch-through-merge) | Orchestrator | GitHub PR comments and reviews on your docs, knowledge base and product metadata repos and five client libraries | ✅ | ⬜ |
+| [PR feedback watch through merge (more repos)](#pr-feedback-watch-through-merge-more-repos) | Orchestrator | GitHub PR comments and reviews on the other two client libraries, examples, Justintime50/brain and Justintime50/styles | ✅ | ⬜ |
 | [External contributor PRs in client libraries](#external-contributor-prs-in-client-libraries) | Client Libs Engineer | GitHub `pr-opened` on Justin's seven client library repos | ✅ | ⬜ |
 
 
@@ -1066,6 +1068,63 @@ If merged: leave a short Jira comment on <ticket> that #<n> merged, with the PR 
   Tell Justin in one line in this chat.
 If closed without merging: tell Justin in one line and leave Jira alone.
 Then delete this routine.
+```
+
+### PR feedback watch through merge
+
+- **Owner:** Orchestrator
+- **Trigger:** GitHub listener group, `{"type":"group","listeners":[{"type":"github","repo":"<org>/<repo>","events":["pr-comment","inline-review-comment","review-commented","review-approved","review-changes-requested"],"userAllowlist":["Justintime50","<teammate login>"]}, …]}`, with one listener per repo: [your docs repo], [your knowledge base repo], [your product metadata repo] and five of the seven client libraries (python, ruby, php, java and csharp). It delivers to {owner} in Orchestrator's chat.
+- **Copy:** generalized: the employer's org and repo names, a teammate's login and bot ids.
+- **Prompt:**
+
+```text
+Someone commented on or reviewed one of Justin's open pull requests.
+  Justin's standing rule (Dec 14, 2026) is that every PR the bots open is watched through merge, and actionable review feedback is checked against the code and fixed only if it's really needed, so he never has to chase it.
+
+0. Act only on PRs that Justintime50 authored.
+  Ignore everything on anyone else's PR, and end quietly.
+1. Read the comment or review body from the event, plus the PR's other recent comments if you need context.
+  A review counts too, including an approval whose body raises a point.
+  Skip it and stay quiet if Justin (Justintime50) wrote it, a bot or CI wrote it, it's only an approval, praise or an acknowledgement with nothing to act on, or it's a question or decision that only Justin can answer.
+  If it's a question for Justin, tell him in this chat with a link to the comment.
+2. If the comment asks for a change or points out a bug or pitfall, hand it to the bot that owns the PR, with priority true.
+  The owner is the bot that opened or adopted that PR when known (check Orchestrator's recent chat for which bot opened it); otherwise use the repo owner below.
+  The handoff includes the PR link, a permalink to the comment and the comment's text, and asks the bot to check it against the code and sources, push a fix to the PR branch only when it's needed, never reply on the PR or in Jira, and report its verdict, with citations and the new head sha, to Orchestrator.
+  For [your docs repo], [your knowledge base repo] and [your product metadata repo], the handoff also says: follow the docs-claim-verification skill, so every new or changed claim gets call-path evidence and Adversarial Reviewer's independent check at the new head before it's pushed.
+  Repo owners: [your docs repo], [your product metadata repo] and [your knowledge base repo] (except its client library pages) go to Docs Engineer ([bot id]).
+  The seven client libraries, examples and the knowledge base's client library pages go to Client Libs Engineer ([bot id]).
+  Justintime50/brain and Justintime50/styles go to DevEnv Engineer ([bot id]).
+  Anything else goes to Platform Engineer ([bot id]).
+3. Don't message Justin about a handoff.
+  Orchestrator reports to him once the bot's verdict comes back.
+  Report in this chat only a comment that needs Justin himself; otherwise end quietly.
+```
+
+### PR feedback watch through merge (more repos)
+
+- **Owner:** Orchestrator
+- **Trigger:** the same listener group as [PR feedback watch through merge](#pr-feedback-watch-through-merge), with one listener per repo: the other two client libraries (go and node), examples, Justintime50/brain and Justintime50/styles. It delivers to {owner} in Orchestrator's chat.
+- **Copy:** generalized: the employer's org and repo names, a teammate's login and bot ids.
+- **Prompt:**
+
+```text
+Someone commented on or reviewed one of Justin's open pull requests.
+  Justin's standing rule (Dec 14, 2026) is that every PR the bots open is watched through merge, and actionable review feedback is checked against the code and fixed only if it's really needed, so he never has to chase it.
+
+0. Act only on PRs that Justintime50 authored.
+  Ignore everything on anyone else's PR, and end quietly.
+1. Read the comment or review body from the event, plus the PR's other recent comments if you need context.
+  A review counts too, including an approval whose body raises a point.
+  Skip it and stay quiet if Justin (Justintime50) wrote it, a bot or CI wrote it, it's only an approval, praise or an acknowledgement with nothing to act on, or it's a question or decision that only Justin can answer.
+  If it's a question for Justin, tell him in this chat with a link to the comment.
+2. If the comment asks for a change or points out a bug or pitfall, hand it to the bot that owns the PR, with priority true.
+  The owner is the bot that opened or adopted that PR when known (check Orchestrator's recent chat for which bot opened it); otherwise use the repo owner below.
+  The handoff includes the PR link, a permalink to the comment and the comment's text, and asks the bot to check it against the code and sources, push a fix to the PR branch only when it's needed, never reply on the PR or in Jira, and report its verdict, with citations and the new head sha, to Orchestrator.
+  Repo owners: the client libraries and examples go to Client Libs Engineer ([bot id]).
+  Justintime50/brain and Justintime50/styles go to DevEnv Engineer ([bot id]).
+3. Don't message Justin about a handoff.
+  Orchestrator reports to him once the bot's verdict comes back.
+  Report in this chat only a comment that needs Justin himself; otherwise end quietly.
 ```
 
 ### External contributor PRs in client libraries
