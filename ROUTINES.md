@@ -1028,7 +1028,7 @@ Since 2026-12-14, when Justin asked to get rid of the weekly brain lag, rules re
   If a rule shows up in a backstop, note which bot missed queuing it so the delivery can be fixed.
   When the sync re-pastes Always-on or changes a bot's description, re-copy that bot's TEAM.md entry from the live text into the next rolling brain PR in the same commit as any other edits.
 
-At the end, tell Justin in this Grok Bot chat, in one short message, the ranges synced and what changed (including any straggler rules a bot missed queuing), or one line that nothing changed.
+At the end, tell Justin in this Grok Bot chat, in one short message, the ranges synced and what changed (including any straggler rules a bot missed queuing) and each bot's description size in bytes with its change since the last sync, or one line that nothing changed.
 Never merge, force-push or approve anything.
 ```
 
