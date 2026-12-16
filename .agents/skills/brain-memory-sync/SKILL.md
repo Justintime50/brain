@@ -25,7 +25,7 @@ When the sync runs is in [Rolling README PRs](../../../BRAIN.md#rolling-readme-p
 
 ## Each bot, on the sync message
 
-The coordinator's message gives both ranges (`<old>..<new>`). Run steps 1–7 from your own last-synced shas (step 5 only when the message says it's the rollout), then reply to the coordinator in one line with your description's size in bytes, naming any description change outside the Always-on lines with the path, byte count and sha256 of a handoff file holding the new description.
+The coordinator's message gives both ranges (`<old>..<new>`). Run steps 1–7 from your own last-synced shas (step 5 only when the message says it's the rollout), then reply to the coordinator in one line, naming any description change outside the Always-on lines with the path, byte count and sha256 of a handoff file holding the new description.
 
 ## The coordinator's run
 
@@ -39,7 +39,7 @@ The coordinator's message gives both ranges (`<old>..<new>`). Run steps 1–7 fr
 4. Run steps 1–6 for your own memory and description. If both diffs are empty, still run step 4's private brain doc check, then record the week and stop quietly.
 5. Send every bot one sync message with both ranges, asking each to run this skill's steps from its own last-synced shas and reply as in [Each bot, on the sync message](#each-bot-on-the-sync-message).
 6. Re-copy any description a bot reports changed, as [update-brain-readme](../update-brain-readme/SKILL.md) says. At rollout only, send the owner one decision with every bot's memory candidates, checking each file's byte count and sha256, and relay the approved items to each bot.
-7. Record this ISO week, the new shas and each bot's description size in the sync state file.
-8. Tell the owner in one short message the ranges synced, what changed and each bot's description size in bytes with its change since the last sync.
+7. Record this ISO week and the new shas in the sync state file.
+8. Tell the owner in one short message the ranges synced and what changed.
 
 Never merge, force-push or approve anything.
