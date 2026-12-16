@@ -9,6 +9,7 @@ description: >-
 Hands each user-feedback item in a batch to support through the helpdesk, then closes it on the bot side. Run it only when the human asks.
 
 ## Rules
+- **Only support asks go to support.** Feedback that points to a real bug is pulled out of the batch, assigned to the human and investigated for a fix instead of handed off.
 - **Internal notes only.** Every helpdesk comment, including the first, is a private internal note. Never post a public reply, because support owns all customer-facing email. That's for you to know, not text for the ticket, so the note never says it.
 - **The human writes the note; the customer is only the requester.** The initial internal note is authored by the human's own helpdesk agent user. Set it explicitly when you create the ticket: the first comment's author is the ticket's submitter (for example submitter_id), which many helpdesks default to the requester. Later notes are authored by the signed-in agent. The customer is set only as the requester, the person support responds to, and never as a comment's author.
 - **Take only what the human selected.** When the human picks a requester's name and email from an admin page, use only those two values. Ignore the page's URL and everything else on it, and take every ID from the source ticket's error-tracker issue.
