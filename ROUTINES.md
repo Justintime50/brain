@@ -354,7 +354,6 @@ Nightly audit of Justin's personal Obsidian vault, obsidian-personal, on his Mac
 
 2. Otherwise audit the vault against the Vault layout rules in the Justintime50/brain BRAIN.md on main (source of truth) and obsidian-personal/private-brain.md (personal specifics; BRAIN.md wins for generic process).
   Current layout rules: every note has frontmatter status (draft | needs-review | approved | done | blocked), repo, created (YYYY-MM-DD), source, and project: "[[<repo>]]"; folders are inbox/, in-progress/, projects/<repo>/, projects/general/, specs/, archive/, Bot Team/; inbox/ holds only actionable items and plans waiting for Justin's review or approval, never past records; finished work (weekly session summaries and recurring reports included, even when they link open PRs) goes straight to projects/<repo>/ (or projects/general/) with status: done, and projects/ holds only done work; working rules and bot process never become vault notes (they live only in the brain); specs stay in specs/ through every status; flag PII in new or changed notes by path, line and kind only, never remove it; done notes are filed as projects/<repo>/<date> <repo> <topic>.md with no done/ folder; projects/<repo>.md and projects/general.md index their notes and Bot Team/Bot Team.md indexes team notes; only Justin sets approved; no new top-level folders without asking; distill, don't append; never copy raw transcripts; deletions go to Trash.
-  "Who is Justin.md" stays at the vault root as-is.
   Check frontmatter, file names, folders, and index links (missing or dead entries), plus conflict markers and anything that looks like a credential (report the path and line only, never the value).
   Flag any summary or other past record sitting in inbox/.
 
@@ -365,7 +364,6 @@ Nightly audit of Justin's personal Obsidian vault, obsidian-personal, on his Mac
   After writing, read the file back and confirm its content and sha.
   Never commit, pull, push, rewrite history or force-push; the Obsidian Git plugin syncs every 5 minutes.
   Never set status approved, never create top-level folders, never delete except by moving to Trash, never put secrets in notes.
-  Leave the who-is-justin branch alone.
   Anything ambiguous or bigger goes in the report instead of being fixed.
 
 4. Save to <handoff>/vault-audit.json: the new HEAD and porcelain sha (after your fixes), an America/Denver timestamp, and a write log (path, sha before and after, conflict yes or no) for this run.
