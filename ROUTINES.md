@@ -491,7 +491,7 @@ Weekly scan for new public online feedback about [your company] (problems, frict
   This routine stays weekly (Justin dropped the plan to make it daily, 2026-12-03).
   Be conservative: never drop scope Justin didn't explicitly remove.
 
-Each run does six things: (A) gather new online chatter from X, Trustpilot, Reddit, G2, GitHub, Stack Overflow, Hacker News, Bluesky, YouTube and the company's own social accounts (Facebook, Instagram, LinkedIn, YouTube, Threads, X) and append it to the feedback note (steps 1-7), (A2) summarize [your support channel] and [your help desk] patterns (step 4), (B) audit doneness of the user-feedback queues (step 8), (C) audit that issue-tracker and error-tracker assignees match (step 9), (D) keep Justin a watcher on every feedback ticket (step 9a), and (E) keep the patterns note current (step 9b).
+Each run does six things: (A) gather new online chatter from X, Trustpilot, Reddit, G2, Capterra, GitHub, Stack Overflow, Hacker News, Bluesky, YouTube and the company's own social accounts (Facebook, Instagram, LinkedIn, YouTube, Threads, X) and append it to the feedback note (steps 1-7), (A2) summarize [your support channel] and [your help desk] patterns (step 4), (B) audit doneness of the user-feedback queues (step 8), (C) audit that issue-tracker and error-tracker assignees match (step 9), (D) keep Justin a watcher on every feedback ticket (step 9a), and (E) keep the patterns note current (step 9b).
   The queues are the feedback project <KEY> in [your issue tracker] (issue-tracker connector), the user-feedback issues in [your error tracker] (error-tracker connector), and [another team]'s tickets listed in the note's "## Follow up" section.
   Leave [the owner's separate-effort ticket] and its error-tracker issue out of B and C entirely.
 
@@ -526,7 +526,9 @@ Rules: read only, except appending to the feedback note, updating the patterns n
      Read the full text from note_tweet.text.
    - GitHub: new issues on [your public repos].
    - Stack Overflow: new questions on [your tag], plus a search for the company name, using the Stack Exchange API.
-   - Trustpilot ([your Trustpilot page]) and G2 ([your G2 page]): one page read each, no crawling.
+   - Trustpilot ([your Trustpilot page]), G2 ([your G2 page]) and Capterra ([your Capterra page]): one page read each, no crawling.
+     G2 bought Capterra, GetApp and Software Advice from Gartner in early 2026, and since Nov 10, 2026 all four share one review system, so new Capterra reviews overlap with G2 (some are marked "Originally submitted on G2"): dedupe them against G2 items.
+     Capterra still holds older reviews of its own, shared with GetApp and Software Advice, so reading Capterra covers those two; don't add them as separate sources.
      Skip reviews that aren't about the product.
    - Reddit: search the web for new threads about [your company], then read them.
    - Status page ([your status page], public incidents JSON): only to match items to incidents.
@@ -604,7 +606,7 @@ Rules: read only, except appending to the feedback note, updating the patterns n
 9b. Patterns note (E) (Justin, 2026-12-08).
   The rolling, historical patterns note `Feedback/[your company] Feedback Patterns.md` (find it by name if it moved) holds only recurring themes, closed or open, each with a plain theme, status (Outstanding, or Fixed with date and how), dated history lines and a few <KEY> keys, ordered by weight and recency under a short CEO summary.
   Every week, regardless of source:
-   - Check each new item from steps 3-4 (X, Trustpilot, Reddit, G2, GitHub, Stack Overflow, Hacker News, Bluesky, YouTube, the step 3a socials and the support-channel and help-desk topic counts) and every <KEY> item added to the feedback note since the last run against it.
+   - Check each new item from steps 3-4 (X, Trustpilot, Reddit, G2, Capterra, GitHub, Stack Overflow, Hacker News, Bluesky, YouTube, the step 3a socials and the support-channel and help-desk topic counts) and every <KEY> item added to the feedback note since the last run against it.
      If one fits an existing pattern, add a dated "grown" history line and update its count.
      Start a new pattern only when at least 3 separate reports share a theme.
      One-offs never go in.
