@@ -39,6 +39,7 @@ Hands each user-feedback item in a batch to support through the helpdesk, then c
    - the ticket is unassigned;
    - the note text matches the original, and every ID's label matches where that ID came from.
 8. **Close the source.** Close the ticket and its error-tracker issue with the comment "Handed off to support: <helpdesk link>", and assign both to the human. Follow the [jira-ticket-implement](../jira-ticket-implement/SKILL.md) skill for the ticket.
-9. **Clean up.** Remove the item from the feedback note and update the note's counts, using the vault-write skill.
-10. **Clear the intake.** Once every handoff is verified, truncate the intake file to empty, keeping only the lines that failed.
-11. **Report** any image on the source ticket or its error-tracker issue (file name and where it is) next to its helpdesk link so the human can upload it by hand. Then report the ticket keys, helpdesk links, the readback (note author, requester, ID labels) and anything odd to the coordinator. Then delete the requester details from your working context.
+9. **Mark it in chat.** Add a :handshake: reaction to the item's original error-tracker feedback message in the feedback chat channel (match it by the error-tracker feedback link or short ID), so people can see at a glance it was handed off. Skip it if the reaction is already there. The human asked for this standing reaction, so it needs no draft.
+10. **Clean up.** Remove the item from the feedback note and update the note's counts, using the vault-write skill.
+11. **Clear the intake.** Once every handoff is verified, truncate the intake file to empty, keeping only the lines that failed.
+12. **Report** any image on the source ticket or its error-tracker issue (file name and where it is) next to its helpdesk link so the human can upload it by hand. Then report the ticket keys, helpdesk links, the reacted message's permalink, the readback (note author, requester, ID labels) and anything odd to the coordinator. Then delete the requester details from your working context.
