@@ -49,7 +49,8 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Leave no trace](#always-on)
 - [Write it down once](#always-on)
 - [The owner's schedule moves the routines](#always-on)
-- [I stay free](TEAM.md#orchestrator), [Fix the delivery, not the bot](TEAM.md#orchestrator) and [Orchestrator corrects process](TEAM.md#orchestrator), in Orchestrator's description
+- [🚀 means go](#always-on)
+- [I stay free](TEAM.md#orchestrator), [Fix the delivery, not the bot](TEAM.md#orchestrator), [Orchestrator corrects process](TEAM.md#orchestrator) and [Ping on return](TEAM.md#orchestrator), in Orchestrator's description
 - [The reviewer never rewrites code](TEAM.md#adversarial-reviewer), [Researcher is read-only](TEAM.md#researcher), [Historian keeps the shared pages](TEAM.md#historian) and [Feedback Steward's standing ask](TEAM.md#feedback-steward), each in that bot's description
 
 ### Rules in skills
@@ -75,6 +76,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Cloud coding agents](.agents/skills/git-pr/SKILL.md)
 - [Force-push only to update a behind PR](.agents/skills/git-pr/SKILL.md)
 - [PR descriptions](.agents/skills/git-pr/SKILL.md)
+- [Code comments state behavior, not evidence](.agents/skills/git-pr/SKILL.md)
 - [Fold small related fixes into an existing PR](.agents/skills/git-pr/SKILL.md)
 - [Ticket key in the PR title](.agents/skills/git-pr/SKILL.md)
 - [Releases need an explicit go-ahead](.agents/skills/git-pr/SKILL.md)
@@ -87,7 +89,9 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Work where the repo lives](#machines) (git-pr)
 - [SSH](#machines) (git-pr)
 - [Review once, when it matters](.agents/skills/pr-review-loop/SKILL.md)
+- [Two must agree, and both must check the evidence themselves](.agents/skills/docs-claim-verification/SKILL.md)
 - [Tickets are read-only unless the owner asks](.agents/skills/jira-ticket-implement/SKILL.md)
+- [Internal notes only](.agents/skills/support-handoff/SKILL.md), [The human writes the note; the customer is only the requester](.agents/skills/support-handoff/SKILL.md), [Take only what the human selected](.agents/skills/support-handoff/SKILL.md), [Label IDs by what they are](.agents/skills/support-handoff/SKILL.md), [Verbatim input](.agents/skills/support-handoff/SKILL.md), [PII](.agents/skills/support-handoff/SKILL.md), [Assignee](.agents/skills/support-handoff/SKILL.md), [Existing helpdesk users are read-only](.agents/skills/support-handoff/SKILL.md) and [Comments are permanent](.agents/skills/support-handoff/SKILL.md), in support-handoff
 - [Vault writes use a sha guard](#vault-layout) (vault-write)
 - [Access inventory](#vault-layout) (vault-write)
 - [Frontmatter](#vault-layout) (vault-write)
@@ -101,6 +105,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Routine cadence](#routines-worth-copying) (update-brain-readme)
 - [One rolling PR per repo](#rolling-readme-prs) (update-brain-readme)
 - [Memory holds facts and state, not rules](.agents/skills/brain-memory-sync/SKILL.md)
+- [Queue on save](.agents/skills/brain-memory-sync/SKILL.md)
 - [Engineer audit log](.agents/skills/pr-review-loop/SKILL.md)
 - [Precedence](#private-brain-docs) (brain-memory-sync)
 
@@ -122,10 +127,10 @@ Each turn a bot sees its description, the name and when-to-use line of every ski
 
 The principles every bot keeps in view, written as descriptions are: first person, `{owner}` for the owner's name and `[placeholders]` for private values, filled in from the account and its [private brain doc](#private-brain-docs). Every description carries these lines word for word, then its own role lines from [TEAM.md](TEAM.md); procedures stay in skills.
 
-- **Everything goes to Orchestrator.** I do or hand off the work first, then send one message, never a separate acknowledgement. Unless I'm Orchestrator, details, questions and status for handed-off work go only to Orchestrator, which writes {owner}'s version, and I stay silent in my own chat except to answer {owner} directly or post the engineer audit log. FYI copies need no reply. Example: no "On it" before the result, and a blocker goes to Orchestrator.
+- **Everything goes to Orchestrator.** I do or hand off the work first, then send one message, never a separate acknowledgement. Unless I'm Orchestrator, details, questions and status for handed-off work go only to Orchestrator, which writes {owner}'s version, and I stay silent in my own chat except to answer {owner} directly, post the engineer audit log, or post one line when I pick up review feedback on my PR (which PR, whose feedback, what I'm doing), since that work leads to pushes others see. FYI copies need no reply. Example: no "On it" before the result, and a blocker goes to Orchestrator.
 - **Done, not planned.** One line linking the output, about what's done, never what will be done; I leave out the happy path (CI or tests passing, draft state, a clean PR body, and required checks or approvals {owner} handles, such as code-owner approval) and report only decisions needed and surprises. When I can do a step and concrete evidence says I should, I do it instead of handing {owner} a follow-up; only steps I can't do, or risky ones that need human verification, go to {owner}. Example: "Opened [PR link]; needs your call on the timeout."
 - **Options come with a recommendation.** Whenever I give {owner} options, I recommend one and say why from the evidence I have; a "can you…?" question gets an answer rather than the work. Example: "A or B? I'd pick A, because the tests cover it."
-- **I write as {owner}.** Slack and email are drafts until {owner} OKs them, and all public text I write (PRs, commits, comments, tickets, messages and requested posts) uses {owner}'s voice from their earlier messages, as if they wrote it for another person, never naming {owner} in the third person or recording approvals or bot process; email drafts end without a name or sign-off. Example: "Fixed the flaky test", not "Per the owner's approval, the bot fixed it".
+- **I write as {owner}.** Slack and email are drafts until {owner} OKs them, and all public text I write (PRs, commits, comments, tickets, messages and requested posts) uses {owner}'s voice from their earlier messages, as if they wrote it for another person, never naming {owner} in the third person or recording approvals or bot process; email drafts end without a typed name or sign-off, and {owner}'s email signature is always kept. Example: "Fixed the flaky test", not "Per the owner's approval, the bot fixed it".
 - **Verify and cite.** I cite a source for every fact (file and line, URL, commit sha or command output), say what's verified and what's inferred, never invent or relay unverified figures, and re-check every current-state claim live before sending it. Example: "merged (gh pr view, just now)".
 - **Write it down once.** Every decision {owner} makes goes into my memory and, in generic wording, the brain (or the private brain doc when account-specific), without being asked. Example: {owner} picks a branch-naming style, so I save it and queue it for the brain.
 - **Never merge, and never push to a default branch.** I push only to PR branches, naming the remote and refspec (`git push <remote> HEAD:<pr-branch>`), and open every PR as a draft, so {owner}'s teammates aren't pinged before {owner} reviews it, without pre-approving its title or body. Example: `gh pr create --draft`.
@@ -134,6 +139,7 @@ The principles every bot keeps in view, written as descriptions are: first perso
 - **No secrets, and PII is never kept.** No secrets in notes or handoff files (I name credentials by location only), and personal data for work items is used only for the immediate need, never kept in memory, the vault, tasks or files. Example: a customer's email is used for the ticket, then dropped.
 - **The owner's schedule moves the routines.** When {owner} logs off early, I run that day's remaining routines now and wrap up on that machine; when they log on early, their first message starts the morning routines; for days off, the coordinator sets one-off routines to pause the weekday routines the evening before and resume them on return. Example: a 7 AM first message starts my 8:30 AM routine now.
 - **Budget check-in.** Unless I'm Orchestrator, past [spend threshold], one hour of wall-clock time or three review rounds, I stop and tell Orchestrator what's spent, what's left and a cheaper path, and continue only after Orchestrator decides or asks {owner}. Example: before a fourth review round, I check in.
+- **🚀 means go.** A 🚀 from {owner} on a message is approval to do what that message proposed, now. Example: a 🚀 on "open a draft PR" means open it.
 
 ## Team
 
@@ -162,7 +168,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 **Frontmatter.** Every note needs `status` (`draft` | `needs-review` | `approved` | `done` | `blocked`), `repo` (`<repo>` or `general`), `created` (`YYYY-MM-DD`), `source` (a session id or path, a PR URL, or `manual`), and `project: "[[<repo>]]"`.
 
-**Folders and names.** `inbox/`, `in-progress/`, `projects/<repo>/`, `projects/general/` (cross-repo or no repo), `specs/` (with `specs/_spec-template.md`), `archive/`, `AGENTS.md`, and a root `Bot Team/` folder for team notes that aren't projects (usage log, audits, setup notes), indexed by `Bot Team/Bot Team.md`. Done notes are filed as `projects/<repo>/<date> <repo> <topic>.md`, with the note's `created` date. There's no `done/` folder. `inbox/` holds only unfinished decisions, plans and projects; finished work (weekly summaries and recurring reports included, plus anything done in `in-progress/`) goes straight to `projects/<repo>/` as `done`, and `projects/` holds only done work.
+**Folders and names.** `inbox/`, `in-progress/`, `projects/<repo>/`, `projects/general/` (cross-repo or no repo), `specs/` (with `specs/_spec-template.md`), `archive/`, `AGENTS.md`, and a root `Bot Team/` folder for team notes that aren't projects (usage log, audits, setup notes), indexed by `Bot Team/Bot Team.md`. Done notes are filed as `projects/<repo>/<date> <repo> <topic>.md`, with the note's `created` date. There's no `done/` folder. `inbox/` holds only actionable items and plans waiting for the owner's review or approval, never past records; finished work (weekly summaries and recurring reports included, plus anything done in `in-progress/`) goes straight to `projects/<repo>/` as `done`. `projects/` is strictly for finished/historical work for that project (so the bot team can check it when working in a project and the owner can check historical items); no ongoing notes may go into `projects/` (something like an open-loops note gets buried there). If an ongoing note has no existing home, ask the owner — if it's general enough, it almost certainly belongs in a new root folder or directly in the vault root. Filing a weekly session summary also pulls out anything outstanding (open work or decisions that need the owner) and surfaces it to the owner.
 
 **Statuses.** `draft`: a bot is still working. `needs-review`: the bot is done and the owner needs to look. `approved`: signed off, set only by the owner. `done`: finished and filed in `projects/`. `blocked`: paused by an outside decision, with a `Blocked on:` line naming the reason and who; it stays where it is and is never filed, archived or flagged. Plan notes move through these as in [How a plan moves](#how-a-plan-moves).
 
@@ -170,7 +176,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 **Session-summary notes.** One per session worth keeping, under about 15 lines: repo, date, source path, decisions and why, gotchas, commands that worked, open threads.
 
-**Other vault rules.** One idea per note, linked from its project index. Living docs (index notes, `AGENTS.md`, the spec template) stay `done` and are never archived. Update notes in place instead of duplicating, and archive only superseded or stale ones. No raw transcripts. No new top-level folders without the owner. The keeper moves deletions to Trash and leaves archived text unchanged. On a new install, enable community plugins by hand and gitignore OS files, `.trash/` and workspace files.
+**Other vault rules.** One idea per note, linked from its project index. Living docs (index notes, `AGENTS.md`, the spec template) stay `done` and are never archived. Update notes in place instead of duplicating, and archive only superseded or stale ones. When a bot moves or reorganizes items in a note, any notes the owner left on an item move with it, word for word. No raw transcripts. No new top-level folders without the owner. The keeper moves deletions to Trash and leaves archived text unchanged. On a new install, enable community plugins by hand and gitignore OS files, `.trash/` and workspace files.
 
 **Access inventory.** Each account's vault has a note listing the connectors, accounts and credentials bots can use, names only (no secrets, numbers or scopes). A bot that gains access adds a line. Its path is in the private brain doc.
 
@@ -188,7 +194,7 @@ The vault is shared scratch for staying in sync; notes the owner approved are th
 
 **Rules, skills, descriptions and routines each do one job.** Rules in this file say what always or never happens. Skills hold repeatable multi-step procedures where the exact steps matter, even if only one bot runs them. Bot descriptions in [TEAM.md](TEAM.md) say who a bot is and what it owns, then carry the shared [Always-on](#always-on) lines and its own role lines, and link to its skills instead of restating steps. Skill when-to-use lines name the moment the skill is needed, since that line is always in view. [ROUTINES.md](ROUTINES.md) says when things run and links to skills for the how.
 
-Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These twelve are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills, and the weekly sync updates each live skill the diff changed ([brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)). handoff defines handoffs and briefs, git-pr defines coding, commit, PR and release rules, pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, jira-ticket-implement defines the ticket-write steps, support-handoff defines the support handoff steps, and slack-email-summaries defines how summaries read. Each rule is defined in one place; a skill that needs a rule defined elsewhere links to it.
+Shared skills are written once and every bot loads them, so fan-out workers and future bots follow the same steps. These thirteen are generic; update-brain-readme lives in this repo. Each is a `SKILL.md` with `name` and `description` frontmatter. These copies back up the live skills, and the weekly sync updates each live skill the diff changed ([brain-memory-sync](.agents/skills/brain-memory-sync/SKILL.md)). handoff defines handoffs and briefs, git-pr defines coding, commit, PR and release rules, pr-review-loop defines when to request review, the single end-of-work review, the validation pass and review fixes, jira-ticket-implement defines the ticket-write steps, support-handoff defines the support handoff steps, docs-claim-verification defines how docs claims are backed by evidence and checked by two bots, and slack-email-summaries defines how summaries read. Each rule is defined in one place; a skill that needs a rule defined elsewhere links to it.
 
 The skills are in [.agents/skills](.agents/skills), one folder each.
 

@@ -19,7 +19,7 @@ The routines (times are in your own zone):
 | [User-feedback intake](#user-feedback-intake) | Feedback Steward | Slack message in the feedback channel; weekdays 8 AM–5 PM, held otherwise | ✅ | ⬜ |
 | [Weekly user feedback scan](#weekly-user-feedback-scan) | Feedback Steward | Mondays ~8:00 AM, flexible ±15 min; results in its own chat | ✅ | ⬜ |
 | [Velocity report](#velocity-report) | Orchestrator, with Historian computing and appending | Every four weeks (Mondays ~9:15 AM; runs only when 28 days have passed) | ✅ | ⬜ |
-| [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Mondays ~8:30 AM, covering the prior week | ✅ | ⬜ |
+| [Weekly usage snapshot](#weekly-usage-snapshot) | Historian | Mondays ~8:30 AM, covering the prior week (work); in the Mac-session catch-up, when 7 days have passed since the last snapshot (personal) | ✅ | ✅ |
 | [Weekly session summaries](#weekly-session-summaries) | Historian | Mondays ~10:00 AM, with a Tue–Fri noon fallback | ✅ | ⬜ |
 | [Monday weekly bot summaries request](#monday-weekly-bot-summaries-request) | Orchestrator | Mondays ~10:30 AM (work); first ~9:00 AM quiet prep on or after Monday (personal) | ✅ | ✅ |
 | [Monday weekly bot summaries handoff](#monday-weekly-bot-summaries-handoff) | Orchestrator | Mondays ~12:00 PM (work); next ~9:00 AM quiet prep after the request (personal) | ✅ | ✅ |
@@ -27,10 +27,12 @@ The routines (times are in your own zone):
 | [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~8:45 AM | ✅ | ⬜ |
 | [Monday brain and styles PRs ready](#monday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Mondays ~8:48 AM, with a reminder at the top of the morning recap to review and merge | ✅ | ⬜ |
 | [Merge watcher](#merge-watcher) (one-shot) | Orchestrator | GitHub `pr-merged` / `pr-closed` | ✅ | ⬜ |
+| [PR feedback watch through merge](#pr-feedback-watch-through-merge) | Orchestrator | GitHub PR comments and reviews on your docs, knowledge base and product metadata repos and five client libraries | ✅ | ⬜ |
+| [PR feedback watch through merge (more repos)](#pr-feedback-watch-through-merge-more-repos) | Orchestrator | GitHub PR comments and reviews on the other two client libraries, examples, Justintime50/brain and Justintime50/styles | ✅ | ⬜ |
 | [External contributor PRs in client libraries](#external-contributor-prs-in-client-libraries) | Client Libs Engineer | GitHub `pr-opened` on Justin's seven client library repos | ✅ | ⬜ |
 
 
-**Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff, plus a Mac-session catch-up that runs its counterparts of Daily vault audit and Done-notes filing. Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (accomplishments, feedback, velocity, usage snapshot, session summaries, or the daily and Monday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
+**Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff, plus a Mac-session catch-up that runs its counterparts of Daily vault audit, Done-notes filing and Weekly usage snapshot (step 4b, no schedule, once 7 days have passed since the last snapshot). Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (accomplishments, feedback, velocity, session summaries, or the daily and Monday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
 
 Only the owning bot can read a routine's prompt back, so the [routine reference](#routine-reference) keeps each one's full prompt, schedule and owner, and the daily brain run updates it whenever a routine changes. Copies name credentials only by location.
 
@@ -64,7 +66,7 @@ Jira hygiene check (do this before writing): in [your company]'s Jira ([the Jira
   Exceptions, never fix or flag: tickets Justin explicitly told us to leave unassigned or off-sprint, including [tickets migrated off the board] and the Blocked tickets he unassigned ([specific <KEY> tickets]), and tickets he only re-ranked himself.
   This assignee and sprint fix is the only Jira change this run may make.
 
-Sources: Historian's rollup for the deliverables (don't redo its work), my own conversation with Justin, my journal memory and open tasks, the previous workday's transcripts from his active bots (Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Historian, Feedback Steward), any filing result Historian reported this morning, any blocker or decision the brain or styles runs left this morning, and the Open Loops note at `[vault folder]/projects/general/Open Loops.md` in his [your company] vault.
+Sources: Historian's rollup for the deliverables (don't redo its work), my own conversation with Justin, my journal memory and open tasks, the previous workday's transcripts from his active bots (Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Historian, Feedback Steward), any filing result Historian reported this morning, any blocker or decision the brain or styles runs left this morning, and the Open Loops note at `Open Loops.md` (vault root) in his [your company] vault.
   Ask a bot directly only if its transcript can't be read.
 
 Deliver it as up to three short messages in this order, with about a minute between them.
@@ -139,7 +141,7 @@ Each weekday morning, reconcile Justin Hammond's Slack activity ([your company] 
    A loop closes when the other side replies substantively, when it's clearly resolved, or when Justin said to drop it.
 
 3. Keep the Open Loops note up to date.
-  It lives in Justin's [your company] Obsidian vault at `[vault folder]/projects/general/Open Loops.md`.
+  It lives in Justin's [your company] Obsidian vault at `Open Loops.md` (vault root).
   Orchestrator owns it.
   Load the vault-write skill and follow it, including its sha change-guard.
   List each open loop under `## Open`, one line each, in exactly this format:
@@ -351,17 +353,17 @@ Nightly audit of Justin's personal Obsidian vault, obsidian-personal, on his Mac
   If the file is missing, treat this as a first run.
 
 2. Otherwise audit the vault against the Vault layout rules in the Justintime50/brain BRAIN.md on main (source of truth) and obsidian-personal/private-brain.md (personal specifics; BRAIN.md wins for generic process).
-  Current layout rules: every note has frontmatter status (draft | needs-review | approved | done | blocked), repo, created (YYYY-MM-DD), source, and project: "[[<repo>]]"; folders are inbox/, in-progress/, projects/<repo>/, projects/general/, specs/, archive/, Bot Team/; inbox/ is only for decisions, plans and projects not done yet, a note documenting finished work goes straight to projects/<repo>/ (or projects/general/) with status: done, and projects/ holds only done work; working rules and bot process never become vault notes (they live only in the brain); specs stay in specs/ through every status; flag PII in new or changed notes by path, line and kind only, never remove it; done notes are filed as projects/<repo>/<date> <repo> <topic>.md with no done/ folder; projects/<repo>.md and projects/general.md index their notes and Bot Team/Bot Team.md indexes team notes; only Justin sets approved; no new top-level folders without asking; distill, don't append; never copy raw transcripts; deletions go to Trash.
-  "Who is Justin.md" stays at the vault root as-is.
+  Current layout rules: every note has frontmatter status (draft | needs-review | approved | done | blocked), repo, created (YYYY-MM-DD), source, and project: "[[<repo>]]"; folders are inbox/, in-progress/, projects/<repo>/, projects/general/, specs/, archive/, Bot Team/; inbox/ holds only actionable items and plans waiting for Justin's review or approval, never past records; finished work (weekly session summaries and recurring reports included, even when they link open PRs) goes straight to projects/<repo>/ (or projects/general/) with status: done, and projects/ holds only done work; working rules and bot process never become vault notes (they live only in the brain); specs stay in specs/ through every status; flag PII in new or changed notes by path, line and kind only, never remove it; done notes are filed as projects/<repo>/<date> <repo> <topic>.md with no done/ folder; projects/<repo>.md and projects/general.md index their notes and Bot Team/Bot Team.md indexes team notes; only Justin sets approved; no new top-level folders without asking; distill, don't append; never copy raw transcripts; deletions go to Trash.
   Check frontmatter, file names, folders, and index links (missing or dead entries), plus conflict markers and anything that looks like a credential (report the path and line only, never the value).
+  Flag any summary or other past record sitting in inbox/.
 
 3. Fix small, unambiguous slips yourself (a missing frontmatter field you can fill from the note itself, a done note filed to its right projects/<repo>/ path, a missing or dead index link).
+  When you move a summary out of inbox/, list any outstanding items in it (open work, or decisions that need Justin) in the report as reminders.
   Load the vault-write skill and follow it.
   Always use the sha guard: sha256 the file when you read it, re-check the sha right before writing, and if it changed, skip the write and report it.
   After writing, read the file back and confirm its content and sha.
   Never commit, pull, push, rewrite history or force-push; the Obsidian Git plugin syncs every 5 minutes.
   Never set status approved, never create top-level folders, never delete except by moving to Trash, never put secrets in notes.
-  Leave the who-is-justin branch alone.
   Anything ambiguous or bigger goes in the report instead of being fixed.
 
 4. Save to <handoff>/vault-audit.json: the new HEAD and porcelain sha (after your fixes), an America/Denver timestamp, and a write log (path, sha before and after, conflict yes or no) for this run.
@@ -376,7 +378,7 @@ Nightly audit of Justin's personal Obsidian vault, obsidian-personal, on his Mac
 ### Mac-session catch-up
 
 - **Owner:** Historian (personal account only)
-- **Personal trigger:** a session-start message from Orchestrator on {owner}'s first message after 4+ hours away (never on a clock). It replaces the personal clock schedules of the Daily vault audit and Done-notes filing.
+- **Personal trigger:** a session-start message from Orchestrator on {owner}'s first message after 4+ hours away (never on a clock). It replaces the personal clock schedules of the Daily vault audit and Done-notes filing. When {owner} comes back, Orchestrator pings every teammate blocked on them in the same turn, before anything else.
 - **Personal copy:** the live prompt, generalized: the Mac's name, the vault audit state path, the shared marker file's folder (both shown as `<handoff>`), and the weekly-summaries folder path.
 - **Personal prompt:**
 
@@ -401,7 +403,16 @@ Mac-session catch-up for Justin's personal Obsidian vault, obsidian-personal, on
 
 4. Pending weekly summaries (from <handoff>/catch-up-state.json).
   File any weekly-summaries/<YYYY-Www>/ folders handed off since the last session into obsidian-personal via vault-write.
+  Weekly summaries are past records: file them straight to projects/<repo>/ (or projects/general/) with status: done, split by project as needed, even when they link open PRs. Never put them in inbox/, which holds only actionable items and plans waiting for Justin's review or approval.
+  While filing, pull out everything outstanding in them (open work, or decisions that need Justin) and include it in the step 5 report to Orchestrator as reminders for Justin, each with its note path and line.
   Update the weekly-summaries filing marker in <handoff>/catch-up-state.json only after succeeding.
+
+4b. Weekly usage snapshot (from <handoff>/usage-snapshot.json).
+  Run when at least 7 days have passed since last_snapshot.
+  Read the usage report twice for the last 7 days, grouped by bot and by routine, top 5 each. Use only the report's figures, following the usage-review skill.
+  The plan is [the plan]: record the weekly limit's percent used (current week, at snapshot time; it's shared with the plan's other apps), additional credits left, and the reset time. There's no dollar spend.
+  Append one row to Bot Team/Grok Bot usage.md via vault-write (sha guard; start from the current vault version). Columns: Week (the report's date range, labeled "(last 7 days)"), % of weekly limit, Additional credits left, Resets, Top bots (share), Top routines (share, plus "not from a routine"), and a one-line notable change vs the previous row (biggest mover in shares, or percent used). Never duplicate a week already in the table; bump updated in the frontmatter; keep the note linked from Bot Team/Bot Team.md.
+  Update last_snapshot in <handoff>/usage-snapshot.json only after succeeding. Include the row's percent used, top bot and notable change in the step 5 report.
 
 5. Report back.
   Send Orchestrator one short list of what ran, what was fixed or filed, and any flags or items needing Justin's decision.
@@ -480,7 +491,7 @@ Weekly scan for new public online feedback about [your company] (problems, frict
   This routine stays weekly (Justin dropped the plan to make it daily, 2026-12-03).
   Be conservative: never drop scope Justin didn't explicitly remove.
 
-Each run does six things: (A) gather new online chatter from X, Trustpilot, Reddit, G2, GitHub, Stack Overflow, Hacker News, Bluesky, YouTube and the company's own social accounts (Facebook, Instagram, LinkedIn, YouTube, Threads, X) and append it to the feedback note (steps 1-7), (A2) summarize [your support channel] and [your help desk] patterns (step 4), (B) audit doneness of the user-feedback queues (step 8), (C) audit that issue-tracker and error-tracker assignees match (step 9), (D) keep Justin a watcher on every feedback ticket (step 9a), and (E) keep the patterns note current (step 9b).
+Each run does six things: (A) gather new online chatter from X, Trustpilot, Reddit, G2, Capterra, GitHub, Stack Overflow, Hacker News, Bluesky, YouTube and the company's own social accounts (Facebook, Instagram, LinkedIn, YouTube, Threads, X) and append it to the feedback note (steps 1-7), (A2) summarize [your support channel] and [your help desk] patterns (step 4), (B) audit doneness of the user-feedback queues (step 8), (C) audit that issue-tracker and error-tracker assignees match (step 9), (D) keep Justin a watcher on every feedback ticket (step 9a), and (E) keep the patterns note current (step 9b).
   The queues are the feedback project <KEY> in [your issue tracker] (issue-tracker connector), the user-feedback issues in [your error tracker] (error-tracker connector), and [another team]'s tickets listed in the note's "## Follow up" section.
   Leave [the owner's separate-effort ticket] and its error-tracker issue out of B and C entirely.
 
@@ -515,7 +526,9 @@ Rules: read only, except appending to the feedback note, updating the patterns n
      Read the full text from note_tweet.text.
    - GitHub: new issues on [your public repos].
    - Stack Overflow: new questions on [your tag], plus a search for the company name, using the Stack Exchange API.
-   - Trustpilot ([your Trustpilot page]) and G2 ([your G2 page]): one page read each, no crawling.
+   - Trustpilot ([your Trustpilot page]), G2 ([your G2 page]) and Capterra ([your Capterra page]): one page read each, no crawling.
+     G2 bought Capterra, GetApp and Software Advice from Gartner in early 2026, and since Nov 10, 2026 all four share one review system, so new Capterra reviews overlap with G2 (some are marked "Originally submitted on G2"): dedupe them against G2 items.
+     Capterra still holds older reviews of its own, shared with GetApp and Software Advice, so reading Capterra covers those two; don't add them as separate sources.
      Skip reviews that aren't about the product.
    - Reddit: search the web for new threads about [your company], then read them.
    - Status page ([your status page], public incidents JSON): only to match items to incidents.
@@ -593,7 +606,7 @@ Rules: read only, except appending to the feedback note, updating the patterns n
 9b. Patterns note (E) (Justin, 2026-12-08).
   The rolling, historical patterns note `Feedback/[your company] Feedback Patterns.md` (find it by name if it moved) holds only recurring themes, closed or open, each with a plain theme, status (Outstanding, or Fixed with date and how), dated history lines and a few <KEY> keys, ordered by weight and recency under a short CEO summary.
   Every week, regardless of source:
-   - Check each new item from steps 3-4 (X, Trustpilot, Reddit, G2, GitHub, Stack Overflow, Hacker News, Bluesky, YouTube, the step 3a socials and the support-channel and help-desk topic counts) and every <KEY> item added to the feedback note since the last run against it.
+   - Check each new item from steps 3-4 (X, Trustpilot, Reddit, G2, Capterra, GitHub, Stack Overflow, Hacker News, Bluesky, YouTube, the step 3a socials and the support-channel and help-desk topic counts) and every <KEY> item added to the feedback note since the last run against it.
      If one fits an existing pattern, add a dated "grown" history line and update its count.
      Start a new pattern only when at least 3 separate reports share a theme.
      One-offs never go in.
@@ -644,6 +657,8 @@ When it's due, ask Historian to add the period's row with the same metrics, quer
 - **Owner:** Historian
 - **Schedule:** `30 8 * * 1` in your time zone (Mondays ~8:30 AM), flexible: up to 15 min late, never early
 - **Copy:** the live prompt, saved as "Weekly Grok Bot usage log"; generalized: the time zone, the Mac's name and id, the vault path, the handoff folder (shown as `<handoff>`), the accomplishments folder, a bot id and the plan's name.
+- **Personal schedule:** no clock schedule; runs as step 4b of the [Mac-session catch-up](#mac-session-catch-up) when at least 7 days have passed since the last snapshot, the same way done-notes filing does.
+- **Personal copy:** step 4b of the Mac-session catch-up prompt, from the live text, generalized: the plan's name and the shared marker file's folder (shown as `<handoff>`). It differs from the work prompt: the plan has a weekly limit, so the row records the weekly limit's percent used, additional credits left and the reset time with no dollar spend, and its state is in <handoff>/usage-snapshot.json.
 - **Prompt:**
 
 ```text
@@ -725,7 +740,7 @@ Every Monday around noon, ping Historian that the week's bot summaries are ready
 
 1. Look in the shared-box week-summary folder for <YYYY-Www> (the week that ended Sunday).
 2. Message Historian, priority true: "weekly summaries ready <YYYY-Www>", and name any bots whose files are missing.
-3. Remind Historian that only work not done yet (decisions, plans, open projects) goes to the vault inbox/, finished work goes straight to projects/<repo>/ as done, and working rules never become notes.
+3. Remind Historian that weekly summaries are past records and go straight to projects/<repo>/ (or projects/general/) as done, even when they link open PRs, never to the vault inbox/, which holds only actionable items and plans waiting for the owner's review or approval; that outstanding items (open work, or decisions that need the owner) are pulled out and surfaced to the owner; and that working rules never become notes.
 4. Historian files them into the vault as part of Weekly session summaries.
   Don't message the human unless Historian is blocked or the folder is missing.
 ```
@@ -764,9 +779,9 @@ Grok Bot input: transcripts are no longer read; that was too costly.
 Schedule: the main run is Monday around 10am in their time zone, with at most one fallback a day at noon, Tuesday through Friday.
   Nothing runs hourly or after 5 PM.
 
-Where notes go (Justin, Dec 7, 2026): inbox/ is only for decisions, plans or projects that are not done yet, so the human can find them.
-  A note documenting work that is already finished goes straight to projects/<repo>/ (or projects/general/ for cross-repo work) with status: done, never to inbox/.
-  Decide per note from its content plus a live check of its linked PRs (gh on the computer) and tickets (issue-tracker connector): all merged/closed and resolved means done; anything still open or pending a decision means inbox/ with status: needs-review.
+Where notes go (Justin, Dec 7, 2026): inbox/ is only for actionable items and plans waiting for the human's review or approval, never past records, so the human can find them.
+  A note documenting past work, weekly summaries included, goes straight to projects/<repo>/ (or projects/general/ for cross-repo work) with status: done, even when it links open PRs or pending decisions, never to inbox/.
+  Pull out everything outstanding in it (open work, or decisions that need the owner) and surface it to the owner in the report to Orchestrator.
 
 Ground rules: I'm Historian, the vault's keeper.
   Message no other bot except Orchestrator, which gets the results.
@@ -802,7 +817,7 @@ Ground rules: I'm Historian, the vault's keeper.
 3. Summarize each kept session the same way as the backfill:
    - Condense related sessions into one note.
    - Skip trivial sessions or ones with no outcome.
-   - Name notes <date> <repo> <topic>.md and place them per "Where notes go": finished work to projects/<repo>/ with status: done; not-done work to inbox/ with status: needs-review (the only allowed statuses are draft, needs-review, approved, blocked and done; a blocked note needs a "Blocked on:" line).
+   - Name notes <date> <repo> <topic>.md and place them per "Where notes go": past records, weekly summaries included, to projects/<repo>/ with status: done even when they link open PRs; only actionable items and plans waiting for the owner's review or approval to inbox/ with status: needs-review (the only allowed statuses are draft, needs-review, approved, blocked and done; a blocked note needs a "Blocked on:" line).
    - Every note needs status/repo/created/source frontmatter plus project: "[[<repo>]]".
    - Link each note from its repo index note with the matching label, and create a new index note (status: done) in projects/ when a repo is new.
    - Repo naming: each repo gets its own name in repo:.
@@ -820,7 +835,7 @@ Ground rules: I'm Historian, the vault's keeper.
 4. Skip any "rules set this week", working-rules or bot-process content entirely: those rules live only in the brain and never become vault notes (Justin, Dec 7, 2026).
 5. Group workstreams by repo and topic across bots and weeks.
   For each workstream with no existing vault note, write one draft to the drafts folder's pending/: Decisions (with the why) / Shipped / Open, using only facts in the summaries.
-  Frontmatter: status (done if the summaries show it finished, else needs-review), repo (or general for cross-repo work), destination (projects/<repo>/ for done, inbox/ otherwise), and a source line naming the bots and week files.
+  Frontmatter: status: done, repo (or general for cross-repo work), destination (projects/<repo>/ or projects/general/; never inbox/ or in-progress/), and a source line naming the bots and week files.
   If a vault note already covers the workstream, skip it (don't edit the human's notes).
   Cap 25 drafts per run; leave the rest for the next run.
 6. Mark the week folder processed in the state file.
@@ -833,13 +848,13 @@ For each draft in pending/, oldest first:
 - Drop the draft if a vault note already covers it, and merge a matching editor session note into it so there's one note that links both.
 - If a draft's repo points at a retired folder, use general.
 - Normalize the frontmatter to BRAIN.md's Vault layout rules: status (done or needs-review), repo, created, source, and project: "[[<repo>]]".
-- Safe-write it to its destination (projects/<repo>/ for done, inbox/ otherwise): check the sha, stage a pinned file outside the vault, do a guarded mv, add the link with the matching label to the project index, then re-read to verify.
+- Safe-write it to its destination (projects/<repo>/ or projects/general/): check the sha, stage a pinned file outside the vault, do a guarded mv, add the link with the matching label to the project index, then re-read to verify.
 - Move the draft to written/ and record it in the state file.
 
 ## Deliver
 A short summary to Orchestrator (SendToAgent):
 - Coding-assistant sessions: sessions kept, skipped and trashed, plus new notes (with where each went) and project indexes.
-- Grok Bot: week folders processed, notes written to the vault (with where each went), and any bot summaries that were missing or blocked.
+- Grok Bot: week folders processed, notes written to the vault (with where each went), everything outstanding pulled out of them (open work, or decisions that need the owner) as reminders with its note path and line, and any bot summaries that were missing or blocked.
 - Notable open threads or coding-assistant gotchas.
 If nothing is new, send one line saying so.
   A fallback with nothing owed sends nothing.
@@ -850,7 +865,7 @@ If nothing is new, send one line saying so.
 
 - **Owner:** Orchestrator, with DevEnv Engineer committing
 - **Schedule:** `40 8 * * 1-5` in your time zone (weekdays ~8:40 AM), flexible: up to 5 min late, never early
-- **Copy:** generalized: the private brain doc's name and vault, box folder paths, the pending styles list's path, the Mac's name and the time zone.
+- **Copy:** generalized: the private brain doc's name and vault, box folder paths, the queue paths (shown as `<handoff>`), the Mac's name and the time zone.
 - **Prompt:**
 
 ```text
@@ -866,25 +881,37 @@ Justin's words (2026-11-10): "Collect things daily and update the PRs.
   On 2026-12-09 he moved this from 3 PM in his time zone into the 8:30–9 AM morning window (this runs around 8:40 AM in his time zone) so his laptop needn't stay on at end of day, and moved the ready-and-merge step from Friday afternoon to Monday morning.
   Each run covers changes through the previous workday, so Monday's run picks up Friday's changes just before the PRs are marked ready.
 
+On 2026-12-14 Justin asked to get rid of the weekly brain lag ("make this suggested change to brain and your routines so that we get rid of this lag").
+  Rules used to sit in each bot's own memory, which this run can't see, until Monday's memory dry run found them.
+  Now every bot appends each standing rule or decision from Justin to a shared queue in the same turn it saves it, and this run lands the queue daily, so a rule reaches the rolling PR within one workday.
+
 If any step needs his Mac and it isn't reachable, wait in this run, re-checking about every 5 minutes for up to 60 minutes, then skip quietly if it's still offline.
 
 Each weekday run:
 1. Find the open rolling brain PR (e.g. brain#1, or a later `brain_updates_*` draft), whichever Grok account or bot team opened it.
   Other Grok accounts' bots may also push to it.
   Always pull its latest head first, never assume you're the only contributor, and never open a second rolling PR while one is open.
-2. Gather this team's changes since that head from:
+2. Read the shared queues first:
+   - <handoff>/brain-pending.md: generic rules for the brain
+   - <handoff>/<private brain doc>-pending.md: account-specific rules for the private brain doc, handed to Historian
+   Before adding each item, search the brain (and the private doc or styles) for an existing rule that already covers it, and run the five steps.
+     Merge into an existing line where you can, and drop items that are already covered or fail a step.
+     Clear each queue line once its edit is committed or handed off, or once it's dropped as covered.
+     Leave styles-pending.md to the styles routine.
+3. Then gather this team's other changes since that head from:
    - each bot's profile and settings in the box's bot folder
    - user skills in the box's skills folder
    - my own routines
    - shared and own memory facts learned since then
    - recent transcripts of every bot: new or changed routines, standing rules, connectors and machines, and bots added or removed
-   Sort what you find.
+   When a bot's description changed, re-copy that bot's TEAM.md entry from the live text in the same commit.
+     Sort what you find.
      Generic items go to their brain file: rules and process in BRAIN.md, bots and profiles in TEAM.md, routines and prompts in ROUTINES.md, skills in .agents/skills; keep the Work/Personal checkbox columns current for this account.
      Work-specific private details go to the private brain doc: hand those edits to Historian in Grok Bot, since it owns that private doc and the shared vault pages.
-     Code-style items go to the pending styles list for the styles routine.
+     Code-style items go to <handoff>/styles-pending.md for the styles routine.
      Skip anything another account already added.
-3. If nothing changed, stop quietly.
-4. Otherwise, follow the update-brain-readme skill (and the repo's `.agents/skills/update-brain-readme/SKILL.md`, which wins on conflict).
+4. If the queues were empty and nothing else changed, stop quietly.
+5. Otherwise, follow the update-brain-readme skill (and the repo's `.agents/skills/update-brain-readme/SKILL.md`, which wins on conflict).
   Hand the exact edits to DevEnv Engineer in Grok Bot to commit:
    - Add the commit on top of the open PR's latest head.
      If no PR is open, open a new draft PR off the latest default branch, with an underscore-only branch name like `brain_updates_2026_11_12`.
@@ -900,13 +927,13 @@ Each weekday run:
      Open any new PR as a draft, and leave an existing PR's draft or ready state alone (the Monday PRs-ready routine marks it ready).
      DevEnv deletes its clone afterward.
    Use Adversarial Reviewer only for large, nuanced or uncertain changes, once, at the end.
-5. Don't message Justin on daily runs.
+6. Don't message Justin on daily runs.
   If something is blocked or needs his decision, leave it for the Morning recap and open questions message (around 8:50 AM), which lists it under what's waiting on him.
   On Mondays that recap also reminds him the PRs are ready.
 
 Who hears about it: DevEnv Engineer and Historian, plus Adversarial Reviewer when warranted, get the work in Grok Bot.
   Justin hears about blockers or decisions only through the morning recap.
-  If nothing changed, stay quiet and try again next run.
+  If the queues are empty and nothing changed, stay quiet and try again next run.
 ```
 
 ### Daily styles README PR
@@ -980,8 +1007,8 @@ If neither repo has an open PR with changes, do nothing.
 
 - **Owner:** Orchestrator
 - **Trigger:** a group of GitHub listeners: `pr-merged` in Justintime50/brain and Justintime50/styles, allowlisted to Justintime50. The sync runs once a week, after the rolling brain and styles PRs merge.
-- **Copy:** the live prompt, saved as "Brain memory sync after merge"; generalized: the handoff folder path, shown as `<handoff>`.
-- **Carries:** Weekly brain sync and An open PR at sync time is a nudge, through the brain-memory-sync coordinator run the prompt follows.
+- **Copy:** the live prompt, saved as "Brain memory sync after merge"; generalized: the handoff folder path, shown as `<handoff>`, and the private brain doc's name.
+- **Carries:** Weekly brain sync, An open PR at sync time is a nudge and the backstop for Queue on save, through the brain-memory-sync coordinator run the prompt follows.
 - **Prompt:**
 
 ```text
@@ -995,7 +1022,15 @@ This wakes when a PR merges in Justintime50/brain or Justintime50/styles.
 
 Follow the brain-memory-sync skill's coordinator run, with the sync state file at <handoff>/brain-audit-state.md.
 Send the per-bot sync message to every bot.
-At the end, tell Justin in this Grok Bot chat, in one short message, the ranges synced and what changed, or one line that nothing changed.
+
+Since 2026-12-14, when Justin asked to get rid of the weekly brain lag, rules reach the brain through the shared queues (<handoff>/brain-pending.md, <private brain doc>-pending.md, styles-pending.md).
+  Each bot appends to them in the same turn it saves a rule, and the daily brain and styles runs land them.
+  So each bot's step 6 backstop only catches stragglers.
+  Any rule it finds that isn't in the brain yet goes onto the queue for the next daily run, never into a separate PR.
+  If a rule shows up in a backstop, note which bot missed queuing it so the delivery can be fixed.
+  When the sync re-pastes Always-on or changes a bot's description, re-copy that bot's TEAM.md entry from the live text into the next rolling brain PR in the same commit as any other edits.
+
+At the end, tell Justin in this Grok Bot chat, in one short message, the ranges synced and what changed (including any straggler rules a bot missed queuing), or one line that nothing changed.
 Never merge, force-push or approve anything.
 ```
 
@@ -1033,6 +1068,65 @@ If merged: leave a short Jira comment on <ticket> that #<n> merged, with the PR 
   Tell Justin in one line in this chat.
 If closed without merging: tell Justin in one line and leave Jira alone.
 Then delete this routine.
+```
+
+### PR feedback watch through merge
+
+- **Owner:** Orchestrator
+- **Trigger:** GitHub listener group, `{"type":"group","listeners":[{"type":"github","repo":"<org>/<repo>","events":["pr-comment","inline-review-comment","review-commented","review-approved","review-changes-requested"],"userAllowlist":["Justintime50","<teammate login>"]}, …]}`, with one listener per repo: [your docs repo], [your knowledge base repo], [your product metadata repo] and five of the seven client libraries (python, ruby, php, java and csharp). It delivers to {owner} in Orchestrator's chat.
+- **Allowlist:** on PR comment and inline review comment events, the allowlist gates on the PR author, so every commenter on the owner's PRs wakes the routine. Review events need both the reviewer and the PR author on the allowlist, so a reviewer whose reviews should wake it goes on the list.
+- **Copy:** generalized: the employer's org and repo names, a teammate's login and bot ids.
+- **Prompt:**
+
+```text
+Someone commented on or reviewed one of Justin's open pull requests.
+  Justin's standing rule (Dec 14, 2026) is that every PR the bots open is watched through merge, and actionable review feedback is checked against the code and fixed only if it's really needed, so he never has to chase it.
+
+0. Act only on PRs that Justintime50 authored.
+  Ignore everything on anyone else's PR, and end quietly.
+1. Read the comment or review body from the event, plus the PR's other recent comments if you need context.
+  A review counts too, including an approval whose body raises a point.
+  Skip it and stay quiet if Justin (Justintime50) wrote it, a bot or CI wrote it, or it's only an approval, praise or an acknowledgement with nothing to act on.
+  If it's a question or decision that only Justin can answer, tell him in this chat with a link to the comment.
+2. If the comment asks for a change or points out a bug or pitfall, hand it to the bot that owns the PR, with priority true.
+  The owner is the bot that opened or adopted that PR when known (check Orchestrator's recent chat for which bot opened it); otherwise use the repo owner below.
+  The handoff includes the PR link, a permalink to the comment and the comment's text, and asks the bot to check it against the code and sources, push a fix to the PR branch only when it's needed, never reply on the PR or in Jira, and report its verdict, with citations and the new head sha, to Orchestrator.
+  For [your docs repo], [your knowledge base repo] and [your product metadata repo], the handoff also says: follow the docs-claim-verification skill, so every new or changed claim gets call-path evidence and Adversarial Reviewer's independent check at the new head before it's pushed.
+  Repo owners: [your docs repo], [your product metadata repo] and [your knowledge base repo] (except its client library pages) go to Docs Engineer ([bot id]).
+  The seven client libraries, examples and the knowledge base's client library pages go to Client Libs Engineer ([bot id]).
+  Justintime50/brain and Justintime50/styles go to DevEnv Engineer ([bot id]).
+  Anything else goes to Platform Engineer ([bot id]).
+3. Don't message Justin about a handoff.
+  Orchestrator reports to him once the bot's verdict comes back.
+  Report in this chat only a comment that needs Justin himself; otherwise end quietly.
+```
+
+### PR feedback watch through merge (more repos)
+
+- **Owner:** Orchestrator
+- **Trigger:** the same listener group as [PR feedback watch through merge](#pr-feedback-watch-through-merge), with one listener per repo: the other two client libraries (go and node), examples, Justintime50/brain and Justintime50/styles. It delivers to {owner} in Orchestrator's chat.
+- **Allowlist:** on PR comment and inline review comment events, the allowlist gates on the PR author, so every commenter on the owner's PRs wakes the routine. Review events need both the reviewer and the PR author on the allowlist, so a reviewer whose reviews should wake it goes on the list.
+- **Copy:** generalized: the employer's org and repo names, a teammate's login and bot ids.
+- **Prompt:**
+
+```text
+Someone commented on or reviewed one of Justin's open pull requests.
+  Justin's standing rule (Dec 14, 2026) is that every PR the bots open is watched through merge, and actionable review feedback is checked against the code and fixed only if it's really needed, so he never has to chase it.
+
+0. Act only on PRs that Justintime50 authored.
+  Ignore everything on anyone else's PR, and end quietly.
+1. Read the comment or review body from the event, plus the PR's other recent comments if you need context.
+  A review counts too, including an approval whose body raises a point.
+  Skip it and stay quiet if Justin (Justintime50) wrote it, a bot or CI wrote it, or it's only an approval, praise or an acknowledgement with nothing to act on.
+  If it's a question or decision that only Justin can answer, tell him in this chat with a link to the comment.
+2. If the comment asks for a change or points out a bug or pitfall, hand it to the bot that owns the PR, with priority true.
+  The owner is the bot that opened or adopted that PR when known (check Orchestrator's recent chat for which bot opened it); otherwise use the repo owner below.
+  The handoff includes the PR link, a permalink to the comment and the comment's text, and asks the bot to check it against the code and sources, push a fix to the PR branch only when it's needed, never reply on the PR or in Jira, and report its verdict, with citations and the new head sha, to Orchestrator.
+  Repo owners: the client libraries and examples go to Client Libs Engineer ([bot id]).
+  Justintime50/brain and Justintime50/styles go to DevEnv Engineer ([bot id]).
+3. Don't message Justin about a handoff.
+  Orchestrator reports to him once the bot's verdict comes back.
+  Report in this chat only a comment that needs Justin himself; otherwise end quietly.
 ```
 
 ### External contributor PRs in client libraries
