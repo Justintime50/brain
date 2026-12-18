@@ -66,7 +66,7 @@ Jira hygiene check (do this before writing): in [your company]'s Jira ([the Jira
   Exceptions, never fix or flag: tickets Justin explicitly told us to leave unassigned or off-sprint, including [tickets migrated off the board] and the Blocked tickets he unassigned ([specific <KEY> tickets]), and tickets he only re-ranked himself.
   This assignee and sprint fix is the only Jira change this run may make.
 
-Sources: Historian's rollup for the deliverables (don't redo its work), my own conversation with Justin, my journal memory and open tasks, the previous workday's transcripts from his active bots (Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Historian, Feedback Steward), any filing result Historian reported this morning, any blocker or decision the brain or styles runs left this morning, and the Open Loops note at `[vault folder]/projects/general/Open Loops.md` in his [your company] vault.
+Sources: Historian's rollup for the deliverables (don't redo its work), my own conversation with Justin, my journal memory and open tasks, the previous workday's transcripts from his active bots (Client Libs Engineer, Docs Engineer, DevEnv Engineer, Platform Engineer, Adversarial Reviewer, Researcher, Historian, Feedback Steward), any filing result Historian reported this morning, any blocker or decision the brain or styles runs left this morning, and the Open Loops note at `Open Loops.md` (vault root) in his [your company] vault.
   Ask a bot directly only if its transcript can't be read.
 
 Deliver it as up to three short messages in this order, with about a minute between them.
@@ -141,7 +141,7 @@ Each weekday morning, reconcile Justin Hammond's Slack activity ([your company] 
    A loop closes when the other side replies substantively, when it's clearly resolved, or when Justin said to drop it.
 
 3. Keep the Open Loops note up to date.
-  It lives in Justin's [your company] Obsidian vault at `[vault folder]/projects/general/Open Loops.md`.
+  It lives in Justin's [your company] Obsidian vault at `Open Loops.md` (vault root).
   Orchestrator owns it.
   Load the vault-write skill and follow it, including its sha change-guard.
   List each open loop under `## Open`, one line each, in exactly this format:
