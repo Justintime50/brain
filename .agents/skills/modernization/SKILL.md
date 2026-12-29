@@ -29,7 +29,7 @@ Audit and modernize existing personal repositories one by one to make high-signa
 - **Cross-project consistency:** Align with the styles repo so same-language projects work and feel alike (shared `justfile` targets, core test/lint dependencies, YAML issue forms/PR templates, Trusted Publishing/release workflows).
 - **CI & dead-config hygiene:** Bump outdated GitHub Actions major versions (using version tags per the styles repo), remove dead or superseded config files (e.g., leftover `.flake8`, `.isort.cfg`, unused `setup.py` beside `pyproject.toml`), and replace deprecated stdlib APIs where non-breaking.
 - **Quick security & deprecation scan:** Run the ecosystem's audit tool (`pip-audit`, `npm audit`, `govulncheck`, etc.). Fix non-breaking vulnerabilities; list anything that would be breaking (major dependency bumps, dropping EOL runtimes) under **Deferred (breaking)** in the PR body instead of sneaking it in.
-- **Recurring patterns & template backports:** Whenever an audit uncovers a pattern likely shared across sibling projects (e.g., packaging excludes, deprecated build metadata, CI action bumps), check for it in subsequent repos and log template-level fixes (in the corresponding project templates) to backport when updating the template.
+- **Recurring patterns & template backports:** Whenever an audit uncovers a pattern likely shared across sibling projects (e.g., packaging excludes, deprecated build metadata, CI action bumps), check for it in subsequent repos and log template-level fixes to backport to the corresponding project templates.
 
 ## 4. Do-not-touch guardrails
 - No drive-by reformatting of untouched files.
