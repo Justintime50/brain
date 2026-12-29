@@ -42,6 +42,7 @@ Audit and modernize existing personal repositories one by one to make high-signa
 ## 5. Commit strategy, versioning & verification
 - **Split commits by risk:** keep zero-risk mechanical cleanup (typos, docs, docstrings, CI/tooling alignment) in separate commits from bug fixes, refactors, and dependency updates.
 - **Include version bump & `CHANGELOG.md` in the same PR:** whenever a modernization PR ships a bug fix or other user-facing/packaging change (e.g., a patch bump for bug fixes), include the version bump and `CHANGELOG.md` entry (following the styles repo's format and [release](../release/SKILL.md) conventions, without tagging or publishing until merged) in that same PR. Dropping older EOL runtimes is breaking and makes the PR a **major version bump**, with a `BREAKING:` entry in `CHANGELOG.md`. Pre-1.0 (`0.x.y`) repos use a **minor bump** for breaking changes instead of jumping to `1.0.0`. Never add `UPGRADE_GUIDE.md` to a project that doesn't already have one, even for a major version bump; only update it if the repo already has it on its default branch.
+- **CI-only changes:** changes that don't touch shipped/prod code do not get a version bump, changelog entry, or release.
 - Run the full test suite, linter, formatter, and typechecker across supported versions before opening a draft PR.
 - Include a short **Deferred (breaking)** section in the PR body for anything intentionally skipped.
 
