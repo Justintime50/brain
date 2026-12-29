@@ -108,7 +108,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Queue on save](.agents/skills/brain-memory-sync/SKILL.md)
 - [Engineer audit log](.agents/skills/pr-review-loop/SKILL.md)
 - [Precedence](#private-brain-docs) (brain-memory-sync)
-- [No breaking changes allowed](.agents/skills/modernization/SKILL.md), [Skip if clean](.agents/skills/modernization/SKILL.md) and [Split commits by risk](.agents/skills/modernization/SKILL.md), in modernization
+- [No breaking changes allowed](.agents/skills/modernization/SKILL.md), [Skip if clean](.agents/skills/modernization/SKILL.md), [Recurring patterns & template backports](.agents/skills/modernization/SKILL.md), [Split commits by risk](.agents/skills/modernization/SKILL.md) and [Include version bump & `CHANGELOG.md` in the same PR](.agents/skills/modernization/SKILL.md), in modernization
 
 ### Rules in routines
 
