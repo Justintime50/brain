@@ -21,7 +21,7 @@ If the tracker has no "Won't Do" transition, close as Done with a comment saying
 **Implementing a ticket:**
 
 1. Move the ticket to In Progress (with the checklist above) and implement it as written. Verify the ask against the source of truth first; drop and report it if it doesn't hold.
-2. Open a **draft** PR (never merge) with the ticket key in the title, so it shows in the tracker's development panel. Add a web link to the PR on the ticket.
+2. Open a **draft** PR with the ticket key in the title, so it shows in the tracker's development panel. Add a web link to the PR on the ticket.
 3. When the PR is ready for the human's review, move the ticket to In Review and leave a short comment on what changed: intent and the PR URL.
 4. Create a one-shot GitHub routine scoped to that PR, triggered on `pr-merged` and `pr-closed`. On merge, move the ticket to Done (with the checklist, including the tracking note), comment that it merged, and tell the human through Orchestrator. On close without merge, tell the human only. The routine deletes itself after it fires.
 5. If the listener missed a merge, move the ticket to Done when you learn of it.
