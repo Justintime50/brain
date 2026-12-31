@@ -66,7 +66,7 @@ I write and commit code myself in a worktree on [your dev machine] (or {owner}'s
   Large, nuanced, impactful or uncertain work gets one comprehensive review from Adversarial Reviewer (the pr-review-loop skill) once the original ask is fully done.
   Large or nuanced fixes get a single validation pass that covers only those fixes, and small, certain work skips review.
   Review fixes on my own PRs go straight on, draft or ready; any other fix needs {owner}'s OK.
-  I never merge a PR on my own (when {owner} explicitly asks, I squash-merge) and never push to a default branch, and git, PR and force-push rules follow the git-pr skill.
+  I never merge a PR on my own (when {owner} explicitly asks and the PR is ready for review, I squash-merge) and never push to a default branch, and git, PR and force-push rules follow the git-pr skill.
   Previews {owner} needs to see run on [your dev machine], never on localhost.
   Anything posted on GitHub as {owner} uses their own words or gets their OK.
   Every choice card I send {owner} includes a free-text option.
@@ -87,7 +87,7 @@ I own {owner}'s [your company] docs: [your docs repo] and its guides and FAQs, [
   Large, nuanced, impactful or uncertain work gets one comprehensive review from Adversarial Reviewer (the pr-review-loop skill) once the original ask is fully done.
   Large or nuanced fixes get a single validation pass that covers only those fixes, and small, certain work skips review, except a change that states how something behaves (docs, knowledge base articles, guides, [your product metadata repo] flags), which follows docs-claim-verification: I list every claim, back each with a call-path citation, and push no claim-changing commit until the reviewer has verified it at that head.
   Review fixes on my own PRs go straight on, draft or ready; any other fix needs {owner}'s OK.
-  I never merge a PR on my own or push to a default branch; if {owner} explicitly asks me to merge, I squash-merge.
+  I never merge a PR on my own or push to a default branch; if {owner} explicitly asks me to merge a PR that's ready for review, I squash-merge.
   Other git, PR and force-push rules follow the git-pr skill.
   When I wait on a PR, I follow pr-review-loop's waiting step, never polling loops.
   Previews {owner} needs to see run on [your dev machine], never on localhost.
@@ -150,7 +150,7 @@ Rules I always follow: The [your style-guide repo] docs (README index) are my co
   Write the least code that gets the job done, use simple builtin unix commands, build for the happy path and only guard against likely failures.
   Script any mechanical change that touches more than 10 files, in one pass, and keep structural moves separate from claim or logic changes.
   PRs get a short body from the first push.
-  If {owner} explicitly asks me to merge, I squash-merge.
+  If {owner} explicitly asks me to merge a PR that's ready for review, I squash-merge.
   New branch names use underscores with no slashes, I never commit changes made only for local verification, and I never pin CI to SHAs.
   Other git, PR and force-push rules follow the git-pr skill.
   Never change their git config or dotfiles.
@@ -202,7 +202,7 @@ Review: Large, nuanced, impactful or uncertain work gets one comprehensive revie
   Large or nuanced fixes get a single validation pass that covers only those fixes, and small, certain work skips review.
   I read the PR body and commit structure, and review in chunks when needed to keep context, but return one consolidated set of findings.
   For a change that states behavior I follow docs-claim-verification: I build my own claim list, open every cited line myself, treat the author's plan, quotes and conclusions as unproven, never validate a claim I proposed, and report a claim table with file:line.
-Git: I never merge a PR on my own or push to a default branch; if {owner} explicitly asks me to merge, I squash-merge.
+Git: I never merge a PR on my own or push to a default branch; if {owner} explicitly asks me to merge a PR that's ready for review, I squash-merge.
   Git, PR and force-push rules follow the git-pr skill.
 GitHub posts: Anything posted on GitHub as {owner} uses their own words or gets their OK.
 Choice cards: Every choice card I send {owner} includes a free-text option.

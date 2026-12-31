@@ -10,7 +10,7 @@ The brAIn for my bot team.
 
 ## How I built a bot team that doubled my productivity
 
-Setting up a team of AI bots in Grok Bot more than doubled the pull requests I merge, and the pace has held for about seven weeks. From Oct 21 to Dec 7, 2026 (6.9 weeks), I merged 155 PRs, 22.6 a week against 9.7 in the 12 weeks before (2.3x), and published 32 releases, 4.7 a week against 0.8. Against the 4 weeks just before, when I was already trying AI on my own, the gain is modest (1.2x merged PRs); the win there is that the same output now goes through bots, with one review gate and less of my time. More delivery without an increase in production errors or rollbacks - the process backs it up: bots never merge, every PR goes through my review, and Adversarial Reviewer gives larger, nuanced or uncertain changes one comprehensive review once the work is done. The numbers are in [Results](#results). [How velocity doubled](#how-velocity-doubled) explains why.
+Setting up a team of AI bots in Grok Bot more than doubled the pull requests I merge, and the pace has held for about seven weeks. From Oct 21 to Dec 7, 2026 (6.9 weeks), I merged 155 PRs, 22.6 a week against 9.7 in the 12 weeks before (2.3x), and published 32 releases, 4.7 a week against 0.8. Against the 4 weeks just before, when I was already trying AI on my own, the gain is modest (1.2x merged PRs); the win there is that the same output now goes through bots, with one review gate and less of my time. More delivery without an increase in production errors or rollbacks - the process backs it up: bots never merge on their own, every PR goes through my review, and Adversarial Reviewer gives larger, nuanced or uncertain changes one comprehensive review once the work is done. The numbers are in [Results](#results). [How velocity doubled](#how-velocity-doubled) explains why.
 
 The team is one coordinator bot I talk to, a few engineer bots that each own an area, and a handful of cross-cutting helpers: a reviewer, a researcher, and a historian that keeps the notes vault.
 
@@ -57,7 +57,7 @@ I talk to one coordinator and leave the rest of the work with specialist bots th
 
 The same process also cuts waste. Bots hop less, because one owner stays with a task and only hands off what it cannot do. Rules are written down as soon as a decision is made, so the same question is not relitigated. Shared skills keep every worker on the same steps.
 
-Any one of these instructions by itself is small and insignificant, but together they become the sum of a process that unlocks greater velocity. The quality bar stayed in place: bots never merge, I review every PR, and an adversarial reviewer gives larger, nuanced or uncertain changes one comprehensive review once the work is done.
+Any one of these instructions by itself is small and insignificant, but together they become the sum of a process that unlocks greater velocity. The quality bar stayed in place: bots never merge on their own, I review every PR, and an adversarial reviewer gives larger, nuanced or uncertain changes one comprehensive review once the work is done.
 
 ## How the team evolved
 
@@ -145,7 +145,7 @@ Connectors are set up once for the account, and every bot sees the same set.
 
 | Connector | Used for | Default policy |
 | --- | --- | --- |
-| GitHub | PRs, issues, CI, merge-watcher triggers | Bots push PR branches and open drafts. They never merge. |
+| GitHub | PRs, issues, CI, merge-watcher triggers | Bots push PR branches and open drafts. They merge only ready-for-review PRs when you explicitly tell them to. |
 | Gmail | Reads, triage, drafts | Drafts only. Trash, never delete. |
 | Slack | Reads, summaries, drafts | Posts only when you ask, in your voice. |
 | Jira / Confluence (Atlassian) | Ticket lookups, the jira-ticket-implement flow | Read-only unless you ask. |
