@@ -883,7 +883,8 @@ Justin's words (2026-11-10): "Collect things daily and update the PRs.
 
 On 2026-12-14 Justin asked to get rid of the weekly brain lag ("make this suggested change to brain and your routines so that we get rid of this lag").
   Rules used to sit in each bot's own memory, which this run can't see, until Monday's memory dry run found them.
-  Now every bot appends each standing rule or decision from Justin to a shared queue in the same turn it saves it, and this run lands the queue daily, so a rule reaches the rolling PR within one workday.
+  Since 2026-12-31, every bot pushes each standing rule, decision from the owner, or skill or process update straight to the open rolling draft PR in the brain or styles repo in the same turn, opening a new rolling draft PR if none is open.
+  <handoff>/brain-pending.md and <handoff>/styles-pending.md are only a fallback for when the local computer is unavailable; the next update to each repo, or its daily run, picks up anything left there.
 
 If any step needs his Mac and it isn't reachable, wait in this run, re-checking about every 5 minutes for up to 60 minutes, then skip quietly if it's still offline.
 
@@ -891,8 +892,8 @@ Each weekday run:
 1. Find the open rolling brain PR (e.g. brain#1, or a later `brain_updates_*` draft), whichever Grok account or bot team opened it.
   Other Grok accounts' bots may also push to it.
   Always pull its latest head first, never assume you're the only contributor, and never open a second rolling PR while one is open.
-2. Read the shared queues first:
-   - <handoff>/brain-pending.md: generic rules for the brain
+2. Read the shared pending files first:
+   - <handoff>/brain-pending.md: generic rules saved while the local computer was unavailable
    - <handoff>/<private brain doc>-pending.md: account-specific rules for the private brain doc, handed to Historian
    Before adding each item, search the brain (and the private doc or styles) for an existing rule that already covers it, and run the five steps.
      Merge into an existing line where you can, and drop items that are already covered or fail a step.
@@ -908,7 +909,7 @@ Each weekday run:
      Sort what you find.
      Generic items go to their brain file: rules and process in BRAIN.md, bots and profiles in TEAM.md, routines and prompts in ROUTINES.md, skills in .agents/skills; keep the Work/Personal checkbox columns current for this account.
      Work-specific private details go to the private brain doc: hand those edits to Historian in Grok Bot, since it owns that private doc and the shared vault pages.
-     Code-style items go to <handoff>/styles-pending.md for the styles routine.
+     Code-style items go straight to the open rolling styles draft PR (open a new rolling draft PR if none is open), or to <handoff>/styles-pending.md only if the local computer is unavailable.
      Skip anything another account already added.
 4. If the queues were empty and nothing else changed, stop quietly.
 5. Otherwise, follow the update-brain-readme skill (and the repo's `.agents/skills/update-brain-readme/SKILL.md`, which wins on conflict).
@@ -950,7 +951,8 @@ Justin asked (Nov 3, 2026): "Weekly, check back on what we discussed and if ther
   Also: "Regardless of which grok account is in use, they can both commit to brain and styles (in the case of a work and personal grok account being setup), since they'll both share them.
   So both (or however many) accounts will be contributing to the rolling weekly PRs to update brain and styles."
   On Dec 9, 2026 he moved this from 3 PM in his time zone into the 8:30–9 AM morning window (this runs around 8:45 AM in his time zone) so his laptop needn't stay on at end of day, and moved the ready-and-merge step from Friday afternoon to Monday morning.
-  It runs after the morning brain routine, which may add items to the pending styles list, and each run covers decisions through the previous workday, so Monday's run picks up Friday's decisions just before the PR is marked ready.
+  Every bot pushes code-style decisions straight to the open rolling styles draft PR in the same turn, opening a new rolling draft PR if none is open; <handoff>/styles-pending.md is only a fallback for when the local computer is unavailable.
+  This run picks up any decisions not yet in the rolling PR, and Monday's run catches the previous week's remaining decisions just before the PR is marked ready.
 
 Each weekday run:
 1. Check that Justin's Mac is reachable.
@@ -959,7 +961,7 @@ Each weekday run:
   Find the open rolling styles PR, whichever Grok account or bot team opened it.
   Pull its latest head first, since other accounts' bots may also push to it, and never open a second rolling PR while one is open.
 3. Gather code-style decisions since that head:
-   - Start with the pending styles list, which holds wording already shown to Justin.
+   - Start with any entries in <handoff>/styles-pending.md.
    - Then look at this chat, the other bots' transcripts, shared and own memory facts learned since then, and the review files in the handoff folder.
 4. Keep only concrete, generally applicable code-style decisions Justin made in his own words that neither the README nor the open PR already covers: formatting, naming, shell and script style, CI conventions, testing, error handling, dependency and version pinning, simplicity.
   Skip project-specific facts, bot process or workflow rules (those go to the brain repo), docs prose style, and one-off choices.
@@ -969,7 +971,7 @@ Each weekday run:
    - If a rolling PR is open, add one commit on top of its latest head and update the PR description list.
    - If none is open, create an underscore-only branch (e.g. `style_updates_2026_11_12`) off the latest default branch, make one commit in the existing README style, push it, and open a DRAFT PR whose description lists each change with its source (date and Justin's quote).
    - Never push to or merge the default branch, never touch git config (use `-c` flags), never force-push, and don't mark it ready (the Monday PRs-ready routine does that).
-7. Clear the pending styles list of the entries included.
+7. Clear the entries included from <handoff>/styles-pending.md.
 
 Who hears about it: no one on daily runs.
   If something is blocked or needs Justin's decision, leave it for the Morning recap and open questions message (around 8:50 AM), which lists it under what's waiting on him.
