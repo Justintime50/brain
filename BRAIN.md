@@ -105,6 +105,7 @@ Every rule's name, linked to its one definition and grouped by how it reaches bo
 - [Retiring a bot](#team) (update-brain-readme)
 - [Routine cadence](#routines-worth-copying) (update-brain-readme)
 - [One rolling PR per repo](#rolling-readme-prs) (update-brain-readme)
+- [Prune-or-extract gate](.agents/skills/update-brain-readme/SKILL.md)
 - [Memory holds facts and state, not rules](.agents/skills/brain-memory-sync/SKILL.md)
 - [Push on save](.agents/skills/brain-memory-sync/SKILL.md)
 - [Engineer audit log](.agents/skills/pr-review-loop/SKILL.md)
