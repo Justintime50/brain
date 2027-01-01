@@ -19,6 +19,6 @@ The shared skills, one folder each. What goes in a skill and how skills fit the 
 | [update-brain-readme](update-brain-readme/SKILL.md) | ✅ | ✅ |
 | [vault-write](vault-write/SKILL.md) | ✅ | ✅ |
 
-**Personal column:** the personal account uses brain-memory-sync, done-notes-filing, git-pr, handoff, modernization, pr-review-loop, release, slack-email-summaries, update-brain-readme and vault-write; it does not use docs-claim-verification, multi-library-change, support-handoff or jira-ticket-implement. The skill copies here are the shared, generic ones both accounts follow.
+The skill copies here are the shared, generic ones both accounts follow.
 
 update-brain-readme is used when adding to, correcting or restructuring BRAIN.md, TEAM.md, ROUTINES.md, these skills or the README. It is this repo's own skill; the shared copy points to its file.

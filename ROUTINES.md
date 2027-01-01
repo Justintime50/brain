@@ -27,18 +27,17 @@ The routines (times are in your own zone):
 | [Daily styles README PR](#daily-styles-readme-pr) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Weekdays ~8:45 AM | ✅ | ⬜ |
 | [Monday brain and styles PRs ready](#monday-brain-and-styles-prs-ready) ([process](BRAIN.md#rolling-readme-prs)) | Orchestrator | Mondays ~8:48 AM, with a reminder at the top of the morning recap to review and merge | ✅ | ⬜ |
 | [Merge watcher](#merge-watcher) (one-shot) | Orchestrator | GitHub `pr-merged` / `pr-closed` | ✅ | ⬜ |
-| [PR feedback watch through merge](#pr-feedback-watch-through-merge) | Orchestrator | GitHub PR comments and reviews on your docs, knowledge base and product metadata repos and five client libraries | ✅ | ⬜ |
-| [PR feedback watch through merge (more repos)](#pr-feedback-watch-through-merge-more-repos) | Orchestrator | GitHub PR comments and reviews on the other two client libraries, examples, Justintime50/brain and Justintime50/styles | ✅ | ⬜ |
+| [PR feedback watch through merge](#pr-feedback-watch-through-merge) | Orchestrator | GitHub PR comments and reviews on your docs, knowledge base and product metadata repos, the client libraries, examples, Justintime50/brain and Justintime50/styles | ✅ | ⬜ |
 | [External contributor PRs in client libraries](#external-contributor-prs-in-client-libraries) | Client Libs Engineer | GitHub `pr-opened` on Justin's seven client library repos | ✅ | ⬜ |
 
 
-**Personal column:** the personal account runs counterparts of Morning nudge, Weekly brain memory audit, Weekly brain sync (each bot), Monday weekly bot summaries request, and Monday weekly bot summaries handoff, plus a Mac-session catch-up that runs its counterparts of Daily vault audit, Done-notes filing and Weekly usage snapshot (step 4b, no schedule, once 7 days have passed since the last snapshot). Schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. It does not run the work-only routines (accomplishments, feedback, velocity, session summaries, or the daily and Monday rolling README PRs). Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
+**Personal column:** schedules and prompts differ; the work copies stay as they are, and each routine's reference section has the personal schedule and prompt. Researcher, Adversarial Reviewer, Network Admin and Software Engineer have no personal recurring routines of their own.
 
 Only the owning bot can read a routine's prompt back, so the [routine reference](#routine-reference) keeps each one's full prompt, schedule and owner, and the daily brain run updates it whenever a routine changes. Copies name credentials only by location.
 
 ## Routine reference
 
-Each routine's saved prompt, word for word except where its copy note says a part was generalized (internal systems, paths, ids or retired bots). Placeholders such as `<repo>`, `<n>`, `<ticket>` and `<KEY>` are part of the template. Since 2026-11-30, prompts that pointed at the brain README point at BRAIN.md. Each prompt is wrapped for reading, one sentence per line. To get the live text, a line indented two spaces deeper than the line that starts its paragraph continues that paragraph: join it to the line before with a single space, after removing its leading spaces. Every other line keeps its line break, including blank lines, lines starting with `- ` and numbered steps such as `1. `.
+Each routine's saved prompt, word for word except where its copy note says a part was generalized (internal systems, paths, ids or retired bots). Placeholders such as `<repo>`, `<n>`, `<ticket>` and `<KEY>` are part of the template. Since 2026-11-30, prompts that pointed at the brain README point at BRAIN.md. Prompts are wrapped for reading as [TEAM.md](TEAM.md#bot-profiles) describes.
 
 ### Morning nudge
 
@@ -194,33 +193,10 @@ Weekly filing of finished notes in Justin's personal Obsidian vault, obsidian-pe
   You are Historian, the vault's owner.
   Never touch the work vault.
 
-0. Reachability first.
-  Run one trivial command (such as `true`) on his Mac.
-  If the Mac is offline or the check fails, exit immediately: no further work, no message, no WakeParent.
+Run the done-notes-filing skill on inbox/ and in-progress/ in obsidian-personal on his Mac, checking linked GitHub PRs (there is no Jira on the personal account).
+  If his Mac is offline, exit immediately with no message and no WakeParent.
 
-1. Cheap check.
-  List in-progress/ and read each note's frontmatter status.
-  If no note has status done, exit quietly with no message.
-
-2. For each in-progress/ note with status done, confirm the work is actually finished.
-  Use its linked GitHub PRs only (there's no Jira): every PR the note links should be merged or closed.
-  A note that links no PR counts as finished when its own content says the work is complete.
-  If you can't confirm, leave the note and list it in the report.
-  Never move a note that is approved, draft, needs-review or blocked.
-  Blocked notes always stay where they are.
-
-3. File each confirmed note.
-  Load the vault-write skill and follow it, sha guard included: sha256 the note, re-check right before the move, and skip and report if it changed.
-  Move it to projects/<repo>/ (or projects/general/ when repo is general) as "<created date> <repo> <topic>.md", using the created date from its frontmatter.
-  Keep its content unchanged except for links the move breaks.
-  Then fix any links to it and make sure projects/<repo>.md (or projects/general.md) links it, sha guard on each index edit.
-  Read back and verify every move and edit.
-  Follow the Justintime50/brain BRAIN.md on main for filing rules; obsidian-personal/private-brain.md wins for personal specifics.
-  Never commit, pull or push (the Obsidian Git plugin syncs), never set approved, never create top-level folders, and never delete except to Trash.
-
-4. Delete any temp files you created, on the box and on the Mac.
-
-5. If you filed anything, or anything couldn't be confirmed or was skipped, call WakeParent with a short plain list: each note filed (old and new path, and the sha) and each one left behind with the reason, so Historian can pass it to Orchestrator in Grok Bot.
+If you filed anything, or anything couldn't be confirmed or was skipped, call WakeParent with a short plain list (each note filed with old path, new path, and sha, and each note left behind with the reason) so Historian can pass it to Orchestrator in Grok Bot.
   If nothing was filed or skipped, end quietly.
   Nothing from this run goes to Justin directly.
 ```
@@ -353,15 +329,13 @@ Nightly audit of Justin's personal Obsidian vault, obsidian-personal, on his Mac
   If the file is missing, treat this as a first run.
 
 2. Otherwise audit the vault against the Vault layout rules in the Justintime50/brain BRAIN.md on main (source of truth) and obsidian-personal/private-brain.md (personal specifics; BRAIN.md wins for generic process).
-  Current layout rules: every note has frontmatter status (draft | needs-review | approved | done | blocked), repo, created (YYYY-MM-DD), source, and project: "[[<repo>]]"; folders are inbox/, in-progress/, projects/<repo>/, projects/general/, specs/, archive/, Bot Team/; inbox/ holds only actionable items and plans waiting for Justin's review or approval, never past records; finished work (weekly session summaries and recurring reports included, even when they link open PRs) goes straight to projects/<repo>/ (or projects/general/) with status: done, and projects/ holds only done work; working rules and bot process never become vault notes (they live only in the brain); specs stay in specs/ through every status; flag PII in new or changed notes by path, line and kind only, never remove it; done notes are filed as projects/<repo>/<date> <repo> <topic>.md with no done/ folder; projects/<repo>.md and projects/general.md index their notes and Bot Team/Bot Team.md indexes team notes; only Justin sets approved; no new top-level folders without asking; distill, don't append; never copy raw transcripts; deletions go to Trash.
   Check frontmatter, file names, folders, and index links (missing or dead entries), plus conflict markers and anything that looks like a credential (report the path and line only, never the value).
   Flag any summary or other past record sitting in inbox/.
 
 3. Fix small, unambiguous slips yourself (a missing frontmatter field you can fill from the note itself, a done note filed to its right projects/<repo>/ path, a missing or dead index link).
   When you move a summary out of inbox/, list any outstanding items in it (open work, or decisions that need Justin) in the report as reminders.
   Load the vault-write skill and follow it.
-  Always use the sha guard: sha256 the file when you read it, re-check the sha right before writing, and if it changed, skip the write and report it.
-  After writing, read the file back and confirm its content and sha.
+  Follow vault-write's sha guard.
   Never commit, pull, push, rewrite history or force-push; the Obsidian Git plugin syncs every 5 minutes.
   Never set status approved, never create top-level folders, never delete except by moving to Trash, never put secrets in notes.
   Anything ambiguous or bigger goes in the report instead of being fixed.
@@ -403,7 +377,7 @@ Mac-session catch-up for Justin's personal Obsidian vault, obsidian-personal, on
 
 4. Pending weekly summaries (from <handoff>/catch-up-state.json).
   File any weekly-summaries/<YYYY-Www>/ folders handed off since the last session into obsidian-personal via vault-write.
-  Weekly summaries are past records: file them straight to projects/<repo>/ (or projects/general/) with status: done, split by project as needed, even when they link open PRs. Never put them in inbox/, which holds only actionable items and plans waiting for Justin's review or approval.
+  File them as [Vault layout](BRAIN.md#vault-layout) says for past records.
   While filing, pull out everything outstanding in them (open work, or decisions that need Justin) and include it in the step 5 report to Orchestrator as reminders for Justin, each with its note path and line.
   Update the weekly-summaries filing marker in <handoff>/catch-up-state.json only after succeeding.
 
@@ -883,7 +857,8 @@ Justin's words (2026-11-10): "Collect things daily and update the PRs.
 
 On 2026-12-14 Justin asked to get rid of the weekly brain lag ("make this suggested change to brain and your routines so that we get rid of this lag").
   Rules used to sit in each bot's own memory, which this run can't see, until Monday's memory dry run found them.
-  Now every bot appends each standing rule or decision from Justin to a shared queue in the same turn it saves it, and this run lands the queue daily, so a rule reaches the rolling PR within one workday.
+  Since 2026-12-31, every bot pushes each standing rule, decision from the owner, or skill or process update straight to the open rolling draft PR in the brain or styles repo in the same turn, opening a new rolling draft PR if none is open.
+  <handoff>/brain-pending.md and <handoff>/styles-pending.md are only a fallback for when the local computer is unavailable; the next update to each repo, or its daily run, picks up anything left there.
 
 If any step needs his Mac and it isn't reachable, wait in this run, re-checking about every 5 minutes for up to 60 minutes, then skip quietly if it's still offline.
 
@@ -891,8 +866,8 @@ Each weekday run:
 1. Find the open rolling brain PR (e.g. brain#1, or a later `brain_updates_*` draft), whichever Grok account or bot team opened it.
   Other Grok accounts' bots may also push to it.
   Always pull its latest head first, never assume you're the only contributor, and never open a second rolling PR while one is open.
-2. Read the shared queues first:
-   - <handoff>/brain-pending.md: generic rules for the brain
+2. Read the shared pending files first:
+   - <handoff>/brain-pending.md: generic rules saved while the local computer was unavailable
    - <handoff>/<private brain doc>-pending.md: account-specific rules for the private brain doc, handed to Historian
    Before adding each item, search the brain (and the private doc or styles) for an existing rule that already covers it, and run the five steps.
      Merge into an existing line where you can, and drop items that are already covered or fail a step.
@@ -908,7 +883,7 @@ Each weekday run:
      Sort what you find.
      Generic items go to their brain file: rules and process in BRAIN.md, bots and profiles in TEAM.md, routines and prompts in ROUTINES.md, skills in .agents/skills; keep the Work/Personal checkbox columns current for this account.
      Work-specific private details go to the private brain doc: hand those edits to Historian in Grok Bot, since it owns that private doc and the shared vault pages.
-     Code-style items go to <handoff>/styles-pending.md for the styles routine.
+     Code-style items go straight to the open rolling styles draft PR (open a new rolling draft PR if none is open), or to <handoff>/styles-pending.md only if the local computer is unavailable.
      Skip anything another account already added.
 4. If the queues were empty and nothing else changed, stop quietly.
 5. Otherwise, follow the update-brain-readme skill (and the repo's `.agents/skills/update-brain-readme/SKILL.md`, which wins on conflict).
@@ -950,7 +925,8 @@ Justin asked (Nov 3, 2026): "Weekly, check back on what we discussed and if ther
   Also: "Regardless of which grok account is in use, they can both commit to brain and styles (in the case of a work and personal grok account being setup), since they'll both share them.
   So both (or however many) accounts will be contributing to the rolling weekly PRs to update brain and styles."
   On Dec 9, 2026 he moved this from 3 PM in his time zone into the 8:30–9 AM morning window (this runs around 8:45 AM in his time zone) so his laptop needn't stay on at end of day, and moved the ready-and-merge step from Friday afternoon to Monday morning.
-  It runs after the morning brain routine, which may add items to the pending styles list, and each run covers decisions through the previous workday, so Monday's run picks up Friday's decisions just before the PR is marked ready.
+  Every bot pushes code-style decisions straight to the open rolling styles draft PR in the same turn, opening a new rolling draft PR if none is open; <handoff>/styles-pending.md is only a fallback for when the local computer is unavailable.
+  This run picks up any decisions not yet in the rolling PR, and Monday's run catches the previous week's remaining decisions just before the PR is marked ready.
 
 Each weekday run:
 1. Check that Justin's Mac is reachable.
@@ -959,7 +935,7 @@ Each weekday run:
   Find the open rolling styles PR, whichever Grok account or bot team opened it.
   Pull its latest head first, since other accounts' bots may also push to it, and never open a second rolling PR while one is open.
 3. Gather code-style decisions since that head:
-   - Start with the pending styles list, which holds wording already shown to Justin.
+   - Start with any entries in <handoff>/styles-pending.md.
    - Then look at this chat, the other bots' transcripts, shared and own memory facts learned since then, and the review files in the handoff folder.
 4. Keep only concrete, generally applicable code-style decisions Justin made in his own words that neither the README nor the open PR already covers: formatting, naming, shell and script style, CI conventions, testing, error handling, dependency and version pinning, simplicity.
   Skip project-specific facts, bot process or workflow rules (those go to the brain repo), docs prose style, and one-off choices.
@@ -969,7 +945,7 @@ Each weekday run:
    - If a rolling PR is open, add one commit on top of its latest head and update the PR description list.
    - If none is open, create an underscore-only branch (e.g. `style_updates_2026_11_12`) off the latest default branch, make one commit in the existing README style, push it, and open a DRAFT PR whose description lists each change with its source (date and Justin's quote).
    - Never push to or merge the default branch, never touch git config (use `-c` flags), never force-push, and don't mark it ready (the Monday PRs-ready routine does that).
-7. Clear the pending styles list of the entries included.
+7. Clear the entries included from <handoff>/styles-pending.md.
 
 Who hears about it: no one on daily runs.
   If something is blocked or needs Justin's decision, leave it for the Morning recap and open questions message (around 8:50 AM), which lists it under what's waiting on him.
@@ -1008,7 +984,7 @@ If neither repo has an open PR with changes, do nothing.
 - **Owner:** Orchestrator
 - **Trigger:** a group of GitHub listeners: `pr-merged` in Justintime50/brain and Justintime50/styles, allowlisted to Justintime50. The sync runs once a week, after the rolling brain and styles PRs merge.
 - **Copy:** the live prompt, saved as "Brain memory sync after merge"; generalized: the handoff folder path, shown as `<handoff>`, and the private brain doc's name.
-- **Carries:** Weekly brain sync, An open PR at sync time is a nudge and the backstop for Queue on save, through the brain-memory-sync coordinator run the prompt follows.
+- **Carries:** Weekly brain sync, An open PR at sync time is a nudge and the backstop for Push on save, through the brain-memory-sync coordinator run the prompt follows.
 - **Prompt:**
 
 ```text
@@ -1023,14 +999,13 @@ This wakes when a PR merges in Justintime50/brain or Justintime50/styles.
 Follow the brain-memory-sync skill's coordinator run, with the sync state file at <handoff>/brain-audit-state.md.
 Send the per-bot sync message to every bot.
 
-Since 2026-12-14, when Justin asked to get rid of the weekly brain lag, rules reach the brain through the shared queues (<handoff>/brain-pending.md, <private brain doc>-pending.md, styles-pending.md).
-  Each bot appends to them in the same turn it saves a rule, and the daily brain and styles runs land them.
+Since 2026-12-31, every bot pushes each standing rule or decision straight to the open rolling draft PR, and uses <handoff>/brain-pending.md or <handoff>/styles-pending.md only when the local computer is unavailable.
   So each bot's step 6 backstop only catches stragglers.
-  Any rule it finds that isn't in the brain yet goes onto the queue for the next daily run, never into a separate PR.
-  If a rule shows up in a backstop, note which bot missed queuing it so the delivery can be fixed.
+  Any rule it finds that isn't in the brain yet goes onto the open rolling draft PR, never into a separate PR.
+  If a rule shows up in a backstop, note which bot missed pushing it so the delivery can be fixed.
   When the sync re-pastes Always-on or changes a bot's description, re-copy that bot's TEAM.md entry from the live text into the next rolling brain PR in the same commit as any other edits.
 
-At the end, tell Justin in this Grok Bot chat, in one short message, the ranges synced and what changed (including any straggler rules a bot missed queuing), or one line that nothing changed.
+At the end, tell Justin in this Grok Bot chat, in one short message, the ranges synced and what changed (including any straggler rules a bot missed pushing), or one line that nothing changed.
 Never merge, force-push or approve anything.
 ```
 
@@ -1073,7 +1048,7 @@ Then delete this routine.
 ### PR feedback watch through merge
 
 - **Owner:** Orchestrator
-- **Trigger:** GitHub listener group, `{"type":"group","listeners":[{"type":"github","repo":"<org>/<repo>","events":["pr-comment","inline-review-comment","review-commented","review-approved","review-changes-requested"],"userAllowlist":["Justintime50","<teammate login>"]}, …]}`, with one listener per repo: [your docs repo], [your knowledge base repo], [your product metadata repo] and five of the seven client libraries (python, ruby, php, java and csharp). It delivers to {owner} in Orchestrator's chat.
+- **Trigger:** GitHub listener group, `{"type":"group","listeners":[{"type":"github","repo":"<org>/<repo>","events":["pr-comment","inline-review-comment","review-commented","review-approved","review-changes-requested"],"userAllowlist":["Justintime50","<teammate login>"]}, …]}`, with one listener per repo: [your docs repo], [your knowledge base repo], [your product metadata repo], the seven client libraries, examples, Justintime50/brain and Justintime50/styles. Two live listeners can split these repos. It delivers to {owner} in Orchestrator's chat.
 - **Allowlist:** on PR comment and inline review comment events, the allowlist gates on the PR author, so every commenter on the owner's PRs wakes the routine. Review events need both the reviewer and the PR author on the allowlist, so a reviewer whose reviews should wake it goes on the list.
 - **Copy:** generalized: the employer's org and repo names, a teammate's login and bot ids.
 - **Prompt:**
@@ -1096,34 +1071,6 @@ Someone commented on or reviewed one of Justin's open pull requests.
   The seven client libraries, examples and the knowledge base's client library pages go to Client Libs Engineer ([bot id]).
   Justintime50/brain and Justintime50/styles go to DevEnv Engineer ([bot id]).
   Anything else goes to Platform Engineer ([bot id]).
-3. Don't message Justin about a handoff.
-  Orchestrator reports to him once the bot's verdict comes back.
-  Report in this chat only a comment that needs Justin himself; otherwise end quietly.
-```
-
-### PR feedback watch through merge (more repos)
-
-- **Owner:** Orchestrator
-- **Trigger:** the same listener group as [PR feedback watch through merge](#pr-feedback-watch-through-merge), with one listener per repo: the other two client libraries (go and node), examples, Justintime50/brain and Justintime50/styles. It delivers to {owner} in Orchestrator's chat.
-- **Allowlist:** on PR comment and inline review comment events, the allowlist gates on the PR author, so every commenter on the owner's PRs wakes the routine. Review events need both the reviewer and the PR author on the allowlist, so a reviewer whose reviews should wake it goes on the list.
-- **Copy:** generalized: the employer's org and repo names, a teammate's login and bot ids.
-- **Prompt:**
-
-```text
-Someone commented on or reviewed one of Justin's open pull requests.
-  Justin's standing rule (Dec 14, 2026) is that every PR the bots open is watched through merge, and actionable review feedback is checked against the code and fixed only if it's really needed, so he never has to chase it.
-
-0. Act only on PRs that Justintime50 authored.
-  Ignore everything on anyone else's PR, and end quietly.
-1. Read the comment or review body from the event, plus the PR's other recent comments if you need context.
-  A review counts too, including an approval whose body raises a point.
-  Skip it and stay quiet if Justin (Justintime50) wrote it, a bot or CI wrote it, or it's only an approval, praise or an acknowledgement with nothing to act on.
-  If it's a question or decision that only Justin can answer, tell him in this chat with a link to the comment.
-2. If the comment asks for a change or points out a bug or pitfall, hand it to the bot that owns the PR, with priority true.
-  The owner is the bot that opened or adopted that PR when known (check Orchestrator's recent chat for which bot opened it); otherwise use the repo owner below.
-  The handoff includes the PR link, a permalink to the comment and the comment's text, and asks the bot to check it against the code and sources, push a fix to the PR branch only when it's needed, never reply on the PR or in Jira, and report its verdict, with citations and the new head sha, to Orchestrator.
-  Repo owners: the client libraries and examples go to Client Libs Engineer ([bot id]).
-  Justintime50/brain and Justintime50/styles go to DevEnv Engineer ([bot id]).
 3. Don't message Justin about a handoff.
   Orchestrator reports to him once the bot's verdict comes back.
   Report in this chat only a comment that needs Justin himself; otherwise end quietly.
